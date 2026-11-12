@@ -264,6 +264,44 @@ if (heroCarousel) {
   dots.forEach((dot) =>
     dot.addEventListener("click", () => showSlide(Number(dot.dataset.go))),
   );
+
+  // Scales a slide's content down only when it would be cut off by the fixed
+  // viewport height, so the controls below stay visible and unchanged.
+  // Mobile layouts grow with their content, so they are left alone.
+  const desktopHeroQuery = window.matchMedia("(min-width: 1025px)");
+  const fitHeroSlides = () => {
+    const viewport = heroCarousel.querySelector(".hero-viewport");
+    slides.forEach((slide) => {
+      const content = slide.firstElementChild;
+      if (!content) return;
+      content.style.zoom = "";
+      content.style.transform = "";
+      if (!viewport || !desktopHeroQuery.matches) return;
+      // The entrance animation lifts content by up to ~28px, so keep a buffer.
+      const available = viewport.clientHeight - 48;
+      const viewportTop = viewport.getBoundingClientRect().top;
+      let bottom = -Infinity;
+      content.querySelectorAll("*").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.height === 0) return;
+        bottom = Math.max(bottom, r.bottom);
+      });
+      const needed = bottom - viewportTop;
+      if (needed > available) {
+        content.style.transformOrigin = "50% 0";
+        content.style.transform = `scale(${available / needed})`;
+      }
+    });
+  };
+  let fitFrame = 0;
+  const scheduleFit = () => {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(fitHeroSlides);
+  };
+  window.addEventListener("resize", scheduleFit);
+  window.addEventListener("load", scheduleFit);
+  if (document.fonts) document.fonts.ready.then(scheduleFit);
+  scheduleFit();
 }
 
 
