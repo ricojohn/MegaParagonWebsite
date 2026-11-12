@@ -9,6 +9,7 @@
       content="Paragon Iron Eagles Maximizer Area Manager organization chart."
     />
     <link rel="icon" type="image/png" href="assets/areas/iem/iem.png" />
+    <link rel="stylesheet" href="CSS/styles.css?v=3.1" />
     <link rel="stylesheet" href="CSS/areas/paragon-central.css" />
     <link rel="stylesheet" href="CSS/areas/paragon-iem.css" />
     <link
@@ -21,7 +22,7 @@
       <button
         class="back-button"
         type="button"
-        onclick="window.location.href = 'about.html'"
+        onclick="history.length > 1 ? history.back() : (window.location.href = 'about.html')"
         aria-label="Go back"
       >
         <span class="back-icon">&#8249;</span><span>Back</span>

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Paragon Ascent | Area Manager Organization</title>
     <link rel="icon" type="image/png" href="assets/areas/ascent/ascent.png" />
+    <link rel="stylesheet" href="CSS/styles.css?v=3.1" />
     <link rel="stylesheet" href="CSS/areas/paragon-central.css" />
     <link rel="stylesheet" href="CSS/areas/paragon-ascent.css" />
     <link
@@ -17,7 +18,7 @@
       <button
         class="back-button"
         type="button"
-        onclick="window.location.href = 'about.html'"
+        onclick="history.length > 1 ? history.back() : (window.location.href = 'about.html')"
         aria-label="Go back"
       >
         <span class="back-icon">&#8249;</span><span>Back</span>

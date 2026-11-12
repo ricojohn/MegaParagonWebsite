@@ -293,24 +293,6 @@ body::before {
   --bm-gap: clamp(12px, 1.5vw, 25px);
   position: relative;
 }
-.horizontal-connector {
-  background: var(--gold-light);
-  height: 2px;
-  left: calc((100% - 4 * var(--bm-gap)) / 10);
-  position: absolute;
-  right: calc((100% - 4 * var(--bm-gap)) / 10);
-  top: 0;
-  z-index: 1;
-}
-.main-connector {
-  background: linear-gradient(var(--gold-light), var(--gold));
-  height: 90px;
-  left: 50%;
-  position: absolute;
-  top: -90px;
-  transform: translateX(-50%);
-  width: 2px;
-}
 .mobile-chart-title {
   display: none;
 }
@@ -324,23 +306,6 @@ body::before {
   min-width: 0;
   position: relative;
   transition: padding-bottom 0.25s ease;
-}
-.bm-branch::before {
-  background: linear-gradient(var(--gold-light), var(--gold));
-  content: "";
-  height: 30px;
-  left: 50%;
-  position: absolute;
-  top: -30px;
-  transform: translateX(-50%);
-  width: 2px;
-  z-index: 1;
-}
-@media (min-width: 1001px) and (max-width: 1699px) {
-  .horizontal-connector {
-    left: 16%;
-    right: 16%;
-  }
 }
 .bm-card {
   align-items: center;
@@ -604,43 +569,6 @@ body::before {
 .tiger-eye-team-details > .um-card:nth-of-type(5) {
   order: 1;
 }
-.team-details::before {
-  background: var(--gold);
-  content: "";
-  height: 2px;
-  left: calc((100% - var(--um-gap)) / 4);
-  right: calc((100% - var(--um-gap)) / 4);
-  position: absolute;
-  top: 0;
-}
-.team-details:not(:has(> .um-card + .um-card))::before {
-  display: none;
-}
-.team-details:has(> .um-card:nth-of-type(3))::before {
-  left: calc((100% - (2 * var(--um-gap))) / 6);
-  right: calc((100% - (2 * var(--um-gap))) / 6);
-}
-.team-details:has(> .um-card:nth-of-type(4))::before {
-  left: calc((100% - (3 * var(--um-gap))) / 8);
-  right: calc((100% - (3 * var(--um-gap))) / 8);
-}
-.team-details:has(> .um-card:nth-of-type(5))::before {
-  left: calc((100% - (4 * var(--um-gap))) / 10);
-  right: calc((100% - (4 * var(--um-gap))) / 10);
-}
-.team-details::after {
-  background: var(--gold);
-  content: "";
-  height: 30px;
-  left: 50%;
-  position: absolute;
-  top: -30px;
-  transform: translateX(-50%);
-  width: 2px;
-}
-.team-details:has(> .um-card + .um-card)::after {
-  left: 50%;
-}
 .team-details:has(> .um-card:nth-of-type(5)) {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   left: 50%;
@@ -662,16 +590,6 @@ body::before {
   padding: 22px 14px 18px;
   position: relative;
   text-align: center;
-}
-.team-details > .um-card::before {
-  background: linear-gradient(var(--gold), var(--gold-light));
-  content: "";
-  height: 30px;
-  left: 50%;
-  position: absolute;
-  top: -30px;
-  transform: translateX(-50%);
-  width: 2px;
 }
 .um-avatar {
   align-items: center;
@@ -751,7 +669,7 @@ body::before {
   margin-top: 3px;
   overflow-wrap: anywhere;
 }
-/* 0px-650px: mobile back-to-top button sizing. */
+/* 0px-650px: mobile team-detail grid fallback. */
 @media (max-width: 650px) {
   .team-details:has(> .um-card + .um-card) {
     width: 100%;
@@ -785,65 +703,6 @@ body::before {
 .footer-accent strong {
   color: var(--gold-light);
   font-weight: 600;
-}
-.back-to-top {
-  align-items: center;
-  background: var(--gold);
-  border-radius: 50%;
-  bottom: 24px;
-  box-shadow: 0 8px 22px rgba(3, 39, 63, 0.22);
-  color: var(--black);
-  display: flex;
-  height: 48px;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  position: fixed;
-  right: 24px;
-  text-decoration: none;
-  transform: translateY(10px);
-  transition:
-    background 180ms ease,
-    opacity 220ms ease,
-    transform 220ms ease,
-    visibility 220ms ease;
-  visibility: hidden;
-  width: 48px;
-  z-index: 20;
-}
-.back-to-top > span:first-child {
-  display: flex;
-  font-size: 13px;
-}
-.back-to-top-label {
-  display: none;
-}
-.back-to-top:hover,
-.back-to-top:focus-visible {
-  background: var(--gold-light);
-}
-.back-to-top.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-  visibility: visible;
-}
-.back-to-top.is-visible:hover,
-.back-to-top.is-visible:focus-visible {
-  transform: translateY(-3px);
-}
-.back-to-top:hover .back-to-top-label,
-.back-to-top:focus-visible .back-to-top-label {
-  display: none;
-}
-/* 0px-650px: duplicate mobile chart/UM detail column fallback; later rules override earlier rules. */
-@media (max-width: 650px) {
-  .back-to-top {
-    bottom: 18px;
-    height: 44px;
-    right: 18px;
-    width: 44px;
-  }
 }
 
 /* 0px-1000px: shared tablet/mobile hero, profile, BM card, and UM sizing. */
@@ -961,14 +820,6 @@ body::before {
     min-height: 0;
     padding-bottom: 34px;
     width: 100%;
-  }
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before,
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: block;
   }
   .mobile-chart-title {
     color: var(--gold-light);
@@ -1263,17 +1114,9 @@ body::before {
     grid-row: 2;
   }
 }
-/* 651px-1100px portrait plus 1101px-1400px landscape: hide connector lines and use compact BM cards. */
+/* 651px-1100px portrait plus 1101px-1400px landscape: use compact BM cards. */
 @media (min-width: 651px) and (max-width: 1100px) and (orientation: portrait),
   (min-width: 1101px) and (max-width: 1400px) and (orientation: landscape) {
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before,
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: none;
-  }
   .mobile-chart-title {
     display: block;
     font-size: clamp(22px, 2.4vw, 28px);
@@ -1375,14 +1218,6 @@ body::before {
     max-width: clamp(320px, 42vw, 560px);
     margin: 0 auto;
     width: calc(100% - 48px);
-  }
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before,
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: none;
   }
   .mobile-chart-title {
     color: var(--gold-light);
@@ -1541,7 +1376,7 @@ body::before {
     transform: translateX(-50%);
   }
 }
-/* 0px-650px: final mobile page, BM stack, connector hiding, and UM stack. */
+/* 0px-650px: final mobile page, BM stack, and UM stack. */
 @media (max-width: 650px) {
   .page {
     padding-top: 20px;
@@ -1602,14 +1437,6 @@ body::before {
   .um-card > .bm-placeholder {
     font-size: 20px;
   }
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before,
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: none;
-  }
   .mobile-chart-title {
     color: var(--gold-light);
     display: block;
@@ -1658,11 +1485,6 @@ body::before {
 }
 
 @media (min-width: 651px) and (max-width: 1400px) {
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before {
-    display: none;
-  }
   .mobile-chart-title {
     color: var(--gold-light);
     display: block;
@@ -1715,11 +1537,6 @@ body::before {
     height: auto;
     min-height: clamp(340px, 30vw, 400px);
     width: 100%;
-  }
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: block;
   }
   .team-expander[open] .team-details:not(.tiger-eye-team-details),
   .team-expander[open]
@@ -1785,19 +1602,6 @@ body::before {
   .team-expander[open] .team-details > .mobile-um-title {
     display: none;
   }
-  .team-expander[open] .team-details::after {
-    display: block;
-    height: 30px;
-    top: 0;
-  }
-  .team-expander[open] .team-details::before {
-    display: block;
-    top: 30px;
-  }
-  .team-expander[open] .team-details > .um-card::before {
-    display: block;
-    top: -30px;
-  }
   .team-expander[open] .team-details > .um-card {
     padding: 14px 10px 14px;
   }
@@ -1813,9 +1617,6 @@ body::before {
   .team-expander[open] .team-details > .um-card > .bm-placeholder {
     font-size: 13px;
   }
-  .team-expander[open] .tiger-eye-team-details::after {
-    left: calc((100% - (4 * var(--um-gap))) / 10);
-  }
 }
 /* ========================================================================== */
 /* PARAGON CENTRAL RESPONSIVE STYLING                                        */
@@ -1828,36 +1629,10 @@ body::before {
 /* Rules below are ordered as late responsive overrides.                     */
 /* ========================================================================== */
 
-/* 1700px+ landscape: full-size connectors, five-column BM grid, BM branches, BM cards, and UM panels. */
+/* 1700px+ landscape: five-column BM grid, BM branches, BM cards, and UM panels. */
 @media (min-width: 1700px) and (orientation: landscape) {
-  /* Connector geometry: keep the AM trunk, BM bus, BM drops, and UM drops aligned. */
   .org-chart {
     --bm-gap: clamp(14px, 1.8vw, 24px);
-  }
-  .horizontal-connector {
-    left: calc((100% - (4 * var(--bm-gap))) / 10);
-    right: calc((100% - (4 * var(--bm-gap))) / 10);
-    top: 0;
-  }
-  .main-connector {
-    height: 90px;
-    top: -90px;
-    z-index: 1;
-  }
-  .bm-branch::before,
-  .team-details > .um-card::before {
-    height: 30px;
-    width: 2px;
-    z-index: 1;
-  }
-  /* Connector elements: enable the AM trunk, BM bus, BM drops, and UM drops. */
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before,
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: block;
   }
   /* BM grid element: restore five equal desktop columns. */
   .bm-grid {
@@ -1918,38 +1693,10 @@ body::before {
   }
 }
 
-/* 1401px-1699px landscape: compact desktop chart, scaled connectors, cards, and UM panels. */
+/* 1401px-1699px landscape: compact desktop chart, cards, and UM panels. */
 @media (min-width: 1401px) and (max-width: 1699px) and (orientation: landscape) {
   .org-chart {
     --bm-gap: clamp(14px, 1.8vw, 24px);
-  }
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before,
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: block;
-  }
-  .horizontal-connector {
-    height: 2px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(
-      calc(100% - 36px - (4 * var(--bm-gap))),
-      calc(995px - (4 * var(--bm-gap)))
-    );
-    top: 0;
-  }
-  .main-connector {
-    height: 90px;
-    top: -90px;
-    width: 2px;
-  }
-  .bm-branch::before,
-  .team-details > .um-card::before {
-    height: 30px;
-    width: 2px;
   }
   .bm-grid {
     display: grid;
@@ -2040,9 +1787,6 @@ body::before {
   .team-expander[open] .tiger-eye-team-details > .um-card {
     grid-column: auto !important;
     grid-row: 1 !important;
-  }
-  .team-expander[open] .tiger-eye-team-details::after {
-    left: 50%;
   }
 }
 
@@ -2140,17 +1884,8 @@ body::before {
     min-height: 46px;
   }
 }
-/* 1001px-1399px landscape: connectors, BM grid, BM branches, BM cards, avatars, names, and UM panels. */
-/* 1001px-1399px landscape: scaled desktop connectors, BM grid, cards, and UM panels. */
+/* 1001px-1399px landscape: BM grid, BM branches, BM cards, avatars, names, and UM panels. */
 @media (min-width: 1001px) and (max-width: 1399px) and (orientation: landscape) {
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before,
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: block;
-  }
   .bm-grid {
     display: grid;
     gap: clamp(12px, 1.5vw, 20px);
@@ -2246,17 +1981,8 @@ body::before {
     min-height: clamp(36px, 3.6vw, 46px);
   }
 }
-/* 651px-1400px: hide desktop connectors; reposition BM grid, branches, cards, and UM panels. */
-/* 651px-1400px: final compact chart override; hides connectors and stacks non-tiger-eye UM panels. */
+/* 651px-1400px: reposition BM grid, branches, cards, and UM panels. */
 @media (min-width: 651px) and (max-width: 1400px) {
-  .horizontal-connector,
-  .main-connector,
-  .bm-branch::before,
-  .team-details::before,
-  .team-details::after,
-  .team-details > .um-card::before {
-    display: none;
-  }
   .mobile-chart-title,
   .mobile-um-title {
     display: block !important;
@@ -2357,10 +2083,5 @@ body::before {
     text-align: center;
     transform: none;
     width: 100%;
-  }
-  .team-expander[open] .team-details::before,
-  .team-expander[open] .team-details::after,
-  .team-expander[open] .team-details > .um-card::before {
-    display: none;
   }
 }
