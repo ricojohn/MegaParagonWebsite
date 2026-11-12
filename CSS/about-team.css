@@ -587,7 +587,8 @@ body.profile-nav-page {
   border-radius: 26px;
   box-shadow: 0 14px 34px rgba(8, 45, 75, 0.14);
   cursor: pointer;
-  display: block;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   position: relative;
   text-decoration: none;
@@ -686,6 +687,9 @@ body.profile-nav-page {
   background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80");
 }
 .area-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 24px 24px 28px;
   text-align: center;
 }
@@ -703,7 +707,12 @@ body.profile-nav-page {
   margin: 0 auto 20px;
   max-width: 34em;
 }
+.area-content > p {
+  flex: 1;
+}
 .area-go {
+  align-self: center;
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
