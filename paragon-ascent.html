@@ -4,742 +4,1218 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Paragon Ascent | Area Manager Organization</title>
+    <meta
+      name="description"
+      content="Paragon Ascent Area Manager organization chart."
+    />
+
+    <!-- Page Tab Icon (for browser)-->
     <link rel="icon" type="image/png" href="assets/areas/ascent/ascent.png" />
+
     <link rel="stylesheet" href="CSS/styles.css?v=3.1" />
-    <link rel="stylesheet" href="CSS/areas/paragon-central.css" />
     <link rel="stylesheet" href="CSS/areas/paragon-ascent.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
   </head>
+
+  <!-- Main content of the Paragon Ascent Hierarchy page -->
   <body>
-    <main class="page">
-      <button
-        class="back-button"
-        type="button"
-        onclick="history.length > 1 ? history.back() : (window.location.href = 'about.html')"
-        aria-label="Go back"
-      >
-        <span class="back-icon">&#8249;</span><span>Back</span>
-      </button>
-      <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <div class="eyebrow">Area Manager</div>
-          <h1 id="page-title">Paragon <span>Ascent</span></h1>
-          <p class="hero-subtitle">
+    <button
+      class="page-back-btn"
+      id="pageBack"
+      type="button"
+      aria-label="Go back"
+    >
+      <span class="back-symbol" aria-hidden="true"
+        ><i class="fa-solid fa-chevron-left"></i></span
+      ><span>Back</span>
+    </button>
+
+    <section
+      class="hero-shell"
+      id="leadership"
+      data-layout="2"
+      aria-label="Paragon Ascent leadership introduction"
+    >
+      <div class="hero-top">
+        <div class="area-opening">
+          <div class="eyebrow">Area Branch · The Mega Paragon</div>
+          <h1>Paragon <em>Ascent.</em></h1>
+          <p>
             A connected organization built around leadership, growth, and a
             shared commitment to financial empowerment.
           </p>
         </div>
-        <article class="am-card">
-          <div class="am-photo-wrap">
-            <img
-              class="am-photo"
-              src="assets/areas/ascent/am-ascent.png"
-              alt="Paragon Ascent Area Manager"
-            />
-          </div>
-          <div class="am-info">
-            <div class="am-role">Area Branch</div>
-            <div class="am-name-row">
-              <div class="am-name">Clarissa Dela Cruz</div>
+        <div class="hero-portrait">
+          <img
+            alt="Paragon Ascent Area Manager Clarissa Dela Cruz"
+            src="assets/areas/ascent/am-ascent.png"
+          />
+        </div>
+        <div class="leader-copy">
+          <div class="eyebrow">Meet the Area Manager</div>
+          <h2>Clarissa Dela Cruz</h2>
+          <p>
+            Clarissa Dela Cruz brings experience across financial services,
+            sales leadership, and team development. Her career has included
+            leadership roles in insurance, investments, and sales, guiding
+            Paragon Ascent with a focus on professional growth and financial
+            empowerment.
+          </p>
+          <div class="hero-highlights">
+            <div class="hero-highlight">
+              <b>MDRT Qualifier</b><small>2020</small>
             </div>
-            <div class="am-profile">
-              <section class="am-profile-group">
-                <h3>Career &amp; Leadership</h3>
-                <ul>
-                  <li>
-                    District Sales Manager - Paragon Ascent, The Mega Paragon,
-                    InLife
-                  </li>
-                  <li>
-                    Managing Partner - Allianz PNB Life Insurance Inc. (March
-                    2023 - 2024)
-                  </li>
-                  <li>
-                    Executive Unit Head - AXA Philippines (February 2017 - 2022)
-                  </li>
-                  <li>
-                    Sales Director - GFL Metro Communities Inc. (2014 - 2017)
-                  </li>
-                  <li>
-                    Investment Specialist - Coco Life Asset Management Company
-                    Inc. (2009 - 2011)
-                  </li>
-                </ul>
-              </section>
-              <section class="am-profile-group">
-                <h3>Awards &amp; Professional Recognition</h3>
-                <ul>
-                  <li>GAMA FLA Bronze Awardee - 2019, 2020, 2022</li>
-                  <li>Million Dollar Round Table (MDRT) Qualifier - 2020</li>
-                  <li>Top Sales Director - 2014, 2015, 2017</li>
-                  <li>Victorious Life Rookie Awardee - 2015</li>
-                  <li>Top Sales Manager - 2012</li>
-                  <li>Top Investment Solicitor - 2010</li>
-                </ul>
-              </section>
-              <section class="am-profile-group">
-                <h3>Education</h3>
-                <h4>College</h4>
-                <ul>
-                  <li>
-                    BS Psychology - Colegio de San Juan de Letran (2002 - 2004)
-                  </li>
-                </ul>
-                <h4>Secondary</h4>
-                <ul>
-                  <li>Paco Catholic School (1998 - 2002)</li>
-                </ul>
-                <h4>Primary</h4>
-                <ul>
-                  <li>St. Ann Academy (1994 - 1998)</li>
-                </ul>
-              </section>
+            <div class="hero-highlight">
+              <b>GAMA FLA Bronze</b><small>2019 · 2020 · 2022</small>
+            </div>
+            <div class="hero-highlight">
+              <b>Financial Leadership</b
+              ><small>Insurance · Investments · Sales</small>
             </div>
           </div>
-        </article>
-      </section>
-      <section
-        class="chart-section"
-        aria-label="Paragon Ascent organization chart"
-      >
-        <div class="org-chart">
-          <span class="main-connector"></span
-          ><span class="horizontal-connector"></span>
-          <h2 class="mobile-chart-title">Branch Managers of Paragon Ascent</h2>
-          <div class="bm-grid">
-            <div class="bm-branch">
-              <article class="bm-card bm-card-with-agents bm-card-ascent-alpha">
-                <div class="avatar">
+          <a class="hero-link" href="#team-explorer"
+            >Explore Our Branch Teams
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i
+          ></a>
+        </div>
+      </div>
+      <div class="hero-credentials">
+        <div class="credential-title">
+          <div>
+            <div class="eyebrow">
+              Education · Experience · Awards · Advocacy
+            </div>
+            <h2>Leadership &amp; Credentials</h2>
+          </div>
+        </div>
+        <div class="credential-grid">
+          <section class="credential-group" data-reveal>
+            <h3>Career &amp; Leadership</h3>
+            <ul>
+              <li>
+                District Sales Manager - Paragon Ascent, The Mega Paragon,
+                InLife
+              </li>
+              <li>
+                Managing Partner - Allianz PNB Life Insurance Inc. (March 2023 -
+                2024)
+              </li>
+              <li>
+                Executive Unit Head - AXA Philippines (February 2017 - 2022)
+              </li>
+              <li>Sales Director - GFL Metro Communities Inc. (2014 - 2017)</li>
+              <li>
+                Investment Specialist - Coco Life Asset Management Company Inc.
+                (2009 - 2011)
+              </li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Awards &amp; Professional Recognition</h3>
+            <ul>
+              <li>GAMA FLA Bronze Awardee - 2019, 2020, 2022</li>
+              <li>Million Dollar Round Table (MDRT) Qualifier - 2020</li>
+              <li>Top Sales Director - 2014, 2015, 2017</li>
+              <li>Victorious Life Rookie Awardee - 2015</li>
+              <li>Top Sales Manager - 2012</li>
+              <li>Top Investment Solicitor - 2010</li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Education</h3>
+            <h4>College</h4>
+            <ul>
+              <li>
+                BS Psychology - Colegio de San Juan de Letran (2002 - 2004)
+              </li>
+            </ul>
+            <h4>Secondary</h4>
+            <ul>
+              <li>Paco Catholic School (1998 - 2002)</li>
+            </ul>
+            <h4>Primary</h4>
+            <ul>
+              <li>St. Ann Academy (1994 - 1998)</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <a href="#team-explorer" class="scroll-invite"
+        >Meet Our Branch Teams
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i
+      ></a>
+    </section>
+
+    <div class="directory-wrap" id="team-explorer">
+      <div class="wrap">
+        <div class="directory-heading">
+          <div class="eyebrow">Paragon Ascent / Meet the teams</div>
+          <h2>Explore Our Branch Teams</h2>
+          <p>Discover the leaders and people behind each branch.</p>
+        </div>
+        <nav
+          class="breadcrumbs"
+          id="crumbs"
+          aria-label="Team explorer breadcrumb"
+        ></nav>
+        <div id="branchTiles">
+          <div class="section-title" data-reveal>
+            <div>
+              <div class="eyebrow">Our Branches</div>
+              <h2>Select a branch</h2>
+            </div>
+          </div>
+          <div class="branch-grid">
+            <button
+              class="branch-banner-card"
+              data-branch="0"
+              data-reveal
+              aria-label="Explore Ascent Alpha"
+            >
+              <div class="branch-banner-visual dark">
+                <img
+                  src="assets/areas/ascent/banners/ascent-alpha.png"
+                  alt="Ascent Alpha official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Ascent Alpha</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="1"
+              data-reveal
+              aria-label="Explore Ascent Draco"
+            >
+              <div class="branch-banner-visual dark">
+                <img
+                  src="assets/areas/ascent/banners/ascent-draco.png"
+                  alt="Ascent Draco official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Ascent Draco</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="2"
+              data-reveal
+              aria-label="Explore Ascent Fantastic"
+            >
+              <div class="branch-banner-visual dark">
+                <img
+                  src="assets/areas/ascent/banners/ascent-fantastic.png"
+                  alt="Ascent Fantastic official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Ascent Fantastic</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="3"
+              data-reveal
+              aria-label="Explore Ascent Oragon"
+            >
+              <div class="branch-banner-visual dark">
+                <img
+                  src="assets/areas/ascent/banners/mj-oragon.png"
+                  alt="Ascent Oragon official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Ascent Oragon</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="4"
+              data-reveal
+              aria-label="Explore Ascent Telos Prime"
+            >
+              <div class="branch-banner-visual dark">
+                <img
+                  src="assets/areas/ascent/banners/telos-prime.png"
+                  alt="Ascent Telos Prime official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Ascent Telos Prime</h3></div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="unit-panels">
+          <!-- Branch 0: Ascent Alpha -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="0"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Dodie Bartido"
+                ><span>RB</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/ascent/ascent-alpha/BM Dodie Bartido.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Rolando Bartido</h2>
+                <p>
+                  Ascent Alpha · 3 Unit Managers ·
+                  <span data-count-branch="0">15</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                src="assets/areas/ascent/banners/ascent-alpha.png"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <section
+            class="agents-section direct-agents-section"
+            data-branch-part="direct"
+            data-branch-key="0"
+            data-step="units"
+            data-direct-agents="0"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Reporting to the Branch Manager</div>
+                <h2>Direct Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Clarlita Agustin"
+                  ><span>CA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/agents/Clarlita Agustin.jpg"
+                    alt="" /></span
+                ><strong>Clarlita Agustin</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Marissa Cruz"
+                  ><span>MC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/agents/Marissa Cruz.png"
+                    alt="" /></span
+                ><strong>Marissa Cruz</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Roma Mae Ruado"
+                  ><span>RR</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/agents/Roma Mae Ruado.png"
+                    alt="" /></span
+                ><strong>Roma Mae Ruado</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div
+            data-branch-part="units"
+            data-branch-key="0"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title units-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore Team Edison"
+              >
+                <div class="unit-banner-visual">
                   <img
-                    src="assets/areas/ascent/ascent-alpha/BM Dodie Bartido.png"
-                    alt="BM Dodie Bartido"
+                    src="assets/areas/ascent/banners/ascent-placeholder.png"
+                    alt="Team Edison banner artwork"
                   />
                 </div>
-                <div class="bm-logo has-team-logo">
+                <div class="unit-banner-caption">
+                  <div><h3>Team Edison</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Phoenix Ascent"
+              >
+                <div class="unit-banner-visual">
                   <img
-                    src="assets/areas/ascent/ascent-alpha/aa-logo.jpg"
-                    alt="Ascent team logo"
+                    src="assets/areas/ascent/banners/phoenix-ascent.png"
+                    alt="Phoenix Ascent banner artwork"
                   />
                 </div>
-                <h3 class="bm-name">Ascent Alpha</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">Dodie Bartido</p>
-                <div class="bm-agents">
-                  <div class="agent-card">
-                    <div class="agent-photo">
-                      <img
-                        src="assets/areas/ascent/ascent-alpha/agents/Clarlita Agustin.jpg"
-                        alt="Clarlita Agustin"
-                      />
-                    </div>
-                    <div class="agent-info">
-                      <div class="agent-role">Agent</div>
-                      <div class="agent-name">Clarlita Agustin</div>
-                    </div>
-                  </div>
-                  <div class="agent-card">
-                    <div class="agent-photo">
-                      <img
-                        src="assets/areas/ascent/ascent-alpha/agents/Marissa Cruz.png"
-                        alt="Marissa Cruz"
-                      />
-                    </div>
-                    <div class="agent-info">
-                      <div class="agent-role">Agent</div>
-                      <div class="agent-name">Marissa Cruz</div>
-                    </div>
-                  </div>
-                  <div class="agent-card">
-                    <div class="agent-photo">
-                      <img
-                        src="assets/areas/ascent/ascent-alpha/agents/Roma Mae Ruado.png"
-                        alt="Roma Mae Ruado"
-                      />
-                    </div>
-                    <div class="agent-info">
-                      <div class="agent-role">Agent</div>
-                      <div class="agent-name">Roma Mae Ruado</div>
-                    </div>
-                  </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Phoenix Ascent</h3></div>
                 </div>
-                <details
-                  class="team-expander first-um-connector alpha-um-connector"
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="2"
+                data-reveal
+                aria-label="Explore Griffin Ascent"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    src="assets/areas/ascent/banners/griffin-ascent.png"
+                    alt="Griffin Ascent banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Griffin Ascent</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="0"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title agents-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span
+                  ><strong>Team Edison</strong><small>Edison Limin</small></span
                 >
-                  <summary
-                    aria-label="Expand Unit Managers"
-                    title="Expand Unit Managers"
-                  >
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-                  <div class="team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Ascent Alpha
-                    </h4>
-                    <section class="bm-card um-card alpha-team-edison">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/ascent/ascent-alpha/team-edison/UM Edison Limin.png"
-                          alt="UM Edison Limin"
-                        />
-                      </div>
-                      <h3 class="bm-name">Team Edison</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Edison Limin</p>
-                    </section>
-                    <section class="bm-card um-card alpha-phoenix">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/ascent/ascent-alpha/phoenix-ascent/UM Marichel Subido.png"
-                          alt="UM Marichel Subido"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/ascent/ascent-alpha/phoenix-ascent/pa-logo.jpeg"
-                          alt="Phoenix Ascent team logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Phoenix Ascent</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Marichel Subido</p>
-                      <div class="bm-agents">
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Angelica Callueng.png"
-                              alt="Angelica Callueng"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Angelica Callueng</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Arissa Bennette Danga.png"
-                              alt="Arissa Bennette Danga"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Arissa Bennette Danga</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Iya Marie Mariano.png"
-                              alt="Iya Marie Mariano"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Iya Marie Mariano</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Janice Carrera.png"
-                              alt="Janice Carrera"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Janice Carrera</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Rene Rose Batuigas.png"
-                              alt="Rene Rose Batuigas"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Rene Rose Batuigas</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Sharlene Templa.jpg"
-                              alt="Sharlene Templa"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Sharlene Templa</div>
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card alpha-griffin">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/ascent/ascent-alpha/griffin-ascent/UM Ruth Delena.png"
-                          alt="UM Ruth Delena"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/ascent/ascent-alpha/griffin-ascent/ga-logo.jpeg"
-                          alt="Griffin Ascent team logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Griffin Ascent</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Ruth Delena</p>
-                      <div class="bm-agents">
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Jacquelyn Miloren.png"
-                              alt="Jacquelyn Miloren"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Jacquelyn Miloren</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/John Antonio Cuyson.png"
-                              alt="John Antonio Cuyson"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">John Antonio Cuyson</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Liza Angelie Cruz.png"
-                              alt="Liza Angelie Cruz"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Liza Angelie Cruz</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Maree Faie Alba.jpg"
-                              alt="Maree Faie Alba"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Maree Faie Alba</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Reynaldo Delena.jpg"
-                              alt="Reynaldo Delena"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Reynaldo Delena</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Romela Tolentino.png"
-                              alt="Romela Tolentino"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Romela Tolentino</div>
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-                  </div>
-                </details>
-              </article>
-            </div>
-            <!-- ASCENT DRACO -->
-            <div class="bm-branch">
-              <article class="bm-card bm-card-without-logo">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/ascent/ascent-draco/BM Wilson Cruz.jpg"
-                    alt="BM Wilson Cruz"
-                  />
-                </div>
-                <div class="bm-logo has-team-logo">
-                  <img
-                    src="assets/areas/ascent/ascent-draco/ad-logo.png"
-                    alt="Ascent Draco team logo"
-                  />
-                </div>
-
-                <h3 class="bm-name">Ascent Draco</h3>
-                <div class="bm-role">Branch Manager</div>
-
-                <p class="bm-placeholder bm-manager-name">Wilson Cruz</p>
-
-                <details
-                  class="team-expander first-um-connector draco-um-connector"
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Phoenix Ascent</strong
+                  ><small>Marichel Subido</small></span
                 >
-                  <summary
-                    aria-label="Expand Unit Managers"
-                    title="Expand Unit Managers"
-                  >
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-
-                  <div class="team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Ascent Draco
-                    </h4>
-                    <!-- Zion -->
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/ascent/ascent-draco/zion-ascent/UM Elizabeth Capa.png"
-                          alt="UM Elizabeth Capa"
-                        />
-                      </div>
-
-                      <h3 class="bm-name">Zion Ascent</h3>
-                      <div class="bm-role">Unit Manager</div>
-
-                      <p class="bm-placeholder">Elizabeth Capa</p>
-
-                      <div class="bm-agents">
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/zion-ascent/agents/Hannah Grace Capa.png"
-                              alt="Hannah Grace Capa"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Hannah Grace Capa</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/zion-ascent/agents/Maria Ronnette Atienza.jpg"
-                              alt="Maria Ronnette Atienza"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Maria Ronnette Atienza</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/zion-ascent/agents/Teresita Flores.png"
-                              alt="Teresita Flores"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Teresita Flores</div>
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-
-                    <!-- Haizum -->
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/ascent/ascent-draco/haizum-ascent/UM Rowena Joy Dimatulac.png"
-                          alt="UM Rowena Joy Dimatulac"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/ascent/ascent-draco/haizum-ascent/ha-logo.png"
-                          alt="Haizum Ascent team logo"
-                        />
-                      </div>
-
-                      <h3 class="bm-name">Haizum Ascent</h3>
-                      <div class="bm-role">Unit Manager</div>
-
-                      <p class="bm-placeholder">Rowena Joy Dimatulac</p>
-
-                      <div class="bm-agents">
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Al Andrew Carillo.png"
-                              alt="Al Andrew Carillo"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Al Andrew Carillo</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Chris Venson Castillo.png"
-                              alt="Chris Venson Castillo"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Chris Venson Castillo</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Krishamer Villanueva.jpg"
-                              alt="Krishamer Villanueva"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Krishamer Villanueva</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Marlowe Navarro.png"
-                              alt="Marlowe Navarro"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Marlowe Navarro</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Sharmaine Anne Gozon.png"
-                              alt="Sharmaine Anne Gozon"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Sharmaine Anne Gozon</div>
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-
-                    <!-- Aquila -->
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/ascent/ascent-draco/aquila-ascent/UM Mariel De Guzman.png"
-                          alt="UM Mariel De Guzman"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/ascent/ascent-draco/aquila-ascent/aa-logo.png"
-                          alt="Aquila Ascent team logo"
-                        />
-                      </div>
-
-                      <h3 class="bm-name">Aquila Ascent</h3>
-                      <div class="bm-role">Unit Manager</div>
-
-                      <p class="bm-placeholder">Mariel De Guzman</p>
-
-                      <div class="bm-agents">
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/Allyza Mae Viloria.jpg"
-                              alt="Allyza Mae Viloria"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Allyza Mae Viloria</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/Anjanete Reyes.jpg"
-                              alt="Anjanete Reyes"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Anjanete Reyes</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/Hanna Katrina Antonio.jpg"
-                              alt="Hanna Katrina Antonio"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Hanna Katrina Antonio</div>
-                          </div>
-                        </div>
-
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/Nathania Fajardo.jpg"
-                              alt="Nathania Fajardo"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Nathania Fajardo</div>
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-
-                    <!-- Ascent Peak -->
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/ascent/ascent-draco/ascent-peak/UM Imelda Clarianes.png"
-                          alt="UM Imelda Clarianes"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/ascent/ascent-draco/ascent-peak/ap-logo.png"
-                          alt="Ascent Peak team logo"
-                        />
-                      </div>
-
-                      <h3 class="bm-name">Ascent Peak</h3>
-                      <div class="bm-role">Unit Manager</div>
-
-                      <p class="bm-placeholder">Imelda Clarianes</p>
-                    </section>
-                  </div>
-                </details>
+              </button>
+              <button data-unit="2" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Griffin Ascent</strong
+                  ><small>Ruth Delena</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u0-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Edison Limin"
+                  ><span>EL</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/team-edison/UM Edison Limin.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Edison Limin</h2>
+                  <p>
+                    Team Edison · <span data-count-unit="u0-0">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  src="assets/areas/ascent/banners/ascent-placeholder.png"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u0-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Edison</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No agents are listed for this Unit Team.
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u0-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Marichel Subido"
+                  ><span>MS</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/phoenix-ascent/UM Marichel Subido.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Marichel Subido</h2>
+                  <p>
+                    Phoenix Ascent ·
+                    <span data-count-unit="u0-1">6</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  src="assets/areas/ascent/banners/phoenix-ascent.png"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u0-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Phoenix Ascent</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Angelica Callueng"
+                  ><span>AC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Angelica Callueng.png"
+                    alt="" /></span
+                ><strong>Angelica Callueng</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Arissa Bennette Danga"
+                  ><span>AD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Arissa Bennette Danga.png"
+                    alt="" /></span
+                ><strong>Arissa Bennette Danga</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Iya Marie Mariano"
+                  ><span>IM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Iya Marie Mariano.png"
+                    alt="" /></span
+                ><strong>Iya Marie Mariano</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Janice Carrera"
+                  ><span>JC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Janice Carrera.png"
+                    alt="" /></span
+                ><strong>Janice Carrera</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Rene Rose Batuigas"
+                  ><span>RB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Rene Rose Batuigas.png"
+                    alt="" /></span
+                ><strong>Rene Rose Batuigas</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Sharlene Templa"
+                  ><span>ST</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/phoenix-ascent/agents/Sharlene Templa.jpg"
+                    alt="" /></span
+                ><strong>Sharlene Templa</strong><small>AGENT</small>
               </article>
             </div>
-
-            <!-- ASCENT FANTASTIC -->
-            <div class="bm-branch">
-              <article class="bm-card bm-card-without-logo">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/ascent/ascent-fantastic/BM Roland Bongais.png"
-                    alt="BM Roland Bongais"
-                  />
+          </section>
+          <div class="team-shell" data-unit-team="u0-2" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Ruth Delena"
+                  ><span>RD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/griffin-ascent/UM Ruth Delena.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Ruth Delena</h2>
+                  <p>
+                    Griffin Ascent ·
+                    <span data-count-unit="u0-2">6</span> agents
+                  </p>
                 </div>
-                <div class="bm-logo has-team-logo">
-                  <img
-                    src="assets/areas/ascent/ascent-fantastic/af-logo.jpeg"
-                    alt="Ascent Fantastic team logo"
-                  />
-                </div>
-
-                <h3 class="bm-name">Ascent Fantastic</h3>
-                <div class="bm-role">Branch Manager</div>
-
-                <p class="bm-placeholder bm-manager-name">Roland Bongais</p>
+              </div>
+              <div class="art">
+                <img
+                  src="assets/areas/ascent/banners/griffin-ascent.png"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u0-2" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Griffin Ascent</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jacquelyn Miloren"
+                  ><span>JM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Jacquelyn Miloren.png"
+                    alt="" /></span
+                ><strong>Jacquelyn Miloren</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="John Antonio Cuyson"
+                  ><span>JC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/John Antonio Cuyson.png"
+                    alt="" /></span
+                ><strong>John Antonio Cuyson</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Liza Angelie Cruz"
+                  ><span>LC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Liza Angelie Cruz.png"
+                    alt="" /></span
+                ><strong>Liza Angelie Cruz</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Maree Faie Alba"
+                  ><span>MA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Maree Faie Alba.jpg"
+                    alt="" /></span
+                ><strong>Maree Faie Alba</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Reynaldo Delena"
+                  ><span>RD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Reynaldo Delena.jpg"
+                    alt="" /></span
+                ><strong>Reynaldo Delena</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Romela Tolentino"
+                  ><span>RT</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/griffin-ascent/agents/Romela Tolentino.png"
+                    alt="" /></span
+                ><strong>Romela Tolentino</strong><small>AGENT</small>
               </article>
             </div>
+          </section>
 
-            <!-- ASCENT ORAGON -->
-            <div class="bm-branch">
-              <article class="bm-card bm-card-without-logo">
-                <div class="avatar">
+          <!-- Branch 1: Ascent Draco -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="1"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Wilson Cruz"
+                ><span>WC</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/ascent/ascent-draco/BM Wilson Cruz.jpg"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Wilson Cruz</h2>
+                <p>
+                  Ascent Draco · 4 Unit Managers ·
+                  <span data-count-branch="1">12</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                src="assets/areas/ascent/banners/ascent-draco.png"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="1"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title units-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore Zion Ascent"
+              >
+                <div class="unit-banner-visual">
                   <img
-                    src="assets/areas/ascent/ascent-oragon/BM Mary Ellen Esmundo.png"
-                    alt="BM Mary Ellen Esmundo"
+                    src="assets/areas/ascent/banners/ascent-placeholder.png"
+                    alt="Zion Ascent banner artwork"
                   />
                 </div>
-                <div class="bm-logo has-team-logo">
+                <div class="unit-banner-caption">
+                  <div><h3>Zion Ascent</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Haizum Ascent"
+              >
+                <div class="unit-banner-visual">
                   <img
-                    src="assets/areas/ascent/ascent-oragon/ae-logo.jpeg"
-                    alt="Ascent Oragon team logo"
+                    src="assets/areas/ascent/banners/haizum-ascent.png"
+                    alt="Haizum Ascent banner artwork"
                   />
                 </div>
-
-                <h3 class="bm-name">Ascent Oragon</h3>
-                <div class="bm-role">Branch Manager</div>
-
-                <p class="bm-placeholder bm-manager-name">Mary Ellen Esmundo</p>
+                <div class="unit-banner-caption">
+                  <div><h3>Haizum Ascent</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="2"
+                data-reveal
+                aria-label="Explore Aquila Ascent"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    src="assets/areas/ascent/banners/aquila-ascent.png"
+                    alt="Aquila Ascent banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Aquila Ascent</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="3"
+                data-reveal
+                aria-label="Explore Ascent Peak"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    src="assets/areas/ascent/banners/ascent-peak.png"
+                    alt="Ascent Peak banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Ascent Peak</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="1"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title agents-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span
+                  ><strong>Zion Ascent</strong
+                  ><small>Elizabeth Capa</small></span
+                >
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Haizum Ascent</strong
+                  ><small>Rowena Joy Dimatulac</small></span
+                >
+              </button>
+              <button data-unit="2" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Aquila Ascent</strong
+                  ><small>Mariel De Guzman</small></span
+                >
+              </button>
+              <button data-unit="3" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Ascent Peak</strong
+                  ><small>Imelda Clarianes</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u1-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Elizabeth Capa"
+                  ><span>EC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/zion-ascent/UM Elizabeth Capa.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Elizabeth Capa</h2>
+                  <p>
+                    Zion Ascent · <span data-count-unit="u1-0">3</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  src="assets/areas/ascent/banners/ascent-placeholder.png"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u1-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Zion Ascent</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Hannah Grace Capa"
+                  ><span>HC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/zion-ascent/agents/Hannah Grace Capa.png"
+                    alt="" /></span
+                ><strong>Hannah Grace Capa</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Maria Ronnette Atienza"
+                  ><span>MA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/zion-ascent/agents/Maria Ronnette Atienza.jpg"
+                    alt="" /></span
+                ><strong>Maria Ronnette Atienza</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Teresita Flores"
+                  ><span>TF</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/zion-ascent/agents/Teresita Flores.png"
+                    alt="" /></span
+                ><strong>Teresita Flores</strong><small>AGENT</small>
               </article>
             </div>
-
-            <!-- ASCENT TELOS PRIME -->
-            <div class="bm-branch">
-              <article class="bm-card bm-card-without-logo">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/ascent/ascent-telos-prime/BM Evelyn Pua.png"
-                    alt="BM Evelyn Pua"
-                  />
+          </section>
+          <div class="team-shell" data-unit-team="u1-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Rowena Joy Dimatulac"
+                  ><span>RD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/haizum-ascent/UM Rowena Joy Dimatulac.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Rowena Joy Dimatulac</h2>
+                  <p>
+                    Haizum Ascent · <span data-count-unit="u1-1">5</span> agents
+                  </p>
                 </div>
-                <div class="bm-logo has-team-logo">
-                  <img
-                    src="assets/areas/ascent/ascent-telos-prime/atp-logo.png"
-                    alt="Ascent Telos Prime team logo"
-                  />
-                </div>
-
-                <h3 class="bm-name">Ascent Telos Prime</h3>
-                <div class="bm-role">Branch Manager</div>
-
-                <p class="bm-placeholder bm-manager-name">Evelyn Pua</p>
+              </div>
+              <div class="art">
+                <img
+                  src="assets/areas/ascent/banners/haizum-ascent.png"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u1-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Haizum Ascent</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Al Andrew Carillo"
+                  ><span>AC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Al Andrew Carillo.png"
+                    alt="" /></span
+                ><strong>Al Andrew Carillo</strong><small>AGENT</small>
               </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Chris Venson Castillo"
+                  ><span>CC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Chris Venson Castillo.png"
+                    alt="" /></span
+                ><strong>Chris Venson Castillo</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Krishamer Villanueva"
+                  ><span>KV</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Krishamer Villanueva.jpg"
+                    alt="" /></span
+                ><strong>Krishamer Villanueva</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Marlowe Navarro"
+                  ><span>MN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Marlowe Navarro.png"
+                    alt="" /></span
+                ><strong>Marlowe Navarro</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Sharmaine Anne Gozon"
+                  ><span>SG</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/haizum-ascent/agents/Sharmaine Anne Gozon.png"
+                    alt="" /></span
+                ><strong>Sharmaine Anne Gozon</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u1-2" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Mariel De Guzman"
+                  ><span>MD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/aquila-ascent/UM Mariel De Guzman.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Mariel De Guzman</h2>
+                  <p>
+                    Aquila Ascent · <span data-count-unit="u1-2">4</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  src="assets/areas/ascent/banners/aquila-ascent.png"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u1-2" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Aquila Ascent</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Allyza Mae Viloria"
+                  ><span>AV</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/Allyza Mae Viloria.jpg"
+                    alt="" /></span
+                ><strong>Allyza Mae Viloria</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Anjanete Reyes"
+                  ><span>AR</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/Anjanete Reyes.jpg"
+                    alt="" /></span
+                ><strong>Anjanete Reyes</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Hanna Katrina Antonio"
+                  ><span>HA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/Hanna Katrina Antonio.jpg"
+                    alt="" /></span
+                ><strong>Hanna Katrina Antonio</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Nathania Fajardo"
+                  ><span>NF</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/Nathania Fajardo.jpg"
+                    alt="" /></span
+                ><strong>Nathania Fajardo</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u1-3" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Imelda Clarianes"
+                  ><span>IC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-draco/ascent-peak/UM Imelda Clarianes.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Imelda Clarianes</h2>
+                  <p>
+                    Ascent Peak · <span data-count-unit="u1-3">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  src="assets/areas/ascent/banners/ascent-peak.png"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u1-3" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Ascent Peak</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No agents are listed for this Unit Team.
+            </div>
+          </section>
+
+          <!-- Branch 2: Ascent Fantastic -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="2"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Roland Bongais"
+                ><span>RB</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/ascent/ascent-fantastic/BM Roland Bongais.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Roland Bongais</h2>
+                <p>
+                  Ascent Fantastic · 0 Unit Managers ·
+                  <span data-count-branch="2">0</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                src="assets/areas/ascent/banners/ascent-fantastic.png"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="2"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title units-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No Unit Manager teams are listed for this branch.
+            </div>
+          </div>
+
+          <!-- Branch 3: Ascent Oragon -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="3"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Mary Ellen Esmundo"
+                ><span>ME</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/ascent/ascent-oragon/BM Mary Ellen Esmundo.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Mary Ellen Esmundo</h2>
+                <p>
+                  Ascent Oragon · 0 Unit Managers ·
+                  <span data-count-branch="3">0</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                src="assets/areas/ascent/banners/mj-oragon.png"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="3"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title units-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No Unit Manager teams are listed for this branch.
+            </div>
+          </div>
+
+          <!-- Branch 4: Ascent Telos Prime -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="4"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Evelyn Pua"
+                ><span>EP</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/ascent/ascent-telos-prime/BM Evelyn Pua.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Evelyn Pua</h2>
+                <p>
+                  Ascent Telos Prime · 0 Unit Managers ·
+                  <span data-count-branch="4">0</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                src="assets/areas/ascent/banners/telos-prime.png"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="4"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title units-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No Unit Manager teams are listed for this branch.
             </div>
           </div>
         </div>
-      </section>
-      <div class="footer-accent">
-        <span
-          ><strong>PARAGON ASCENT</strong> &nbsp;&middot;&nbsp; Organization
-          Structure</span
-        ><span
-          >Financial Services &nbsp;&middot;&nbsp; Leadership &amp; Growth</span
-        >
       </div>
-    </main>
+    </div>
+    <div class="footer-accent">
+      <span
+        ><strong>PARAGON ASCENT</strong> &nbsp;&middot;&nbsp; Organization
+        Structure</span
+      ><span>THE MEGA PARAGON</span>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="JS/scroll-state.js"></script>
     <script src="JS/paragon-ascent.js"></script>
     <a class="back-to-top" href="#" aria-label="Back to top"
