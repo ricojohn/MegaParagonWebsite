@@ -141,17 +141,10 @@ $("pageBack").addEventListener("click", () => {
     changeStep("branches");
     return;
   }
-  if (
-    location.hash === "#team-explorer" ||
-    window.scrollY > $("team-explorer").offsetTop - 180
-  ) {
-    scrollToEl($("leadership"));
-    return;
-  }
   if (history.length > 1) {
     history.back();
   } else {
-    scrollToEl($("leadership"));
+    location.href = "about";
   }
 });
 
@@ -169,18 +162,21 @@ if (
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link) return;
-    e.preventDefault();
-    const href = link.getAttribute("href");
-    if (href === "#") {
-      smoothScroller.scrollTo(0);
-      return;
-    }
-    const target = document.querySelector(href);
-    if (target) scrollToEl(target);
-  });
 }
+
+// In-page anchors never push a hash into history, so Back always returns to the previous page.
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
+  e.preventDefault();
+  const href = link.getAttribute("href");
+  if (href === "#") {
+    if (smoothScroller) smoothScroller.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const target = document.querySelector(href);
+  if (target) scrollToEl(target);
+});
 
 render();

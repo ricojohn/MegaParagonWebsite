@@ -356,6 +356,7 @@ const hpImages = [
 const hpTabs = document.getElementById("hpTabs");
 const hpInd = document.getElementById("hpInd");
 const hpPanel = document.getElementById("hpPanel");
+const hpSelect = document.getElementById("hpSelect");
 if (hpTabs && hpInd && hpPanel) {
   let activeProduct = 0;
 
@@ -373,6 +374,7 @@ if (hpTabs && hpInd && hpPanel) {
     hpTabs.querySelectorAll("button").forEach((button, i) => {
       button.setAttribute("aria-selected", String(i === index));
     });
+    if (hpSelect) hpSelect.value = String(index);
     moveIndicator();
 
     const panel = document.createElement("div");
@@ -426,7 +428,19 @@ if (hpTabs && hpInd && hpPanel) {
     button.setAttribute("aria-selected", String(index === 0));
     button.addEventListener("click", () => renderProduct(index));
     hpTabs.appendChild(button);
+
+    if (hpSelect) {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = name;
+      hpSelect.appendChild(option);
+    }
   });
+  if (hpSelect) {
+    hpSelect.addEventListener("change", (event) =>
+      renderProduct(Number(event.target.value)),
+    );
+  }
   renderProduct(0);
   window.addEventListener("resize", moveIndicator);
 }
