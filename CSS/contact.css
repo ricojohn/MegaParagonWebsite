@@ -477,48 +477,6 @@ body.profile-nav-page {
   position: absolute;
   width: 100%;
 }
-/* Matches the home footer: navy base with soft aurora glows. */
-.contact-footer {
-  background:
-    radial-gradient(
-      520px 260px at 12% 35%,
-      rgba(31, 90, 138, 0.5),
-      transparent 72%
-    ),
-    radial-gradient(
-      460px 280px at 88% 70%,
-      rgba(217, 168, 92, 0.2),
-      transparent 72%
-    ),
-    var(--navy);
-  isolation: isolate;
-  overflow: hidden;
-}
-.contact-footer::before {
-  background:
-    radial-gradient(
-      320px 220px at 48% 20%,
-      rgba(42, 127, 176, 0.22),
-      transparent 72%
-    ),
-    radial-gradient(
-      280px 180px at 72% 90%,
-      rgba(217, 168, 92, 0.14),
-      transparent 72%
-    );
-  content: "";
-  filter: blur(30px);
-  inset: -40px;
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
-}
-.contact-footer .footer-content,
-.contact-footer .footer-bottom {
-  position: relative;
-  z-index: 1;
-}
-
 /* scroll reveal */
 .contact-page [data-reveal] {
   transition:
