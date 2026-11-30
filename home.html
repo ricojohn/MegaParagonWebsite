@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="CSS/styles.css?v=3.3" />
 
     <!-- Home-page styles control the video hero and announcements section. -->
-    <link rel="stylesheet" href="CSS/home.css?v=3.3" />
+    <link rel="stylesheet" href="CSS/home.css?v=3.4" />
 
     <!-- External icon library used by the social links and video controls. -->
     <link
@@ -386,19 +386,15 @@
       </section>
 
     <!-- Announcement detail modal. Its contents are filled dynamically when a
-         visitor selects an announcement card. -->
-    <div
+         visitor selects an announcement card. It is a native dialog:
+         showModal() moves focus inside, keeps Tab inside, closes on Escape
+         and makes the page behind it inert. -->
+    <dialog
       class="announcement-modal"
       id="homeAnnouncementModal"
-      aria-hidden="true"
+      aria-labelledby="homeAnnouncementModalTitle"
     >
-      <article
-        class="announcement-modal-card"
-        data-lenis-prevent
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="homeAnnouncementModalTitle"
-      >
+      <article class="announcement-modal-card" data-lenis-prevent>
         <!-- Closes the announcement dialog and returns focus to the page. -->
         <button
           class="announcement-modal-close"
@@ -415,7 +411,7 @@
         <h2 id="homeAnnouncementModalTitle"></h2>
         <p id="homeAnnouncementModalBody"></p>
       </article>
-    </div>
+    </dialog>
 
     <!-- Entry points: three paths into the site. -->
     <section class="hp-section hp-tiles" aria-label="Get started">
@@ -630,6 +626,7 @@
         <!-- Footer brand block and social media links. -->
         <div class="footer-section footer-brand">
           <img
+            loading="lazy"
             src="assets/mainlogo/The Mega Paragon Logo_Horizontal_Gold.png"
             alt="The Mega Paragon"
           />
@@ -676,7 +673,7 @@
           </div>
           <div class="footer-section footer-partners">
             <h4>Our Partners</h4>
-            <img src="assets/partners/prulife-logo.png" alt="Pru Life U.K." />
+            <img loading="lazy" src="assets/partners/prulife-logo.png" alt="Pru Life U.K." />
           </div>
         </div>
       </div>
@@ -701,7 +698,7 @@
     <!-- Announcement data/modal behavior, shared navigation behavior, and
          home video controls. -->
     <script src="JS/scroll-state.js?v=3.2"></script>
-    <script src="JS/announcements.js?v=3.2"></script>
+    <script src="JS/announcements.js?v=3.3"></script>
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3.9.1/tsparticles.slim.bundle.min.js"

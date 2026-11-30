@@ -1122,22 +1122,35 @@ html {
   text-transform: uppercase;
 }
 
-/* Announcement detail modal opened when a visitor selects a news card. */
+/* Announcement detail modal opened when a visitor selects a news card.
+   It is a native <dialog>. border, color, height, margin, max-* and width
+   reset the browser's default dialog box so it stays a full-screen overlay. */
 .announcement-modal {
   align-items: center;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   background: rgba(0, 15, 25, 0.78);
+  border: 0;
+  color: inherit;
   display: flex;
+  height: auto;
   inset: 0;
   justify-content: center;
+  margin: 0;
+  max-height: none;
+  max-width: none;
   opacity: 0;
   padding: 24px;
   pointer-events: none;
   position: fixed;
   transition: opacity 0.25s ease;
   visibility: hidden;
+  width: auto;
   z-index: 200;
+}
+/* The overlay colour comes from .announcement-modal itself. */
+.announcement-modal::backdrop {
+  background: transparent;
 }
 .announcement-modal.is-open {
   opacity: 1;
