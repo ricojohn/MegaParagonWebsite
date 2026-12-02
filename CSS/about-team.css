@@ -55,224 +55,6 @@ body.profile-nav-page {
   background: #f7f8fa;
 }
 
-/* Matches the home and contact footer: navy base with soft aurora glows. */
-.profile-nav-page .site-footer {
-  background:
-    radial-gradient(
-      520px 260px at 12% 35%,
-      rgba(31, 90, 138, 0.5),
-      transparent 72%
-    ),
-    radial-gradient(
-      460px 280px at 88% 70%,
-      rgba(217, 168, 92, 0.2),
-      transparent 72%
-    ),
-    var(--navy);
-  color: #a7b0c5;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 0;
-}
-.profile-nav-page .site-footer::before {
-  background:
-    radial-gradient(
-      320px 220px at 48% 20%,
-      rgba(42, 127, 176, 0.22),
-      transparent 72%
-    ),
-    radial-gradient(
-      280px 180px at 72% 90%,
-      rgba(217, 168, 92, 0.14),
-      transparent 72%
-    );
-  content: "";
-  filter: blur(30px);
-  inset: -40px;
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
-}
-.profile-nav-page .site-footer .footer-content,
-.profile-nav-page .site-footer .footer-bottom {
-  position: relative;
-  z-index: 1;
-}
-.profile-nav-page .site-footer .footer-content {
-  align-items: start;
-  column-gap: 48px;
-  grid-template-columns: 200px 1fr;
-  margin: 0 auto;
-  max-width: 1115px;
-  padding: 30px 0 34px;
-  width: min(1115px, calc(100% - 80px));
-}
-.profile-nav-page .site-footer .footer-brand {
-  min-width: 0;
-}
-.profile-nav-page .site-footer .footer-brand img {
-  display: block;
-  margin: 0 0 24px;
-  object-fit: contain;
-  width: 150px;
-}
-.profile-nav-page .site-footer .footer-commitment {
-  color: #fff !important;
-  font-size: 14px !important;
-  font-style: italic;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  line-height: 1.15 !important;
-  margin: 0 0 18px !important;
-  text-transform: uppercase;
-}
-.profile-nav-page .site-footer .footer-brand > h4 {
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  margin: 0 0 13px;
-  text-transform: uppercase;
-}
-.profile-nav-page .site-footer .social-links {
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-}
-.profile-nav-page .site-footer .social-links a {
-  background: transparent;
-  border: 1px solid #383838;
-  color: #a7b0c5;
-  font-size: 12px;
-  height: 30px;
-  width: 30px;
-}
-.profile-nav-page .site-footer .social-links a:hover {
-  background: transparent;
-  border-color: #d5a126;
-  color: #d5a126;
-  transform: translateY(-2px);
-}
-.profile-nav-page .site-footer .footer-categories {
-  align-items: start;
-  column-gap: 35px;
-  grid-template-columns:
-    minmax(85px, 0.7fr) minmax(135px, 1fr) minmax(135px, 1fr)
-    minmax(120px, 0.9fr);
-  align-self: center;
-}
-.profile-nav-page .site-footer .footer-categories .footer-section {
-  padding-top: 0;
-}
-.profile-nav-page .site-footer .footer-section h4 {
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  line-height: 1.1;
-  margin: 0 0 14px;
-}
-.profile-nav-page .site-footer .footer-section li {
-  margin: 0 0 8px;
-}
-.profile-nav-page .site-footer .footer-section li:last-child {
-  margin-bottom: 0;
-}
-.profile-nav-page .site-footer .footer-section a {
-  color: #a7b0c5;
-  font-size: 14px;
-  line-height: 1.4;
-}
-.profile-nav-page .site-footer .footer-section a:hover {
-  color: #d5a126;
-}
-.profile-nav-page .site-footer .footer-partners img {
-  margin-top: 2px;
-  max-width: 100%;
-  object-fit: contain;
-  width: 145px;
-}
-.profile-nav-page .site-footer .footer-bottom {
-  align-items: start;
-  border-top: 1px solid #d5a126;
-  color: #a7b0c5;
-  font-size: 14px;
-  margin: 0 auto;
-  padding: 18px 0 22px;
-  width: min(1115px, calc(100% - 80px));
-}
-.profile-nav-page .site-footer .footer-bottom a {
-  color: #a7b0c5;
-}
-.profile-nav-page .site-footer .footer-bottom a:hover {
-  color: #d5a126;
-}
-.profile-nav-page .site-footer .footer-center {
-  align-items: center;
-  gap: 20px;
-}
-.profile-nav-page .site-footer .footer-center .tagline,
-.profile-nav-page .site-footer .footer-center > span:last-child {
-  color: #a7b0c5;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-@media (max-width: 1000px) {
-  .profile-nav-page .site-footer .footer-content {
-    column-gap: 45px;
-    grid-template-columns: 200px 1fr;
-    padding: 36px 0 40px;
-    width: min(850px, calc(100% - 60px));
-  }
-  .profile-nav-page .site-footer .footer-categories {
-    column-gap: 30px;
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 35px;
-  }
-  .profile-nav-page .site-footer .footer-bottom {
-    width: min(850px, calc(100% - 60px));
-  }
-}
-
-@media (max-width: 700px) {
-  .profile-nav-page .site-footer .footer-content {
-    gap: 45px;
-    grid-template-columns: 1fr;
-    padding: 30px 0 34px;
-    width: calc(100% - 48px);
-  }
-  .profile-nav-page .site-footer .footer-brand img {
-    margin-bottom: 30px;
-    width: 160px;
-  }
-  .profile-nav-page .site-footer .footer-categories {
-    column-gap: 25px;
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 35px;
-  }
-  .profile-nav-page .site-footer .footer-bottom {
-    gap: 20px;
-    grid-template-columns: 1fr;
-    padding: 25px 0 30px;
-    text-align: center;
-    width: calc(100% - 48px);
-  }
-  .profile-nav-page .site-footer .footer-privacy,
-  .profile-nav-page .site-footer .footer-terms,
-  .profile-nav-page .site-footer .footer-center {
-    justify-self: center;
-  }
-  .profile-nav-page .site-footer .footer-privacy {
-    order: 1;
-  }
-  .profile-nav-page .site-footer .footer-center {
-    gap: 10px;
-    order: 2;
-  }
-  .profile-nav-page .site-footer .footer-terms {
-    order: 3;
-  }
-}
 .areas-small-title,
 .team-position {
   color: #d5a126;
@@ -587,7 +369,8 @@ body.profile-nav-page {
   border-radius: 26px;
   box-shadow: 0 14px 34px rgba(8, 45, 75, 0.14);
   cursor: pointer;
-  display: block;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   position: relative;
   text-decoration: none;
@@ -686,6 +469,9 @@ body.profile-nav-page {
   background-image: url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80");
 }
 .area-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 24px 24px 28px;
   text-align: center;
 }
@@ -703,7 +489,12 @@ body.profile-nav-page {
   margin: 0 auto 20px;
   max-width: 34em;
 }
+.area-content > p {
+  flex: 1;
+}
 .area-go {
+  align-self: center;
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;

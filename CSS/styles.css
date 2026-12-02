@@ -581,6 +581,64 @@ em {
   position: relative;
   z-index: 5;
 }
+/* Home-style footer: navy base with soft aurora glows (home, about, announcements). */
+.home-page .site-footer,
+.profile-nav-page .site-footer,
+.announcements-page .site-footer {
+  background:
+    radial-gradient(
+      520px 260px at 12% 35%,
+      rgba(31, 90, 138, 0.5),
+      transparent 72%
+    ),
+    radial-gradient(
+      460px 280px at 88% 70%,
+      rgba(217, 168, 92, 0.2),
+      transparent 72%
+    ),
+    var(--navy);
+  isolation: isolate;
+  overflow: hidden;
+}
+.home-page .site-footer::before,
+.profile-nav-page .site-footer::before,
+.announcements-page .site-footer::before {
+  background:
+    radial-gradient(
+      320px 220px at 48% 20%,
+      rgba(42, 127, 176, 0.22),
+      transparent 72%
+    ),
+    radial-gradient(
+      280px 180px at 72% 90%,
+      rgba(217, 168, 92, 0.14),
+      transparent 72%
+    );
+  content: "";
+  filter: blur(30px);
+  inset: -40px;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+.home-page .site-footer .footer-content,
+.profile-nav-page .site-footer .footer-content,
+.announcements-page .site-footer .footer-content,
+.home-page .site-footer .footer-bottom,
+.profile-nav-page .site-footer .footer-bottom,
+.announcements-page .site-footer .footer-bottom {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 1000px) {
+  .home-page .site-footer .footer-categories,
+  .profile-nav-page .site-footer .footer-categories,
+  .announcements-page .site-footer .footer-categories {
+    column-gap: 30px;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 35px;
+  }
+}
 .footer-content {
   /* Stacks the footer brand and link groups into one mobile column. */
   /* Main footer grid separating brand content from link categories. */

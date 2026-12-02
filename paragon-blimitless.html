@@ -8,376 +8,887 @@
       name="description"
       content="Paragon Be Limitless Area Manager organization chart."
     />
+
+    <!-- Page Tab Icon (for browser)-->
     <link rel="icon" type="image/png" href="assets/areas/pbl/pbl.png" />
-    <link rel="stylesheet" href="CSS/areas/paragon-central.css" />
-    <link rel="stylesheet" href="CSS/areas/paragon-blimitless.css" />
+
+    <link rel="stylesheet" href="CSS/styles.css?v=3.1" />
+    <link rel="stylesheet" href="CSS/areas/paragon-blimitless.css?v=3.2" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
   </head>
+
+  <!-- Main content of the Paragon Be Limitless Hierarchy page -->
   <body>
-    <main class="page">
-      <button
-        class="back-button"
-        type="button"
-        onclick="window.location.href = 'about.html'"
-        aria-label="Go back"
-      >
-        <span class="back-icon">&#8249;</span><span>Back</span>
-      </button>
-      <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <div class="eyebrow">Area Branch</div>
-          <h1 id="page-title">Paragon <span>Be Limitless</span></h1>
-          <p class="hero-subtitle">
+    <button
+      class="page-back-btn"
+      id="pageBack"
+      type="button"
+      aria-label="Go back"
+    >
+      <span class="back-symbol" aria-hidden="true"
+        ><i class="fa-solid fa-chevron-left"></i></span
+      ><span>Back</span>
+    </button>
+
+    <section
+      class="hero-shell"
+      id="leadership"
+      aria-label="Paragon Be Limitless leadership introduction"
+    >
+      <div class="hero-top">
+        <div class="area-opening">
+          <div class="eyebrow">Area Branch · The Mega Paragon</div>
+          <h1>Paragon <em>Be Limitless.</em></h1>
+          <p>
             A connected organization built around leadership, growth, and a
             shared commitment to financial empowerment.
           </p>
         </div>
-        <article class="am-card">
-          <div class="am-photo-wrap">
-            <img
-              class="am-photo"
-              src="assets/areas/pbl/am-pbl.png"
-              alt="Paragon Be Limitless Area Manager"
-            />
-          </div>
-          <div class="am-info">
-            <div class="am-role">Area Manager</div>
-            <div class="am-name-row">
-              <div class="am-name">Brian Neil Borje</div>
+        <div class="hero-portrait">
+          <img
+            alt="Paragon Be Limitless Area Manager Brian Neil Borje"
+            src="assets/areas/pbl/am-pbl.png"
+          />
+        </div>
+        <div class="leader-copy">
+          <div class="eyebrow">Meet the Area Manager</div>
+          <h2>Brian Neil Borje</h2>
+          <p>
+            Brian Neil Borje brings experience in financial services,
+            entrepreneurship, leadership, and personal development. His work
+            has included leading large teams and mentoring people across
+            different industries.
+          </p>
+          <div class="hero-highlights">
+            <div class="hero-highlight">
+              <b>Executive Branch Head</b
+              ><small>AXA · Led 3 branches and 500+ people (2014–2023)</small>
             </div>
-            <div class="am-profile">
-              <section class="am-profile-group">
-                <h3>Education</h3>
-                <ul>
-                  <li>BS in Psychology - Centro Escolar University</li>
-                </ul>
-              </section>
-              <section class="am-profile-group">
-                <h3>Career &amp; Leadership</h3>
-                <ul>
-                  <li>
-                    CEO/Founder - Clarity Integrated Solutions, a digital and
-                    e-commerce marketing agency
-                  </li>
-                  <li>
-                    Insular Life - currently leading 2 branches with 150+
-                    personnel
-                  </li>
-                  <li>
-                    AXA (2014-2023) - Executive Branch Head, leading 3 branches
-                    with 500+ people
-                  </li>
-                  <li>BPO Industry (2003-2011) - longest work experience</li>
-                  <li>
-                    Youth Leader (2011-2014) - led thousands of young people
-                  </li>
-                </ul>
-              </section>
-              <section class="am-profile-group">
-                <h3>Awards &amp; Professional Recognition</h3>
-                <ul>
-                  <li>Consistent international leadership awards</li>
-                  <li>GAMA Platinum - Be Limitless Academy (2020)</li>
-                </ul>
-              </section>
-              <section class="am-profile-group">
-                <h3>Coaching, Leadership &amp; Personal Development</h3>
-                <ul>
-                  <li>
-                    Works with CEOs, entrepreneurs, celebrities, and influencers
-                  </li>
-                  <li>
-                    Teaches self-mastery, inner healing, and transformational
-                    leadership
-                  </li>
-                  <li>
-                    Leadership experience managing large teams across multiple
-                    branches
-                  </li>
-                  <li>
-                    Youth leadership experience involving thousands of young
-                    people
-                  </li>
-                </ul>
-              </section>
-              <section class="am-profile-group">
-                <h3>Entrepreneurship</h3>
-                <ul>
-                  <li>CEO/Founder - Clarity Integrated Solutions</li>
-                  <li>Leads a digital and e-commerce marketing agency</li>
-                </ul>
-                <div class="am-agents">
-                  <div class="agent-card">
-                    <div class="agent-photo">
-                      <img
-                        src="assets/areas/pbl/agents/Aldwin Yancy Carta Alonte.png"
-                        alt="Aldwin Yancy Carta Alonte"
-                      />
-                    </div>
-                    <div class="agent-info">
-                      <div class="agent-role">Agent</div>
-                      <div class="agent-name">Aldwin Yancy Carta Alonte</div>
-                    </div>
-                  </div>
-                  <div class="agent-card">
-                    <div class="agent-photo">
-                      <img
-                        src="assets/areas/pbl/agents/Luigi Earl Santos.jpg"
-                        alt="Luigi Earl Santos"
-                      />
-                    </div>
-                    <div class="agent-info">
-                      <div class="agent-role">Agent</div>
-                      <div class="agent-name">Luigi Earl Santos</div>
-                    </div>
-                  </div>
-                </div>
-              </section>
+            <div class="hero-highlight">
+              <b>GAMA Platinum</b><small>Be Limitless Academy · 2020</small>
+            </div>
+            <div class="hero-highlight">
+              <b>Entrepreneurship</b
+              ><small>Founder · Clarity Integrated Solutions</small>
             </div>
           </div>
-        </article>
-      </section>
-      <section
-        class="chart-section"
-        aria-label="Paragon Be Limitless organization chart"
-      >
-        <div class="org-chart">
-          <span class="main-connector"></span
-          ><span class="horizontal-connector"></span>
-          <h2 class="mobile-chart-title">Branch Managers of Be Limitless</h2>
-          <div class="bm-grid">
-            <div class="bm-branch">
-              <article class="bm-card bm-card-without-logo">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/pbl/team-campillo/BM Reynaldo Campillo.png"
-                    alt="BM Reynaldo Campillo"
-                  />
-                </div>
-                <h3 class="bm-name">TEAM CAMPILLO</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">Reynaldo Campillo</p>
-              </article>
-            </div>
-            <div class="bm-branch">
-              <article class="bm-card bm-card-without-logo bm-card-with-agents">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/pbl/team-guinte/BM Marilou Taneo Guinte.jpg"
-                    alt="BM Marilou Taneo Guinte"
-                  />
-                </div>
-                <h3 class="bm-name">TEAM GUINTE</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">
-                  Marilou Taneo Guinte
-                </p>
-                <details class="team-expander">
-                  <summary
-                    aria-label="Expand Unit Managers"
-                    title="Expand Unit Managers"
-                  >
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-                  <div class="team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Team Guinte
-                    </h4>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/pbl/team-guinte/team-araneta/UM Roderick Belarmino Araneta Jr..png"
-                          alt="UM Roderick Belarmino Araneta Jr."
-                        />
-                      </div>
-                      <h3 class="bm-name">Team Araneta</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">
-                        Roderick Belarmino Araneta Jr.
-                      </p>
-                      <div class="bm-agents">
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/pbl/team-guinte/team-araneta/agents/Cybelle Basa Araneta.jpg"
-                              alt="Cybelle Basa Araneta"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Cybelle Basa Araneta</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/pbl/team-guinte/team-araneta/agents/Lailani Gurtiza Alipado.jpg"
-                              alt="Lailani Gurtiza Alipado"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">
-                              Lailani Gurtiza Alipado
-                            </div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/pbl/team-guinte/team-araneta/agents/Raquel Belarmino Araneta.jpg"
-                              alt="Raquel Belarmino Araneta"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">
-                              Raquel Belarmino Araneta
-                            </div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/pbl/team-guinte/team-araneta/agents/Ricky Guntinas Chavez.jpg"
-                              alt="Ricky Guntinas Chavez"
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">Ricky Guntinas Chavez</div>
-                          </div>
-                        </div>
-                        <div class="agent-card">
-                          <div class="agent-photo">
-                            <img
-                              src="assets/areas/pbl/team-guinte/team-araneta/agents/Rolando R. Paguirigan Jr_.jpg"
-                              alt="Rolando R. Paguirigan Jr."
-                            />
-                          </div>
-                          <div class="agent-info">
-                            <div class="agent-role">Agent</div>
-                            <div class="agent-name">
-                              Rolando R. Paguirigan Jr.
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/pbl/team-guinte/team-maravilla/UM Mark Anthony Galit Maravilla.png"
-                          alt="UM Mark Anthony Galit Maravilla"
-                        />
-                      </div>
-                      <h3 class="bm-name">Team Maravilla</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Mark Anthony Galit Maravilla</p>
-                    </section>
-                  </div>
-                </details>
-              </article>
-            </div>
-            <div class="bm-branch">
-              <article class="bm-card bm-card-without-logo">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/pbl/team-jimenez/BM Maria Cristina Jimenez.jpg"
-                    alt="BM Maria Cristina Jimenez"
-                  />
-                </div>
-                <h3 class="bm-name">TEAM JIMENEZ</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">
-                  Maria Cristina Jimenez
-                </p>
-              </article>
-            </div>
-            <div class="bm-branch">
-              <article class="bm-card bm-card-without-logo">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/pbl/team-maquinana/BM Salvacion Maquinana_.png"
-                    alt="BM Salvacion Maquinana"
-                  />
-                </div>
-                <h3 class="bm-name">TEAM MAQUINANA</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">
-                  Salvacion Maquinana
-                </p>
-                <details class="team-expander">
-                  <summary
-                    aria-label="Expand Unit Managers"
-                    title="Expand Unit Managers"
-                  >
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-                  <div class="team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Team Maquinana
-                    </h4>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/pbl/team-maquinana/team-ardena/UM Jamer Ardena.png"
-                          alt="UM Jamer Ardena"
-                        />
-                      </div>
-                      <h3 class="bm-name">Team Ardena</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Jamer Ardena</p>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/pbl/team-maquinana/team-padua/UM Reynante Padua Jr..png"
-                          alt="UM Reynante Padua Jr."
-                        />
-                      </div>
-                      <h3 class="bm-name">Team Padua</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Reynante Padua Jr.</p>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/pbl/team-maquinana/team-recote/UM Peter Recote Jr..png"
-                          alt="UM Peter Recote Jr."
-                        />
-                      </div>
-                      <h3 class="bm-name">Team Recote</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Peter Recote Jr.</p>
-                    </section>
-                  </div>
-                </details>
-              </article>
-            </div>
+          <a class="hero-link" href="#team-explorer"
+            >Explore Our Branch Teams
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i
+          ></a>
+        </div>
+      </div>
+      <div class="hero-credentials">
+        <div class="credential-title">
+          <div>
+            <div class="eyebrow">Experience · Education · Recognition</div>
+            <h2>Leadership &amp; Credentials</h2>
           </div>
         </div>
-      </section>
-      <div class="footer-accent">
-        <span
-          ><strong>PARAGON BE LIMITLESS</strong> &nbsp;&middot;&nbsp;
-          Organization Structure</span
-        ><span
-          >Financial Services &nbsp;&middot;&nbsp; Leadership &amp; Growth</span
-        >
+        <div class="credential-grid">
+          <section class="credential-group" data-reveal>
+            <h3>Career &amp; Leadership</h3>
+            <ul>
+              <li>
+                CEO/Founder - Clarity Integrated Solutions, a digital and
+                e-commerce marketing agency
+              </li>
+              <li>
+                Insular Life - currently leading 2 branches with 150+ personnel
+              </li>
+              <li>
+                AXA (2014-2023) - Executive Branch Head, leading 3 branches with
+                500+ people
+              </li>
+              <li>BPO Industry (2003-2011) - longest work experience</li>
+              <li>
+                Youth Leader (2011-2014) - led thousands of young people
+              </li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Awards &amp; Professional Recognition</h3>
+            <ul>
+              <li>Consistent international leadership awards</li>
+              <li>GAMA Platinum - Be Limitless Academy (2020)</li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Education</h3>
+            <ul>
+              <li>BS in Psychology - Centro Escolar University</li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Coaching, Leadership &amp; Personal Development</h3>
+            <ul>
+              <li>
+                Works with CEOs, entrepreneurs, celebrities, and influencers
+              </li>
+              <li>
+                Teaches self-mastery, inner healing, and transformational
+                leadership
+              </li>
+              <li>
+                Leadership experience managing large teams across multiple
+                branches
+              </li>
+              <li>
+                Youth leadership experience involving thousands of young people
+              </li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Entrepreneurship</h3>
+            <ul>
+              <li>CEO/Founder - Clarity Integrated Solutions</li>
+              <li>Leads a digital and e-commerce marketing agency</li>
+            </ul>
+          </section>
+        </div>
       </div>
-    </main>
+      <section
+        class="agents-section"
+        aria-label="Area Manager direct agents"
+      >
+        <div class="section-title" data-reveal>
+          <div>
+            <div class="eyebrow">Reporting to the Area Manager</div>
+            <h2>Direct Agents</h2>
+          </div>
+        </div>
+        <div class="agents">
+          <article class="agent" data-reveal>
+            <span class="portrait large" aria-label="Aldwin Yancy Carta Alonte"
+              ><span>AA</span
+              ><img
+                loading="lazy"
+                src="assets/areas/pbl/agents/Aldwin Yancy Carta Alonte.png"
+                alt=""
+            /></span>
+            <strong>Aldwin Yancy Carta Alonte</strong><small>AGENT</small>
+          </article>
+          <article class="agent" data-reveal>
+            <span class="portrait large" aria-label="Luigi Earl Santos"
+              ><span>LS</span
+              ><img
+                loading="lazy"
+                src="assets/areas/pbl/agents/Luigi Earl Santos.jpg"
+                alt=""
+            /></span>
+            <strong>Luigi Earl Santos</strong><small>AGENT</small>
+          </article>
+        </div>
+      </section>
+      <a href="#team-explorer" class="scroll-invite"
+        >Meet Our Branch Teams
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i
+      ></a>
+    </section>
+
+    <div class="directory-wrap" id="team-explorer">
+      <div class="wrap">
+        <div class="directory-heading">
+          <div class="eyebrow">Paragon Be Limitless / Meet the teams</div>
+          <h2>Explore Our Branch Teams</h2>
+          <p>Discover the leaders and people behind each branch.</p>
+        </div>
+        <nav
+          class="breadcrumbs"
+          id="crumbs"
+          aria-label="Team explorer breadcrumb"
+        ></nav>
+        <div id="branchTiles">
+          <div class="section-title" data-reveal>
+            <div>
+              <div class="eyebrow">Our Branches</div>
+              <h2>Select a branch</h2>
+            </div>
+          </div>
+          <div class="branch-grid">
+            <button
+              class="branch-banner-card"
+              data-branch="0"
+              data-reveal
+              aria-label="Explore Team Campillo"
+            >
+              <div class="branch-banner-visual">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Team Campillo placeholder branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Team Campillo</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="1"
+              data-reveal
+              aria-label="Explore Team Guinte"
+            >
+              <div class="branch-banner-visual">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Team Guinte placeholder branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Team Guinte</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="2"
+              data-reveal
+              aria-label="Explore Team Jimenez"
+            >
+              <div class="branch-banner-visual">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Team Jimenez placeholder branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Team Jimenez</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="3"
+              data-reveal
+              aria-label="Explore Team Maquinana"
+            >
+              <div class="branch-banner-visual">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Team Maquinana placeholder branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Team Maquinana</h3></div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div>
+          <!-- Branch 0: Team Campillo -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="0"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Reynaldo Campillo"
+                ><span>RC</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/pbl/team-campillo/BM Reynaldo Campillo.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Reynaldo Campillo</h2>
+                <p>
+                  Team Campillo · 0 Unit Managers ·
+                  <span data-count-branch="0">0</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="0"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No Unit Manager teams are listed for this branch.
+            </div>
+          </div>
+
+          <!-- Branch 1: Team Guinte -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="1"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Marilou Taneo Guinte"
+                ><span>MG</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/pbl/team-guinte/BM Marilou Taneo Guinte.jpg"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Marilou Taneo Guinte</h2>
+                <p>
+                  Team Guinte · 2 Unit Managers ·
+                  <span data-count-branch="1">5</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="1"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore Team Araneta"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                    alt="Team Araneta placeholder banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Team Araneta</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Team Maravilla"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                    alt="Team Maravilla placeholder banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Team Maravilla</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="1"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span
+                  ><strong>Team Araneta</strong
+                  ><small>Roderick Belarmino Araneta Jr.</small></span
+                >
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Team Maravilla</strong
+                  ><small>Mark Anthony Galit Maravilla</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u1-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span
+                  class="portrait large"
+                  aria-label="Roderick Belarmino Araneta Jr."
+                  ><span>RA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-guinte/team-araneta/UM Roderick Belarmino Araneta Jr..png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Roderick Belarmino Araneta Jr.</h2>
+                  <p>
+                    Team Araneta ·
+                    <span data-count-unit="u1-0">5</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u1-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Araneta</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Cybelle Basa Araneta"
+                  ><span>CA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-guinte/team-araneta/agents/Cybelle Basa Araneta.jpg"
+                    alt="" /></span
+                ><strong>Cybelle Basa Araneta</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span
+                  class="portrait large"
+                  aria-label="Lailani Gurtiza Alipado"
+                  ><span>LA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-guinte/team-araneta/agents/Lailani Gurtiza Alipado.jpg"
+                    alt="" /></span
+                ><strong>Lailani Gurtiza Alipado</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span
+                  class="portrait large"
+                  aria-label="Raquel Belarmino Araneta"
+                  ><span>RA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-guinte/team-araneta/agents/Raquel Belarmino Araneta.jpg"
+                    alt="" /></span
+                ><strong>Raquel Belarmino Araneta</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Ricky Guntinas Chavez"
+                  ><span>RC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-guinte/team-araneta/agents/Ricky Guntinas Chavez.jpg"
+                    alt="" /></span
+                ><strong>Ricky Guntinas Chavez</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span
+                  class="portrait large"
+                  aria-label="Rolando R. Paguirigan Jr."
+                  ><span>RP</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-guinte/team-araneta/agents/Rolando R. Paguirigan Jr_.jpg"
+                    alt="" /></span
+                ><strong>Rolando R. Paguirigan Jr.</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u1-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span
+                  class="portrait large"
+                  aria-label="Mark Anthony Galit Maravilla"
+                  ><span>MM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-guinte/team-maravilla/UM Mark Anthony Galit Maravilla.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Mark Anthony Galit Maravilla</h2>
+                  <p>
+                    Team Maravilla ·
+                    <span data-count-unit="u1-1">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u1-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Maravilla</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No agents are listed for this Unit Team.
+            </div>
+          </section>
+
+          <!-- Branch 2: Team Jimenez -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="2"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Maria Cristina Jimenez"
+                ><span>MJ</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/pbl/team-jimenez/BM Maria Cristina Jimenez.jpg"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Maria Cristina Jimenez</h2>
+                <p>
+                  Team Jimenez · 0 Unit Managers ·
+                  <span data-count-branch="2">0</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="2"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No Unit Manager teams are listed for this branch.
+            </div>
+          </div>
+
+          <!-- Branch 3: Team Maquinana -->
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="3"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Salvacion Maquinana"
+                ><span>SM</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/pbl/team-maquinana/BM Salvacion Maquinana_.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Salvacion Maquinana</h2>
+                <p>
+                  Team Maquinana · 3 Unit Managers ·
+                  <span data-count-branch="3">0</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="3"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore Team Ardena"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                    alt="Team Ardena placeholder banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Team Ardena</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Team Padua"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                    alt="Team Padua placeholder banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Team Padua</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="2"
+                data-reveal
+                aria-label="Explore Team Recote"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                    alt="Team Recote placeholder banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Team Recote</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="3"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span><strong>Team Ardena</strong><small>Jamer Ardena</small></span>
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Team Padua</strong
+                  ><small>Reynante Padua Jr.</small></span
+                >
+              </button>
+              <button data-unit="2" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Team Recote</strong
+                  ><small>Peter Recote Jr.</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u3-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Jamer Ardena"
+                  ><span>JA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-maquinana/team-ardena/UM Jamer Ardena.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Jamer Ardena</h2>
+                  <p>
+                    Team Ardena · <span data-count-unit="u3-0">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u3-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Ardena</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No agents are listed for this Unit Team.
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u3-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Reynante Padua Jr."
+                  ><span>RP</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-maquinana/team-padua/UM Reynante Padua Jr..png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Reynante Padua Jr.</h2>
+                  <p>
+                    Team Padua · <span data-count-unit="u3-1">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u3-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Padua</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No agents are listed for this Unit Team.
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u3-2" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Peter Recote Jr."
+                  ><span>PR</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-maquinana/team-recote/UM Peter Recote Jr..png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Peter Recote Jr.</h2>
+                  <p>
+                    Team Recote · <span data-count-unit="u3-2">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/pbl/banners/pbl-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u3-2" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Recote</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="teams-empty">
+              No agents are listed for this Unit Team.
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="footer-accent">
+      <span
+        ><strong>PARAGON BE LIMITLESS</strong> &nbsp;&middot;&nbsp; Organization
+        Structure</span
+      ><span>THE MEGA PARAGON</span>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="JS/scroll-state.js"></script>
-    <script src="JS/paragon-blimitless.js"></script>
+    <script src="JS/paragon-blimitless.js?v=3.2"></script>
     <a class="back-to-top" href="#" aria-label="Back to top"
       ><span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span
       ><span class="back-to-top-label">Back to top</span></a

@@ -337,9 +337,12 @@ function showAnnouncementModal(card, prefix) {
     card.querySelector(".event-date").textContent;
   modal.querySelector("h2").textContent = card.querySelector("h3").textContent;
   modal.querySelector("p").textContent = card.querySelector("p").textContent;
-  modal.setAttribute("aria-hidden", "false");
   modal.classList.add("is-open");
   document.body.classList.add("announcement-modal-open");
+  // showModal() moves focus into the dialog, keeps Tab inside it, closes it on
+  // Escape and makes the page behind it inert. Older browsers without it still
+  // get the visual modal from the is-open class.
+  if (typeof modal.showModal === "function" && !modal.open) modal.showModal();
 }
 
 function setupAnnouncementInteractions() {
@@ -391,14 +394,21 @@ function setupAnnouncementInteractions() {
   });
 
   document.querySelectorAll(".announcement-modal").forEach((modal) => {
+    // Shared cleanup for every way the dialog closes (close button or Escape).
+    // Focus returns to the card's Read More control once the page is no longer inert.
+    const resetModal = () => {
+      modal.classList.remove("is-open");
+      document.body.classList.remove("announcement-modal-open");
+      activeAnnouncementTrigger?.focus();
+      activeAnnouncementTrigger = null;
+    };
+    modal.addEventListener("close", resetModal);
     modal
       .querySelector(".announcement-modal-close")
       ?.addEventListener("click", () => {
-        activeAnnouncementTrigger?.focus();
-        modal.setAttribute("aria-hidden", "true");
-        modal.classList.remove("is-open");
-        document.body.classList.remove("announcement-modal-open");
-        activeAnnouncementTrigger = null;
+        // close() fires the "close" event, which runs resetModal.
+        if (modal.open && typeof modal.close === "function") modal.close();
+        else resetModal();
       });
   });
 }

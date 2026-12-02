@@ -593,50 +593,6 @@ body.home-page {
   }
 }
 
-/* Matches the home footer to the dominant navy used by the hero background. */
-.home-page .site-footer {
-  background:
-    radial-gradient(
-      520px 260px at 12% 35%,
-      rgba(31, 90, 138, 0.5),
-      transparent 72%
-    ),
-    radial-gradient(
-      460px 280px at 88% 70%,
-      rgba(217, 168, 92, 0.2),
-      transparent 72%
-    ),
-    var(--navy);
-  isolation: isolate;
-  overflow: hidden;
-}
-
-/* Repeats the hero's soft aurora motion behind the footer content. */
-.home-page .site-footer::before {
-  background:
-    radial-gradient(
-      320px 220px at 48% 20%,
-      rgba(42, 127, 176, 0.22),
-      transparent 72%
-    ),
-    radial-gradient(
-      280px 180px at 72% 90%,
-      rgba(217, 168, 92, 0.14),
-      transparent 72%
-    );
-  content: "";
-  filter: blur(30px);
-  inset: -40px;
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
-}
-.home-page .site-footer .footer-content,
-.home-page .site-footer .footer-bottom {
-  position: relative;
-  z-index: 1;
-}
-
 /* Hero call-to-action buttons and their gold/outlined variants. */
 .hero .cta {
   display: flex;
@@ -1166,22 +1122,35 @@ html {
   text-transform: uppercase;
 }
 
-/* Announcement detail modal opened when a visitor selects a news card. */
+/* Announcement detail modal opened when a visitor selects a news card.
+   It is a native <dialog>. border, color, height, margin, max-* and width
+   reset the browser's default dialog box so it stays a full-screen overlay. */
 .announcement-modal {
   align-items: center;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   background: rgba(0, 15, 25, 0.78);
+  border: 0;
+  color: inherit;
   display: flex;
+  height: auto;
   inset: 0;
   justify-content: center;
+  margin: 0;
+  max-height: none;
+  max-width: none;
   opacity: 0;
   padding: 24px;
   pointer-events: none;
   position: fixed;
   transition: opacity 0.25s ease;
   visibility: hidden;
+  width: auto;
   z-index: 200;
+}
+/* The overlay colour comes from .announcement-modal itself. */
+.announcement-modal::backdrop {
+  background: transparent;
 }
 .announcement-modal.is-open {
   opacity: 1;
@@ -3327,6 +3296,127 @@ html.lenis body {
     aspect-ratio: 4 / 3;
     margin-top: 24px;
     width: calc(100% - 40px);
+  }
+}
+
+/* Audience cards on tablet (631–900px): 2 + 1 layout, last card full width. */
+@media (min-width: 631px) and (max-width: 900px) {
+  .home-page .hp-tgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-page .hp-tile:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phone (≤630px): audience cards become compact rows with the icon on the
+   left, and the insurance tabs collapse into a select. */
+.home-page .hp-drop-label,
+.home-page .hp-select {
+  display: none;
+}
+@media (max-width: 630px) {
+  .home-page .hp-tgrid {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-page .hp-tile {
+    border-radius: 15px;
+    column-gap: 12px;
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    padding: 16px;
+    row-gap: 4px;
+  }
+  .home-page .hp-tile .hp-ic {
+    font-size: 21px;
+    grid-row: 1 / 4;
+    height: 42px;
+    width: 42px;
+  }
+  .home-page .hp-tile h3 {
+    font-size: 15px;
+    margin: 0;
+  }
+  .home-page .hp-tile p {
+    font-size: 12px;
+    margin: 0;
+  }
+  .home-page .hp-tile .hp-go {
+    font-size: 12px;
+  }
+
+  .home-page #find {
+    padding: 62px 0 54px;
+  }
+  .home-page #find .hp-wrap {
+    padding: 0 17px;
+  }
+  .home-page #find .hp-center {
+    margin-bottom: 25px;
+  }
+  .home-page #find h2 {
+    font-size: 29px;
+  }
+  .home-page #find .hp-mut {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 auto;
+  }
+  .home-page #find .hp-tabs {
+    display: none;
+  }
+  .home-page #find .hp-drop-label {
+    color: #cbd5e1;
+    display: block;
+    font-size: 12px;
+    margin: 0 0 7px;
+  }
+  .home-page #find .hp-select {
+    background: #122c4c;
+    border: 1px solid #526780;
+    border-radius: 12px;
+    color: #fff;
+    display: block;
+    font: 700 14px system-ui;
+    height: 48px;
+    margin: 0 0 18px;
+    padding: 0 15px;
+    width: 100%;
+  }
+  .home-page #find .hp-panel {
+    border-radius: 18px;
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-page #find .hp-panel > div:first-child {
+    padding: 25px 22px;
+  }
+  .home-page #find .hp-panel h3 {
+    font-size: 24px;
+  }
+  .home-page #find .hp-panel p {
+    font-size: 13px;
+  }
+  .home-page #find .hp-art {
+    height: 235px;
+    min-height: 0;
+  }
+  .home-page #find .hp-btns {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-page #find .hp-btn {
+    font-size: 12px;
+    justify-content: center;
+    padding: 10px 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-page #find .hp-art {
+    height: 195px;
   }
 }
 

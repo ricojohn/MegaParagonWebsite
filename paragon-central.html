@@ -16,15 +16,8 @@
       href="assets/areas/central/Brand%20Logo/Paragon%20Central%20Logo_1.png"
     />
 
-    <link rel="stylesheet" href="CSS/areas/paragon-central.css" />
-    <style>
-      body {
-        background:
-          linear-gradient(rgba(5, 5, 5, 0.58), rgba(5, 5, 5, 0.72)),
-          url("assets/areas/central/central-bg.png") center / cover fixed;
-        background-color: #050505;
-      }
-    </style>
+    <link rel="stylesheet" href="CSS/styles.css?v=3.1" />
+    <link rel="stylesheet" href="CSS/areas/paragon-central.css?v=3.2" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -33,1440 +26,2134 @@
 
   <!-- Main content of the Paragon Central Hierarchy page -->
   <body>
-    <main class="page">
-      <!-- Back button and hero section -->
-      <button
-        class="back-button"
-        type="button"
-        onclick="window.location.href = 'about.html'"
-        aria-label="Go back"
-      >
-        <span class="back-icon">&#8249;</span><span>Back</span>
-      </button>
-      <!-- Hero section for Paragon Central -->
-      <section class="hero" aria-labelledby="page-title">
-        <!-- Main Heading for Paragon Central -->
-        <div>
-          <div class="eyebrow">Area Branch</div>
-          <h1 id="page-title">Paragon <span>Central</span></h1>
-          <p class="hero-subtitle">
+    <button
+      class="page-back-btn"
+      id="pageBack"
+      type="button"
+      aria-label="Go back"
+    >
+      <span class="back-symbol" aria-hidden="true"
+        ><i class="fa-solid fa-chevron-left"></i></span
+      ><span>Back</span>
+    </button>
+
+    <section
+      class="hero-shell"
+      id="leadership"
+      data-layout="2"
+      aria-label="Paragon Central leadership introduction"
+    >
+      <div class="hero-top">
+        <div class="area-opening">
+          <div class="eyebrow">Area Branch · The Mega Paragon</div>
+          <h1>Paragon <em>Central.</em></h1>
+          <p>
             A connected organization built around leadership, growth, and a
             shared commitment to financial empowerment.
           </p>
         </div>
-        <!-- Area Manager Card -->
-        <article class="am-card">
-          <div class="am-photo-wrap">
-            <img
-              class="am-photo"
-              src="assets/areas/central/am-central.png"
-              alt="Coach Jerome Astorga, Area Manager of Paragon Central"
-            />
-          </div>
-          <div class="am-info">
-            <div class="am-role">Area Manager</div>
-            <div class="am-name-row">
-              <div class="am-name">Coach Jerome Astorga</div>
+        <div class="hero-portrait">
+          <img
+            alt="Area Manager Coach Jerome Astorga"
+            src="assets/areas/central/am-central.png"
+            id="heroPhoto"
+          />
+        </div>
+        <div class="leader-copy">
+          <div class="eyebrow">Meet the Area Manager</div>
+          <h2>Coach Jerome Astorga</h2>
+          <p>
+            With experience spanning financial services, professional
+            development, and coaching, Coach Jerome brings a broad perspective
+            to leading Paragon Central. His background includes leadership roles
+            in finance, qualifications in financial planning and life coaching,
+            and initiatives focused on financial literacy and purposeful living.
+          </p>
+          <div class="hero-highlights">
+            <div class="hero-highlight">
+              <b>Juris Doctor</b><small>Arellano Law Foundation</small>
             </div>
-            <!-- Area Manager Profile -->
-            <div class="am-profile">
-              <!-- Education & Professional Certifications -->
-              <section class="am-profile-group">
-                <h3>Education &amp; Professional Certifications</h3>
-                <h4>Academic Background</h4>
-                <ul>
-                  <li>
-                    Cum Laude graduate and Leadership Awardee - San Beda College
-                  </li>
-                  <li>
-                    Juris Doctor (JD) degree holder - Arellano Law Foundation
-                  </li>
-                </ul>
-                <h4>Professional Certifications</h4>
-                <ul>
-                  <li>LEAN and Six Sigma Black Belt certifications</li>
-                  <li>Certified Financial Planning Professional (CFPP)</li>
-                  <li>Certified Life Coach - trained in Chicago, Illinois</li>
-                  <li>
-                    Certified Yaman Coach - Personal Finance Advisers
-                    Philippines Corporation
-                  </li>
-                </ul>
-              </section>
-              <!-- Career & Leadership -->
-              <section class="am-profile-group">
-                <h3>Career &amp; Leadership</h3>
-                <ul>
-                  <li>Area Manager - Pru Life Insurance Corporation of UK</li>
-                  <li>Former CITO and Head of Claims in a finance company</li>
-                  <li>Held various key positions at Citibank</li>
-                  <li>
-                    The only accredited Sales and Development Trainer in his
-                    former company
-                  </li>
-                  <li>Successfully established a call center</li>
-                  <li>Implemented an automated claims system</li>
-                </ul>
-              </section>
-              <!-- Awards & Professional Recognition -->
-              <section class="am-profile-group">
-                <h3>Awards &amp; Professional Recognition</h3>
-                <ul>
-                  <li>Cum Laude graduate and Leadership Awardee</li>
-                  <li>Member of the Million Dollar Round Table (MDRT)</li>
-                  <li>Member of GAMA Philippines</li>
-                </ul>
-              </section>
-              <!-- Coaching, Training & Development -->
-              <section class="am-profile-group">
-                <h3>Coaching, Training &amp; Development</h3>
-                <ul>
-                  <li>Certified Life Coach</li>
-                  <li>Certified Yaman Coach</li>
-                  <li>
-                    The only accredited Sales and Development Trainer in his
-                    former company
-                  </li>
-                  <li>Leads a team of Life and Wealth Coaches</li>
-                  <li>
-                    Provides leadership, financial literacy, and professional
-                    development initiatives
-                  </li>
-                </ul>
-              </section>
-              <!-- Partnerships & Community Engagement -->
-              <section class="am-profile-group">
-                <h3>Partnerships &amp; Community Engagement</h3>
-                <p>
-                  Leads Life and Wealth Coaches partnered with various
-                  institutions, including:
-                </p>
-                <ul>
-                  <li>Philippine National Police (PNP)</li>
-                  <li>Philippine Marine Corps</li>
-                  <li>Philippine Coast Guard</li>
-                  <li>Department of Health (DOH)</li>
-                  <li>PLDT, PUP, TUP, FEU, MBC, and QCU</li>
-                  <li>Other institutions</li>
-                </ul>
-              </section>
-              <!-- Advocacy & Vision -->
-              <section class="am-profile-group">
-                <h3>Advocacy &amp; Vision</h3>
-                <h4>Advocacy</h4>
-                <p>
-                  Advocates for purposeful living and financial literacy
-                  accessible to all Filipinos.
-                </p>
-                <h4>Vision</h4>
-                <p>
-                  To establish the premier hub of financial literacy for every
-                  Filipino across the globe.
-                </p>
-              </section>
+            <div class="hero-highlight">
+              <b>MDRT Member</b><small>Million Dollar Round Table</small>
+            </div>
+            <div class="hero-highlight">
+              <b>Certified Life Coach</b><small>Leadership & development</small>
             </div>
           </div>
-        </article>
-      </section>
-      <!-- Organizational Chart Section -->
-      <section class="chart-section">
-        <div class="org-chart">
-          <span class="main-connector"></span>
-          <span class="horizontal-connector"></span>
-          <h2 class="mobile-chart-title">Branch Managers of Paragon Central</h2>
-          <!-- Organizational Chart -->
-          <div class="bm-grid">
-            <!-- Crimson Sentinels Financials Branch Manager Card -->
-            <div class="bm-branch">
-              <!-- Crimson Sentinels Financials Branch Manager Information -->
-              <article class="bm-card">
-                <!-- Crimson Sentinels Financials Branch Manager Avatar and Logo -->
-                <div class="avatar">
-                  <img
-                    src="assets/areas/central/crimson-sentinenls-financials/BM Ram Roldan.jpg"
-                    alt="BM Ram Roldan"
-                  />
-                </div>
-                <div class="bm-logo crimson-sentinels-logo">
-                  <img
-                    src="assets/areas/central/crimson-sentinenls-financials/csf-logo.jpeg"
-                    alt="Crimson Sentinels Financials logo"
-                  />
-                </div>
-                <h3 class="bm-name">Crimson Sentinels Financials</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">Ram Roldan</p>
-                <!-- Team Expander for Unit Managers of Crimson Sentinels Financials -->
-                <details class="team-expander">
-                  <summary
-                    aria-label="Expand Unit Managers"
-                    title="Expand Unit Managers"
-                  >
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-                  <!-- Unit Managers for Crimson Sentinels Financials -->
-
-                  <div class="team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Crimson Sentinels Financials
-                    </h4>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/crimson-sentinenls-financials/team-michelle/UM Michelle Joy Concepcion .jpg"
-                          alt="UM Michelle Joy Concepcion"
-                        />
-                      </div>
-                      <div class="bm-logo">
-                        <img
-                          src="assets/areas/central/Brand Logo/Paragon Central Logo_1.png"
-                          alt="Paragon Central logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Team Michelle</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Michelle Joy Concepcion</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Francis Nikko Lodronio .png"
-                            alt="Francis Nikko Lodronio"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Francis Nikko Lodronio</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Jenelyn Cereno .png"
-                            alt="Jenelyn Cereno"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jenelyn Cereno</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Jerrylyn Gutierrez .png"
-                            alt="Jerrylyn Gutierrez"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jerrylyn Gutierrez</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Jeshia Mae Ramolete .png"
-                            alt="Jeshia Mae Ramolete"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jeshia Mae Ramolete</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Malorie Ordoñez .png"
-                            alt="Malorie Ordonez"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Malorie Ordoñez</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Rhea Ora.jpg"
-                            alt="Rhea Ora"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Rhea Ora</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Teresita Roldan .png"
-                            alt="Teresita Roldan"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Teresita Roldan</div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/crimson-sentinenls-financials/team-sheila/UM Sheila Macmac.png"
-                          alt="UM Sheila Macmac"
-                        />
-                      </div>
-                      <div class="bm-logo">
-                        <img
-                          src="assets/areas/central/Brand Logo/Paragon Central Logo_2.png"
-                          alt="Paragon Central logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Team Sheila</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Sheila Macmac</p>
-                    </section>
-                  </div>
-                </details>
-              </article>
+          <a class="hero-link" href="#team-explorer"
+            >Explore the branch teams
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i
+          ></a>
+        </div>
+      </div>
+      <div class="hero-credentials">
+        <div class="credential-title">
+          <div>
+            <div class="eyebrow">
+              Education · Experience · Awards · Advocacy
             </div>
-            <!-- Fighting Tigers Branch Manager Card -->
-            <div class="bm-branch">
-              <!-- Fighting Tigers Branch Manager Information -->
-              <article class="bm-card">
-                <!-- Fighting Tigers Branch Manager Avatar and Logo -->
-                <div class="avatar">
-                  <img
-                    src="assets/areas/central/fighting-tigers/BM Jayson Carganilla.png"
-                    alt="BM Jayson Carganilla"
-                  />
-                </div>
-                <div class="bm-logo">
-                  <img
-                    src="assets/areas/central/fighting-tigers/ft-logo.png"
-                    alt="Fighting Tigers logo"
-                  />
-                </div>
-                <h3 class="bm-name">Fighting Tigers</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">Jayson Carganilla</p>
-                <!-- Team Expander for Unit Managers of Fighting Tigers -->
-                <details class="team-expander">
-                  <summary aria-label="Expand Unit Managers">
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-                  <!-- Unit Managers of Fighting Tigers -->
-                  <div class="team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Fighting Tigers
-                    </h4>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/fighting-tigers/paragon-eagles/UM Marinel Alejo.png"
-                          alt="UM Marinel Alejo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Paragon Eagles</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Marinel Alejo</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/fighting-tigers/paragon-eagles/agents/Abraham Pascual.jpg"
-                            alt="Abraham Pascual"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Abraham Pascual</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/fighting-tigers/paragon-eagles/agents/Geraldine Payod.png"
-                            alt="Geraldine Payod"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Geraldine Payod</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/fighting-tigers/paragon-eagles/agents/Joceilyn Tabubuca.jpg"
-                            alt="Joceilyn Tabubuca"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Joceilyn Tabubuca</div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/fighting-tigers/paragon-lions/UM Jessica Carganilla.png"
-                          alt="UM Jessica Carganilla"
-                        />
-                      </div>
-                      <h3 class="bm-name">Paragon Lions</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Jessica Carganilla</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/fighting-tigers/paragon-lions/agents/Angelica Seguro.jpg"
-                            alt="Angelica Seguro"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Angelica Seguro</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/fighting-tigers/paragon-lions/agents/Jhan Jhan Delos Santos.png"
-                            alt="Jhan Jhan Delos Santos"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jhan Jhan Delos Santos</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/fighting-tigers/paragon-lions/agents/Marjorie Javar.jpg"
-                            alt="Marjorie Javar"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Marjorie Javar</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/fighting-tigers/paragon-lions/agents/Rinmar.png"
-                            alt="Rinmar"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Rinmar</div>
-                        </div>
-                      </div>
-                    </section>
-                  </div>
-                </details>
-              </article>
-            </div>
-            <div class="bm-branch">
-              <article class="bm-card">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/central/tiger's-eye/BM Jose Gabriel Pueyo.png"
-                    alt="BM Jose Gabriel Pueyo"
-                  />
-                </div>
-                <div class="bm-logo">
-                  <img
-                    src="assets/areas/central/tiger's-eye/te-logo.png"
-                    alt="PTiger's eye logo"
-                  />
-                </div>
-                <h3 class="bm-name">Tiger's Eye</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">Jose Gabriel Pueyo</p>
-                <details class="team-expander">
-                  <summary aria-label="Expand Unit Managers">
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-                  <div class="team-details tiger-eye-team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Tiger's Eye
-                    </h4>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-amber/UM Claire Decretales.jpg"
-                          alt="UM Claire Decretales"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-amber/pa-logo.png"
-                          alt="Paragon Amber logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Paragon Amber</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Claire Decretales</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Hannah Era.jpg"
-                            alt="Hannah Era"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Hannah Era</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Joan Barroga.jpg"
-                            alt="Joan Barroga"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Joan Barroga</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Julius Ruiz.jpg"
-                            alt="Julius Ruiz"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Julius Ruiz</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Justine Villaflores.jpg"
-                            alt="Justine Villaflores"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Justine Villaflores</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Kent Estomaguio.jpg"
-                            alt="Kent Estomaguio"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Kent Estomaguio</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Leilani Decretales.png"
-                            alt="Leilani Decretales"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Leilani Decretales</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Patricia Bitara.png"
-                            alt="Patricia Bitara"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Patricia Bitara</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Ramil Aceron.jpg"
-                            alt="Ramil Aceron"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Ramil Aceron</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Sonia Perma.png"
-                            alt="Sonia Perma"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Sonia Perma</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-amber/agents/Thea Decretales.jpg"
-                            alt="Thea Decretales"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Thea Decretales</div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/UM Bobbie Paye.png"
-                          alt="UM Bobbie Paye"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/bod-logo.png"
-                          alt="Paragon Brightest of Diamond logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Paragon Brightest of Diamond</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Bobbie Paye</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Bryan Kim Amigable.png"
-                            alt="Bryan Kim Amigable"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Bryan Kim Amigable</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Gayle Ann Malinao.jpg"
-                            alt="Gayle Ann Malinao"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Gayle Ann Malinao</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Isolde Lopez.png"
-                            alt="Isolde Lopez"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Isolde Lopez</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Lorraine Caryl Mae Sy.png"
-                            alt="Lorraine Caryl Mae Sy"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Lorraine Caryl Mae Sy</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Mary Therese Janine U. Paye.png"
-                            alt="Mary Therese Janine U. Paye"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">
-                            Mary Therese Janine U. Paye
-                          </div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Nikki Miranda.png"
-                            alt="Nikki Miranda"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Nikki Miranda</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Ralph Mcneil Baul.jpg"
-                            alt="Ralph Mcneil Baul"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Ralph Mcneil Baul</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Sandy Dela Torre.jpg"
-                            alt="Sandy Dela Torre"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Sandy Dela Torre</div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-lumos/Lilybeth Villanueva.png"
-                          alt="Lilybeth Villanueva"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-lumos/pl-logo.png"
-                          alt="Paragon Lumos logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Paragon Lumos</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Lilybeth Villanueva</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-lumos/agents/Eric John Aquino.png"
-                            alt="Eric John Aquino"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Eric John Aquino</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-lumos/agents/Faith Ballesteros.png"
-                            alt="Faith Ballesteros"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Faith Ballesteros</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-lumos/agents/Shayee Lee Holgado.png"
-                            alt="Shayee Lee Holgado"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Shayee Lee Holgado</div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-nexgenx/UM John Kenneth Abon.png"
-                          alt="UM John Kenneth Abon"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-nexgenx/ngx-logo.png"
-                          alt="Paragon NexGenX logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Paragon NexGenX</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">John Kenneth Abon</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Alexandra Yap.png"
-                            alt="Alexandra Yap"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Alexandra Yap</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Angel Joan Mobilla.png"
-                            alt="Angel Joan Mobilla"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Angel Joan Mobilla</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Arlene Taghap.jpg"
-                            alt="Arlene Taghap"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Arlene Taghap</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Darryl Pauline Nietes-Abon.png"
-                            alt="Darryl Pauline Nietes-Abon"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">
-                            Darryl Pauline Nietes-Abon
-                          </div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Jamie Camille Regalado.png"
-                            alt="Jamie Camille Regalado"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jamie Camille Regalado</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Jarell Adrian Abon.png"
-                            alt="Jarell Adrian Abon"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jarell Adrian Abon</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Mailani Gustilo.jpg"
-                            alt="Mailani Gustilo"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Mailani Gustilo</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Maricris Mamaclay.png"
-                            alt="Maricris Mamaclay"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Maricris Mamaclay</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Mikylla Angelica Abon.png"
-                            alt="Mikylla Angelica Abon"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Mikylla Angelica Abon</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Ronald Hecita.jpg"
-                            alt="Ronald Hecita"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Ronald Hecita</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Sandra Cruz.jpg"
-                            alt="Sandra Cruz"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Sandra Cruz</div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-royale/UM Analin Caoile.png"
-                          alt="UM Analin Caoile"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/tiger's-eye/paragon-royale/pr-logo.png"
-                          alt="Paragon Royale logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Paragon Royale</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Analin Caoile</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-royale/agents/Jelhy Ballesteros.jpg"
-                            alt="Jelhy Ballesteros"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jelhy Ballesteros</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-royale/agents/Jhayandae Estrella.png"
-                            alt="Jhayandae Estrella"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jhayandae Estrella</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-royale/agents/Josephine Panganiban.jpg"
-                            alt="Josephine Panganiban"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Josephine Panganiban</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-royale/agents/Louise Qianru Caoile.png"
-                            alt="Louise Qianru Caoile"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Louise Qianru Caoile</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-royale/agents/Meldy Tilbe.png"
-                            alt="Meldy Tilbe"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Meldy Tilbe</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/tiger's-eye/paragon-royale/agents/Michelle Bagnol.jpg"
-                            alt="Michelle Bagnol"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Michelle Bagnol</div>
-                        </div>
-                      </div>
-                    </section>
-                  </div>
-                </details>
-              </article>
-            </div>
-            <div class="bm-branch">
-              <article class="bm-card">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/central/genwin-financials-solutions/BM Nicanor Nepomuceno Jr.jpg"
-                    alt="BM Nicanor Nepomuceno Jr."
-                  />
-                </div>
-                <div class="bm-logo">
-                  <img
-                    src="assets/areas/central/genwin-financials-solutions/gw-logo.jpg"
-                    alt="Genwin Financials Solutions logo"
-                  />
-                </div>
-                <h3 class="bm-name">Genwin Financials Solutions</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">
-                  Nicanor Nepomuceno Jr.
-                </p>
-                <details class="team-expander">
-                  <summary aria-label="Expand Unit Managers">
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-                  <div class="team-details genwin-team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Genwin Financial Solutions
-                    </h4>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/genwin-financials-solutions/genwin-prime/UM Hazel Nepomuceno.jpg"
-                          alt="UM Hazel Nepomuceno"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/genwin-financials-solutions/genwin-prime/gwp-logo.jpg"
-                          alt="GenWin Prime logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">GenWin Prime</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Hazel Nepomuceno</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Marites Cardema.jpg"
-                            alt="Marites Cardema"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Marites Cardema</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Raquel Gallos.png"
-                            alt="Raquel Gallos"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Raquel Gallos</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Rexan Gallos.png"
-                            alt="Rexan Gallos"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Rexan Gallos</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Rolando Pascual Jr..png"
-                            alt="Rolando Pascual Jr."
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Rolando Pascual Jr.</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Shiela Rose Villasenor.jpg"
-                            alt="Shiela Rose Villasenor"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Shiela Rose Villasenor</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Susie Salumbides.png"
-                            alt="Susie Salumbides"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Susie Salumbides</div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/genwin-financials-solutions/team-april-abound/UM April Ramos Cabel.png"
-                          alt="UM April Ramos Cabel"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/genwin-financials-solutions/team-april-abound/taa-logo.png"
-                          alt="Team April Abound logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Team April Abound</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">April Ramos Cabel</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/Elrene Magnaye.png"
-                            alt="Elrene Magnaye"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Elrene Magnaye</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/Jhefferson De Guzman.png"
-                            alt="Jhefferson De Guzman"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jhefferson De Guzman</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/John Kenneth Andres.png"
-                            alt="John Kenneth Andres"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">John Kenneth Andres</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/Mark Anthony Dula.png"
-                            alt="Mark Anthony Dula"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Mark Anthony Dula</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/Nylahbai Malaguiok.jpg"
-                            alt="Nylahbai Malaguiok"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Nylahbai Malaguiok</div>
-                        </div>
-                      </div>
-                    </section>
-                  </div>
-                </details>
-              </article>
-            </div>
-            <div class="bm-branch">
-              <article class="bm-card">
-                <div class="avatar">
-                  <img
-                    src="assets/areas/central/magna-turma/BM Ferdinand Yu.png"
-                    alt="BM Ferdinand Yu"
-                  />
-                </div>
-                <div class="bm-logo">
-                  <img
-                    src="assets/areas/central/magna-turma/mt-logo.jpg"
-                    alt="Magna Turma logo"
-                  />
-                </div>
-                <h3 class="bm-name">Magna Turma</h3>
-                <div class="bm-role">Branch Manager</div>
-                <p class="bm-placeholder bm-manager-name">Ferdinand Yu</p>
-                <details class="team-expander">
-                  <summary aria-label="Expand Unit Managers">
-                    <i
-                      class="fa-solid fa-chevron-right expander-icon"
-                      aria-hidden="true"
-                    ></i>
-                  </summary>
-                  <div class="team-details">
-                    <h4 class="mobile-um-title">
-                      Unit Managers of Magna Turma
-                    </h4>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/magna-turma/magna-turma-achievers/UM Jennifer Yu.png"
-                          alt="UM Jennifer Yu"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/magna-turma/magna-turma-achievers/mta-logo.jpg"
-                          alt="Magna Turma Achievers logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Magna Turma Achievers</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Jennifer Yu</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Abigail Joy Roque.jpg"
-                            alt="Abigail Joy Roque"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Abigail Joy Roque</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Ariel Layug.jpg"
-                            alt="Ariel Layug"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Ariel Layug</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Erica Layug.jpg"
-                            alt="Erica Layug"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Erica Layug</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Jeny Rose Andaya.png"
-                            alt="Jeny Rose Andaya"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jeny Rose Andaya</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Jerome Artieda.jpg"
-                            alt="Jerome Artieda"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jerome Artieda</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Ma. Christine Quebrado.png"
-                            alt="Ma. Christine Quebrado"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Ma. Christine Quebrado</div>
-                        </div>
-                      </div>
-                    </section>
-                    <section class="bm-card um-card">
-                      <div class="avatar">
-                        <img
-                          src="assets/areas/central/magna-turma/magna-turma-elite/UM Cherry Balan.jpg"
-                          alt="UM Cherry Balan"
-                        />
-                      </div>
-                      <div class="bm-logo has-team-logo">
-                        <img
-                          src="assets/areas/central/magna-turma/magna-turma-elite/Magna turma elite.jpg"
-                          alt="Magna Turma Elite logo"
-                        />
-                      </div>
-                      <h3 class="bm-name">Magna Turma Elite</h3>
-                      <div class="bm-role">Unit Manager</div>
-                      <p class="bm-placeholder">Cherry Balan</p>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-elite/agents/Aira Balan.jpg"
-                            alt="Aira Balan"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Aira Balan</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-elite/agents/Carina Millan.jpg"
-                            alt="Carina Millan"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Carina Millan</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-elite/agents/Jessico Cadalin.jpg"
-                            alt="Jessico Cadalin"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Jessico Cadalin</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-elite/agents/Romar Manalang.jpg"
-                            alt="Romar Manalang"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Romar Manalang</div>
-                        </div>
-                      </div>
-                      <div class="agent-card">
-                        <div class="agent-photo">
-                          <img
-                            src="assets/areas/central/magna-turma/magna-turma-elite/agents/Sidney Balan.jpg"
-                            alt="Sidney Balan"
-                          />
-                        </div>
-                        <div class="agent-info">
-                          <div class="agent-role">Agent</div>
-                          <div class="agent-name">Sidney Balan</div>
-                        </div>
-                      </div>
-                    </section>
-                  </div>
-                </details>
-              </article>
-            </div>
+            <h2>Leadership & Credentials</h2>
           </div>
         </div>
-      </section>
-      <div class="footer-accent">
-        <span
-          ><strong>PARAGON CENTRAL</strong> &nbsp;&middot;&nbsp; Organization
-          Structure</span
-        ><span
-          >Financial Services &nbsp;&middot;&nbsp; Leadership &amp; Growth</span
-        >
+        <div class="credential-grid" id="credentialGrid">
+          <section class="credential-group" data-reveal>
+            <h3>Education &amp; Professional Certifications</h3>
+            <h4>Academic Background</h4>
+            <ul>
+              <li>
+                Cum Laude graduate and Leadership Awardee - San Beda College
+              </li>
+              <li>Juris Doctor (JD) degree holder - Arellano Law Foundation</li>
+            </ul>
+            <h4>Professional Certifications</h4>
+            <ul>
+              <li>LEAN and Six Sigma Black Belt certifications</li>
+              <li>Certified Financial Planning Professional (CFPP)</li>
+              <li>Certified Life Coach - trained in Chicago, Illinois</li>
+              <li>
+                Certified Yaman Coach - Personal Finance Advisers Philippines
+                Corporation
+              </li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Career &amp; Leadership</h3>
+            <ul>
+              <li>Area Manager - Pru Life Insurance Corporation of UK</li>
+              <li>Former CITO and Head of Claims in a finance company</li>
+              <li>Held various key positions at Citibank</li>
+              <li>
+                The only accredited Sales and Development Trainer in his former
+                company
+              </li>
+              <li>Successfully established a call center</li>
+              <li>Implemented an automated claims system</li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Awards &amp; Professional Recognition</h3>
+            <ul>
+              <li>Cum Laude graduate and Leadership Awardee</li>
+              <li>Member of the Million Dollar Round Table (MDRT)</li>
+              <li>Member of GAMA Philippines</li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Coaching, Training &amp; Development</h3>
+            <ul>
+              <li>Certified Life Coach</li>
+              <li>Certified Yaman Coach</li>
+              <li>
+                The only accredited Sales and Development Trainer in his former
+                company
+              </li>
+              <li>Leads a team of Life and Wealth Coaches</li>
+              <li>
+                Provides leadership, financial literacy, and professional
+                development initiatives
+              </li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Partnerships &amp; Community Engagement</h3>
+            <p>
+              Leads Life and Wealth Coaches partnered with various institutions,
+              including:
+            </p>
+            <ul>
+              <li>Philippine National Police (PNP)</li>
+              <li>Philippine Marine Corps</li>
+              <li>Philippine Coast Guard</li>
+              <li>Department of Health (DOH)</li>
+              <li>PLDT, PUP, TUP, FEU, MBC, and QCU</li>
+              <li>Other institutions</li>
+            </ul>
+          </section>
+          <section class="credential-group" data-reveal>
+            <h3>Advocacy &amp; Vision</h3>
+            <h4>Advocacy</h4>
+            <p>
+              Advocates for purposeful living and financial literacy accessible
+              to all Filipinos.
+            </p>
+            <h4>Vision</h4>
+            <p>
+              To establish the premier hub of financial literacy for every
+              Filipino across the globe.
+            </p>
+          </section>
+        </div>
       </div>
-    </main>
+      <a href="#team-explorer" class="scroll-invite"
+        >Meet Our Branch Teams
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i
+      ></a>
+    </section>
+
+    <div class="directory-wrap" id="team-explorer">
+      <div class="wrap">
+        <div class="directory-heading">
+          <div class="eyebrow">Paragon Central / Meet the teams</div>
+          <h2>Explore Our Branch Teams</h2>
+          <p>Discover the leaders and people behind each branch.</p>
+        </div>
+        <nav
+          class="breadcrumbs"
+          id="crumbs"
+          aria-label="Team explorer breadcrumb"
+        ></nav>
+        <div id="branchTiles">
+          <div class="section-title" data-reveal>
+            <div>
+              <div class="eyebrow">Our Branches</div>
+              <h2>Select a branch</h2>
+            </div>
+          </div>
+          <div class="branch-grid">
+            <button
+              class="branch-banner-card"
+              data-branch="0"
+              data-reveal
+              aria-label="Explore Crimson Sentinels Financials"
+            >
+              <div class="branch-banner-visual light">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/crimson-sentinels.webp"
+                  alt="Crimson Sentinels Financials official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Crimson Sentinels Financials</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="1"
+              data-reveal
+              aria-label="Explore Fighting Tigers"
+            >
+              <div class="branch-banner-visual dark">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/fighting-tigers.webp"
+                  alt="Fighting Tigers official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Fighting Tigers</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="2"
+              data-reveal
+              aria-label="Explore Tiger's Eye"
+            >
+              <div class="branch-banner-visual dark">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/tigers-eye.webp"
+                  alt="Tiger's Eye official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Tiger's Eye</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="3"
+              data-reveal
+              aria-label="Explore Genwin Financials Solutions"
+            >
+              <div class="branch-banner-visual light">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/genwin-financials.webp"
+                  alt="Genwin Financials Solutions official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Genwin Financials Solutions</h3></div>
+              </div>
+            </button>
+            <button
+              class="branch-banner-card"
+              data-branch="4"
+              data-reveal
+              aria-label="Explore Magna Turma"
+            >
+              <div class="branch-banner-visual light">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/magna-turma.webp"
+                  alt="Magna Turma official branch artwork"
+                />
+              </div>
+              <div class="branch-banner-caption">
+                <div><h3>Magna Turma</h3></div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div>
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="0"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Ram Roldan"
+                ><span>RR</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/central/crimson-sentinenls-financials/BM Ram Roldan.jpg"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Ram Roldan</h2>
+                <p>
+                  Crimson Sentinels Financials · 2 Unit Managers ·
+                  <span data-count-branch="0">7</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/central/banners/crimson-sentinels.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="0"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore Team Michelle"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/central-placeholder.webp"
+                    alt="Team Michelle banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Team Michelle</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Team Sheila"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/central-placeholder.webp"
+                    alt="Team Sheila banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Team Sheila</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="0"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span
+                  ><strong>Team Michelle</strong
+                  ><small>Michelle Joy Concepcion</small></span
+                >
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Team Sheila</strong
+                  ><small>Sheila Macmac</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u0-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span
+                  class="portrait large"
+                  aria-label="Michelle Joy Concepcion"
+                  ><span>MJ</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/crimson-sentinenls-financials/team-michelle/UM Michelle Joy Concepcion .jpg"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Michelle Joy Concepcion</h2>
+                  <p>
+                    Team Michelle · <span data-count-unit="u0-0">7</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/central-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u0-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Michelle</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jenelyn Cereno"
+                  ><span>JC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Jenelyn Cereno .png"
+                    alt="" /></span
+                ><strong>Jenelyn Cereno</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jeshia Mae Ramolete"
+                  ><span>JM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Jeshia Mae Ramolete .png"
+                    alt="" /></span
+                ><strong>Jeshia Mae Ramolete</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Rhea Ora"
+                  ><span>RO</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/crimson-sentinenls-financials/team-michelle/agents/Rhea Ora.jpg"
+                    alt="" /></span
+                ><strong>Rhea Ora</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u0-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Sheila Macmac"
+                  ><span>SM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/crimson-sentinenls-financials/team-sheila/UM Sheila Macmac.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Sheila Macmac</h2>
+                  <p>
+                    Team Sheila · <span data-count-unit="u0-1">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/central-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u0-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Sheila</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jerick Llaguno"
+                  ><span>JL</span><img loading="lazy" alt="" /></span
+                ><strong>Jerick Llaguno</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Neolito Atim"
+                  ><span>NA</span><img loading="lazy" alt="" /></span
+                ><strong>Neolito Atim</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Marciano Obias"
+                  ><span>MO</span><img loading="lazy" alt="" /></span
+                ><strong>Marciano Obias</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Paulo Trinidad"
+                  ><span>PT</span><img loading="lazy" alt="" /></span
+                ><strong>Paulo Trinidad</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Joan Wabe"
+                  ><span>JW</span><img loading="lazy" alt="" /></span
+                ><strong>Joan Wabe</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Christian Ragsag"
+                  ><span>CR</span><img loading="lazy" alt="" /></span
+                ><strong>Christian Ragsag</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Crizelle Ambod"
+                  ><span>CA</span><img loading="lazy" alt="" /></span
+                ><strong>Crizelle Ambod</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="1"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Jayson Carganilla"
+                ><span>JC</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/central/fighting-tigers/BM Jayson Carganilla.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Jayson Carganilla</h2>
+                <p>
+                  Fighting Tigers · 2 Unit Managers ·
+                  <span data-count-branch="1">7</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/central/banners/fighting-tigers.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="1"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore Paragon Eagles"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/central-placeholder.webp"
+                    alt="Paragon Eagles banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Paragon Eagles</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Paragon Lions"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/central-placeholder.webp"
+                    alt="Paragon Lions banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Paragon Lions</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="1"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span
+                  ><strong>Paragon Eagles</strong
+                  ><small>Marinel Alejo</small></span
+                >
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Paragon Lions</strong
+                  ><small>Jessica Carganilla</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u1-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Marinel Alejo"
+                  ><span>MA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/fighting-tigers/paragon-eagles/UM Marinel Alejo.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Marinel Alejo</h2>
+                  <p>
+                    Paragon Eagles ·
+                    <span data-count-unit="u1-0">3</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/central-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u1-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Paragon Eagles</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Abraham Pascual"
+                  ><span>AP</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/fighting-tigers/paragon-eagles/agents/Abraham Pascual.jpg"
+                    alt="" /></span
+                ><strong>Abraham Pascual</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Geraldine Payod"
+                  ><span>GP</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/fighting-tigers/paragon-eagles/agents/Geraldine Payod.png"
+                    alt="" /></span
+                ><strong>Geraldine Payod</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Joceilyn Tabubuca"
+                  ><span>JT</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/fighting-tigers/paragon-eagles/agents/Joceilyn Tabubuca.jpg"
+                    alt="" /></span
+                ><strong>Joceilyn Tabubuca</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Arnold Tabubuca"
+                  ><span>AT</span><img loading="lazy" alt="" /></span
+                ><strong>Arnold Tabubuca</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Angelito Caramayramay"
+                  ><span>AC</span><img loading="lazy" alt="" /></span
+                ><strong>Angelito Caramayramay</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Abigail Tanggana"
+                  ><span>AT</span><img loading="lazy" alt="" /></span
+                ><strong>Abigail Tanggana</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u1-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Jessica Carganilla"
+                  ><span>JC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/fighting-tigers/paragon-lions/UM Jessica Carganilla.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Jessica Carganilla</h2>
+                  <p>
+                    Paragon Lions · <span data-count-unit="u1-1">4</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/central-placeholder.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u1-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Paragon Lions</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Angelica Seguro"
+                  ><span>AS</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/fighting-tigers/paragon-lions/agents/Angelica Seguro.jpg"
+                    alt="" /></span
+                ><strong>Angelica Seguro</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jhan Jhan Delos Santos"
+                  ><span>JJ</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/fighting-tigers/paragon-lions/agents/Jhan Jhan Delos Santos.png"
+                    alt="" /></span
+                ><strong>Jhan Jhan Delos Santos</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Marjorie Javar"
+                  ><span>MJ</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/fighting-tigers/paragon-lions/agents/Marjorie Javar.jpg"
+                    alt="" /></span
+                ><strong>Marjorie Javar</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Beverly Mercado"
+                  ><span>BM</span><img loading="lazy" alt="" /></span
+                ><strong>Beverly Mercado</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Maylyn Saladino"
+                  ><span>MS</span><img loading="lazy" alt="" /></span
+                ><strong>Maylyn Saladino</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Joel Carganilla"
+                  ><span>JC</span><img loading="lazy" alt="" /></span
+                ><strong>Joel Carganilla</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="2"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Jose Gabriel Pueyo"
+                ><span>JG</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/central/tiger's-eye/BM Jose Gabriel Pueyo.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Jose Gabriel Pueyo</h2>
+                <p>
+                  Tiger's Eye · 5 Unit Managers ·
+                  <span data-count-branch="2">38</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/central/banners/tigers-eye.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="2"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore Paragon Amber"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/amber.webp"
+                    alt="Paragon Amber banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Paragon Amber</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Paragon Brightest of Diamond"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/brightest-diamond.webp"
+                    alt="Paragon Brightest of Diamond banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Paragon Brightest of Diamond</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="2"
+                data-reveal
+                aria-label="Explore Paragon Lumos"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/lumos.webp"
+                    alt="Paragon Lumos banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Paragon Lumos</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="3"
+                data-reveal
+                aria-label="Explore Paragon NexGenX"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/nexgenx.webp"
+                    alt="Paragon NexGenX banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Paragon NexGenX</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="4"
+                data-reveal
+                aria-label="Explore Paragon Royale"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/royale.webp"
+                    alt="Paragon Royale banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Paragon Royale</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="2"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span
+                  ><strong>Paragon Amber</strong
+                  ><small>Claire Decretales</small></span
+                >
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Paragon Brightest of Diamond</strong
+                  ><small>Bobbie Cang Paye</small></span
+                >
+              </button>
+              <button data-unit="2" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Paragon Lumos</strong
+                  ><small>Lilybeth Villanueva</small></span
+                >
+              </button>
+              <button data-unit="3" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Paragon NexGenX</strong
+                  ><small>John Kenneth Abon</small></span
+                >
+              </button>
+              <button data-unit="4" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Paragon Royale</strong
+                  ><small>Analin Caoile</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u2-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Claire Decretales"
+                  ><span>CD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/UM Claire Decretales.jpg"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Claire Decretales</h2>
+                  <p>
+                    Paragon Amber ·
+                    <span data-count-unit="u2-0">10</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/amber.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u2-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Paragon Amber</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Hannah Era"
+                  ><span>HE</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Hannah Era.jpg"
+                    alt="" /></span
+                ><strong>Hannah Era</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Joan Barroga"
+                  ><span>JB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Joan Barroga.jpg"
+                    alt="" /></span
+                ><strong>Joan Barroga</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Julius Ruiz"
+                  ><span>JR</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Julius Ruiz.jpg"
+                    alt="" /></span
+                ><strong>Julius Ruiz</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Justine Villaflores"
+                  ><span>JV</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Justine Villaflores.jpg"
+                    alt="" /></span
+                ><strong>Justine Villaflores</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Kent Estomaguio"
+                  ><span>KE</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Kent Estomaguio.jpg"
+                    alt="" /></span
+                ><strong>Kent Estomaguio</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Leilani Decretales"
+                  ><span>LD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Leilani Decretales.png"
+                    alt="" /></span
+                ><strong>Leilani Decretales</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Patricia Bitara"
+                  ><span>PB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Patricia Bitara.png"
+                    alt="" /></span
+                ><strong>Patricia Bitara</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Ramil Aceron"
+                  ><span>RA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Ramil Aceron.jpg"
+                    alt="" /></span
+                ><strong>Ramil Aceron</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Thea Decretales"
+                  ><span>TD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-amber/agents/Thea Decretales.jpg"
+                    alt="" /></span
+                ><strong>Thea Decretales</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u2-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Bobbie Cang Paye"
+                  ><span>BC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/UM Bobbie Paye.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Bobbie Cang Paye</h2>
+                  <p>
+                    Paragon Brightest of Diamond ·
+                    <span data-count-unit="u2-1">8</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/brightest-diamond.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u2-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">
+                  People of Paragon Brightest of Diamond
+                </div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Bryan Kim Amigable"
+                  ><span>BK</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Bryan Kim Amigable.png"
+                    alt="" /></span
+                ><strong>Bryan Kim Amigable</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Gayle Ann Malinao"
+                  ><span>GA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Gayle Ann Malinao.jpg"
+                    alt="" /></span
+                ><strong>Gayle Ann Malinao</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Isolde Lopez"
+                  ><span>IL</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Isolde Lopez.png"
+                    alt="" /></span
+                ><strong>Isolde Lopez</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Lorraine Caryl Mae Sy"
+                  ><span>LC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Lorraine Caryl Mae Sy.png"
+                    alt="" /></span
+                ><strong>Lorraine Caryl Mae Sy</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span
+                  class="portrait large"
+                  aria-label="Mary Therese Janine U. Paye"
+                  ><span>MT</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Mary Therese Janine U. Paye.png"
+                    alt="" /></span
+                ><strong>Mary Therese Janine U. Paye</strong
+                ><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Nikki Miranda"
+                  ><span>NM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Nikki Miranda.png"
+                    alt="" /></span
+                ><strong>Nikki Miranda</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Ralph Mcneil Baul"
+                  ><span>RM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/Ralph Mcneil Baul.jpg"
+                    alt="" /></span
+                ><strong>Ralph Mcneil Baul</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Oliver Damonsong"
+                  ><span>OD</span><img loading="lazy" alt="" /></span
+                ><strong>Oliver Damonsong</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Uldarico Mejorada"
+                  ><span>UM</span><img loading="lazy" alt="" /></span
+                ><strong>Uldarico Mejorada</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Filmor Gutang"
+                  ><span>FG</span><img loading="lazy" alt="" /></span
+                ><strong>Filmor Gutang</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u2-2" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Lilybeth Villanueva"
+                  ><span>LV</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-lumos/Lilybeth Villanueva.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Lilybeth Villanueva</h2>
+                  <p>
+                    Paragon Lumos · <span data-count-unit="u2-2">3</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/lumos.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u2-2" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Paragon Lumos</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Eric John Aquino"
+                  ><span>EJ</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-lumos/agents/Eric John Aquino.png"
+                    alt="" /></span
+                ><strong>Eric John Aquino</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Faith Ballesteros"
+                  ><span>FB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-lumos/agents/Faith Ballesteros.png"
+                    alt="" /></span
+                ><strong>Faith Ballesteros</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Shayee Lee Holgado"
+                  ><span>SH</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-lumos/agents/Shayee Lee Holgado.png"
+                    alt="" /></span
+                ><strong>Shayee Lee Holgado</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u2-3" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="John Kenneth Abon"
+                  ><span>JK</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/UM John Kenneth Abon.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>John Kenneth Abon</h2>
+                  <p>
+                    Paragon NexGenX ·
+                    <span data-count-unit="u2-3">11</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/nexgenx.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u2-3" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Paragon NexGenX</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Alexandra Yap"
+                  ><span>AY</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Alexandra Yap.png"
+                    alt="" /></span
+                ><strong>Alexandra Yap</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Arlene Taghap"
+                  ><span>AT</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Arlene Taghap.jpg"
+                    alt="" /></span
+                ><strong>Arlene Taghap</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span
+                  class="portrait large"
+                  aria-label="Darryl Pauline Nietes-Abon"
+                  ><span>DP</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Darryl Pauline Nietes-Abon.png"
+                    alt="" /></span
+                ><strong>Darryl Pauline Nietes-Abon</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jamie Camille Regalado"
+                  ><span>JC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Jamie Camille Regalado.png"
+                    alt="" /></span
+                ><strong>Jamie Camille Regalado</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jarell Adrian Abon"
+                  ><span>JA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Jarell Adrian Abon.png"
+                    alt="" /></span
+                ><strong>Jarell Adrian Abon</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Mailani Gustilo"
+                  ><span>MG</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Mailani Gustilo.jpg"
+                    alt="" /></span
+                ><strong>Mailani Gustilo</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Maricris Mamaclay"
+                  ><span>MM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Maricris Mamaclay.png"
+                    alt="" /></span
+                ><strong>Maricris Mamaclay</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Mikylla Angelica Abon"
+                  ><span>MA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Mikylla Angelica Abon.png"
+                    alt="" /></span
+                ><strong>Mikylla Angelica Abon</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Sandra Cruz"
+                  ><span>SC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/Sandra Cruz.jpg"
+                    alt="" /></span
+                ><strong>Sandra Cruz</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Keanna Bunagan"
+                  ><span>KB</span><img loading="lazy" alt="" /></span
+                ><strong>Keanna Emerie Bunagan</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u2-4" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Analin Caoile"
+                  ><span>AC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-royale/UM Analin Caoile.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Analin Caoile</h2>
+                  <p>
+                    Paragon Royale ·
+                    <span data-count-unit="u2-4">6</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/royale.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u2-4" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Paragon Royale</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jelhy Ballesteros"
+                  ><span>JB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-royale/agents/Jelhy Ballesteros.jpg"
+                    alt="" /></span
+                ><strong>Jelhy Ballesteros</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jhayandae Estrella"
+                  ><span>JE</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-royale/agents/Jhayandae Estrella.png"
+                    alt="" /></span
+                ><strong>Jhayandae Estrella</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Josephine Panganiban"
+                  ><span>JP</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-royale/agents/Josephine Panganiban.jpg"
+                    alt="" /></span
+                ><strong>Josephine Panganiban</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Louise Qianru Caoile"
+                  ><span>LQ</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-royale/agents/Louise Qianru Caoile.png"
+                    alt="" /></span
+                ><strong>Louise Qianru Caoile</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Meldy Tilbe"
+                  ><span>MT</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-royale/agents/Meldy Tilbe.png"
+                    alt="" /></span
+                ><strong>Meldy Tilbe</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Michelle Bagnol"
+                  ><span>MB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/tiger's-eye/paragon-royale/agents/Michelle Bagnol.jpg"
+                    alt="" /></span
+                ><strong>Michelle Bagnol</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Rudin Bagnol"
+                  ><span>RB</span><img loading="lazy" alt="" /></span
+                ><strong>Rudin Bagnol</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jackie Cantar"
+                  ><span>JC</span><img loading="lazy" alt="" /></span
+                ><strong>Jackie Lou Cantar</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="3"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Nicanor Nepomuceno Jr."
+                ><span>NN</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/central/genwin-financials-solutions/BM Nicanor Nepomuceno Jr.jpg"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Nicanor Nepomuceno Jr.</h2>
+                <p>
+                  Genwin Financials Solutions · 2 Unit Managers ·
+                  <span data-count-branch="3">11</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/central/banners/genwin-financials.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="3"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore GenWin Prime"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/genwin-prime.webp"
+                    alt="GenWin Prime banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>GenWin Prime</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Team April Abound"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/april-abound.webp"
+                    alt="Team April Abound banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Team April Abound</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="3"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span
+                  ><strong>GenWin Prime</strong
+                  ><small>Hazel Nepomuceno</small></span
+                >
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Team April Abound</strong
+                  ><small>April Ramos Cabel</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u3-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Hazel Nepomuceno"
+                  ><span>HN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/genwin-prime/UM Hazel Nepomuceno.jpg"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Hazel Nepomuceno</h2>
+                  <p>
+                    GenWin Prime · <span data-count-unit="u3-0">6</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/genwin-prime.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u3-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of GenWin Prime</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Marites Cardema"
+                  ><span>MC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Marites Cardema.jpg"
+                    alt="" /></span
+                ><strong>Marites Cardema</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Raquel Gallos"
+                  ><span>RG</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Raquel Gallos.png"
+                    alt="" /></span
+                ><strong>Raquel Gallos</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Rexan Gallos"
+                  ><span>RG</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Rexan Gallos.png"
+                    alt="" /></span
+                ><strong>Rexan Gallos</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Rolando Pascual Jr."
+                  ><span>RP</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Rolando Pascual Jr..png"
+                    alt="" /></span
+                ><strong>Rolando Pascual Jr.</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Shiela Rose Villasenor"
+                  ><span>SR</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Shiela Rose Villasenor.jpg"
+                    alt="" /></span
+                ><strong>Shiela Rose Villasenor</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Susie Salumbides"
+                  ><span>SS</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/genwin-prime/agents/Susie Salumbides.png"
+                    alt="" /></span
+                ><strong>Susie Salumbides</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u3-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="April Ramos Cabel"
+                  ><span>AR</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/team-april-abound/UM April Ramos Cabel.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>April Ramos Cabel</h2>
+                  <p>
+                    Team April Abound ·
+                    <span data-count-unit="u3-1">5</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/april-abound.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u3-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team April Abound</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Elrene Magnaye"
+                  ><span>EM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/Elrene Magnaye.png"
+                    alt="" /></span
+                ><strong>Elrene Magnaye</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jhefferson De Guzman"
+                  ><span>JD</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/Jhefferson De Guzman.png"
+                    alt="" /></span
+                ><strong>Jhefferson De Guzman</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="John Kenneth Andres"
+                  ><span>JK</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/John Kenneth Andres.png"
+                    alt="" /></span
+                ><strong>John Kenneth Andres</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Mark Anthony Dula"
+                  ><span>MA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/Mark Anthony Dula.png"
+                    alt="" /></span
+                ><strong>Mark Anthony Dula</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Nylahbai Malaguiok"
+                  ><span>NM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/Nylahbai Malaguiok.jpg"
+                    alt="" /></span
+                ><strong>Nylahbai Malaguiok</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Griselda Ceballos"
+                  ><span>GD</span><img loading="lazy" alt="" /></span
+                ><strong>Griselda Ceballos</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div
+            class="identity editorial"
+            data-reveal
+            data-branch-part="identity"
+            data-branch-key="4"
+            data-step="units"
+            hidden
+          >
+            <div class="person">
+              <span class="portrait large" aria-label="Ferdinand Yu"
+                ><span>FY</span
+                ><img
+                  loading="lazy"
+                  src="assets/areas/central/magna-turma/BM Ferdinand Yu.png"
+                  alt=""
+              /></span>
+              <div>
+                <div class="eyebrow">Branch Manager</div>
+                <h2>Ferdinand Yu</h2>
+                <p>
+                  Magna Turma · 2 Unit Managers ·
+                  <span data-count-branch="4">11</span> Agents
+                </p>
+              </div>
+            </div>
+            <div class="art">
+              <img
+                loading="lazy"
+                src="assets/areas/central/banners/magna-turma.webp"
+                alt="Branch banner artwork"
+              />
+            </div>
+          </div>
+          <div
+            data-branch-part="units"
+            data-branch-key="4"
+            data-step="units"
+            hidden
+          >
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">Our Teams</div>
+                <h2>Explore Unit Teams</h2>
+              </div>
+            </div>
+            <div class="unit-banner-grid">
+              <button
+                class="unit-banner-card"
+                data-unit="0"
+                data-reveal
+                aria-label="Explore Magna Turma Achievers"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/mt-achievers.webp"
+                    alt="Magna Turma Achievers banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Magna Turma Achievers</h3></div>
+                </div>
+              </button>
+              <button
+                class="unit-banner-card"
+                data-unit="1"
+                data-reveal
+                aria-label="Explore Magna Turma Elite"
+              >
+                <div class="unit-banner-visual">
+                  <img
+                    loading="lazy"
+                    src="assets/areas/central/banners/mt-elite.webp"
+                    alt="Magna Turma Elite banner artwork"
+                  />
+                </div>
+                <div class="unit-banner-caption">
+                  <div><h3>Magna Turma Elite</h3></div>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div
+            data-branch-part="agents"
+            data-branch-key="4"
+            data-step="agents"
+            hidden
+          >
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span
+                  ><strong>Magna Turma Achievers</strong
+                  ><small>Jennifer Yu</small></span
+                >
+              </button>
+              <button data-unit="1" class="unit-pill" aria-pressed="false">
+                <span
+                  ><strong>Magna Turma Elite</strong
+                  ><small>Cherry Balan</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u4-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Jennifer Yu"
+                  ><span>JY</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-achievers/UM Jennifer Yu.png"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Jennifer Yu</h2>
+                  <p>
+                    Magna Turma Achievers ·
+                    <span data-count-unit="u4-0">6</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/mt-achievers.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u4-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Magna Turma Achievers</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Abigail Joy Roque"
+                  ><span>AJ</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Abigail Joy Roque.jpg"
+                    alt="" /></span
+                ><strong>Abigail Joy Roque</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Ariel Layug"
+                  ><span>AL</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Ariel Layug.jpg"
+                    alt="" /></span
+                ><strong>Ariel Layug</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Erica Layug"
+                  ><span>EL</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Erica Layug.jpg"
+                    alt="" /></span
+                ><strong>Erica Layug</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jeny Rose Andaya"
+                  ><span>JA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Jeny Rose Andaya.png"
+                    alt="" /></span
+                ><strong>Jeny Rose Andaya</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jerome Artieda"
+                  ><span>JA</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Jerome Artieda.jpg"
+                    alt="" /></span
+                ><strong>Jerome Artieda</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Ma. Christine Quebrado"
+                  ><span>MC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-achievers/agents/Ma. Christine Quebrado.png"
+                    alt="" /></span
+                ><strong>Ma. Christine Quebrado</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Joanna Diaz"
+                  ><span>JD</span><img loading="lazy" alt="" /></span
+                ><strong>Joanna Mae Diaz</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Alexander Cancio Jr."
+                  ><span>AC</span><img loading="lazy" alt="" /></span
+                ><strong>Alexander Cancio Jr.</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Aiza Erat"
+                  ><span>AE</span><img loading="lazy" alt="" /></span
+                ><strong>Aiza Erat</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Raquel Domingo"
+                  ><span>RD</span><img loading="lazy" alt="" /></span
+                ><strong>Raquel Domingo</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Randolph Palafox"
+                  ><span>RP</span><img loading="lazy" alt="" /></span
+                ><strong>Randolph Palafox</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          <div class="team-shell" data-unit-team="u4-1" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Cherry Balan"
+                  ><span>CB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-elite/UM Cherry Balan.jpg"
+                    alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Cherry Balan</h2>
+                  <p>
+                    Magna Turma Elite ·
+                    <span data-count-unit="u4-1">5</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img
+                  loading="lazy"
+                  src="assets/areas/central/banners/mt-elite.webp"
+                  alt="Unit team banner artwork"
+                />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u4-1" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Magna Turma Elite</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Aira Balan"
+                  ><span>AB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-elite/agents/Aira Balan.jpg"
+                    alt="" /></span
+                ><strong>Aira Balan</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Carina Millan"
+                  ><span>CM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-elite/agents/Carina Millan.jpg"
+                    alt="" /></span
+                ><strong>Carina Millan</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Jessico Cadalin"
+                  ><span>JC</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-elite/agents/Jessico Cadalin.jpg"
+                    alt="" /></span
+                ><strong>Jessico Cadalin</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Romar Manalang"
+                  ><span>RM</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-elite/agents/Romar Manalang.jpg"
+                    alt="" /></span
+                ><strong>Romar Manalang</strong><small>AGENT</small>
+              </article>
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Sidney Balan"
+                  ><span>SB</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/central/magna-turma/magna-turma-elite/agents/Sidney Balan.jpg"
+                    alt="" /></span
+                ><strong>Sidney Balan</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="footer-accent">
+      <span
+        ><strong>PARAGON CENTRAL</strong> &nbsp;&middot;&nbsp; Organization
+        Structure</span
+      ><span
+        >Financial Services &nbsp;&middot;&nbsp; Leadership &amp; Growth</span
+      >
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="JS/scroll-state.js"></script>
-    <script src="JS/paragon-central.js"></script>
+    <script src="JS/paragon-central.js?v=3.2"></script>
     <a class="back-to-top" href="#" aria-label="Back to top"
       ><span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span
       ><span class="back-to-top-label">Back to top</span></a
