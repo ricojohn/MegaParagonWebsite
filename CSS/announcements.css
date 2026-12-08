@@ -1,3 +1,12 @@
+/* ==========================================================
+   ANNOUNCEMENTS PAGE STYLES — loaded only by announcements.html
+   Covers the hero, search and filters, news cards and the announcement pop-up.
+   Shared footer: CSS/styles.css. Behavior: JS/announcements.js.
+   ========================================================== */
+
+/* ==========================================================
+   HERO — title area at the top of announcements.html
+   ========================================================== */
 .announcements-page {
   background: #fff;
 }
@@ -123,6 +132,9 @@
   max-width: 34em;
   opacity: 0.9;
 }
+/* ==========================================================
+   ANNOUNCEMENT LIST — search box, filters and news cards in announcements.html
+   ========================================================== */
 .announcements-list-section {
   font-family: Roboto, system-ui, Segoe UI, Arial, sans-serif;
   padding: 64px 0 120px;
@@ -150,6 +162,7 @@
   mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
   pointer-events: none;
 }
+/* Search box and filter dropdowns */
 .announcements-toolbar {
   align-items: center;
   background: #fff;
@@ -253,11 +266,13 @@
 .filter-field select:focus {
   outline: none;
 }
+/* Message shown when no news matches the search or filters */
 .announcements-empty {
   color: #4f5f73;
   padding: 40px 0;
   text-align: center;
 }
+/* News card grid and the cards themselves */
 .announcements-grid {
   display: grid;
   gap: 24px;
@@ -312,6 +327,7 @@
   font-size: 0.8rem;
   margin-top: 14px;
 }
+/* Category labels on the cards, with one color per category */
 .news-tag {
   align-self: flex-start;
   border-radius: 4px;
@@ -398,6 +414,9 @@
 .announcement-card .read-more:focus-visible i {
   transform: translateX(4px);
 }
+/* ==========================================================
+   ANNOUNCEMENT POP-UP — opens over announcements.html when a card is clicked
+   ========================================================== */
 /* Stops the page behind the open announcement modal from scrolling.
    html is the real scroll container here (styles.css sets overflow-x on it), so it is locked too. */
 html:has(body.announcement-modal-open),
@@ -525,6 +544,10 @@ body.announcement-modal-open {
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+/* ==========================================================
+   SCREEN-SIZE ADJUSTMENTS
+   ========================================================== */
+/* ≤600px: pop-up fills small phone screens */
 @media (max-width: 600px) {
   .announcement-modal {
     padding: 12px;
@@ -546,6 +569,7 @@ body.announcement-modal-open {
     line-height: 1.7;
   }
 }
+/* ≤760px: hero, search, filters and cards stack for phones */
 @media (max-width: 760px) {
   .announcements-hero-inner {
     padding: 34px 0 90px;
@@ -590,6 +614,7 @@ body.announcement-modal-open {
     width: 100%;
   }
 }
+/* Reduced motion: stops the moving hero background */
 @media (prefers-reduced-motion: reduce) {
   .announcements-hero,
   .announcements-hero::after {
@@ -597,6 +622,10 @@ body.announcement-modal-open {
   }
 }
 
+/* ==========================================================
+   NEWER DESIGN ADDITIONS — quick category buttons, card glow and
+   scroll animations on announcements.html
+   ========================================================== */
 /* ---- Reference Option B additions (design only) ---- */
 
 /* Quick category chips (#announcementsCats), built from the category filter options */

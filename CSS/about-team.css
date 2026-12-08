@@ -1,4 +1,13 @@
-/* Meet the Team page */
+/* ==========================================================
+   ABOUT PAGE STYLES (team sections) — loaded by about.html
+   together with CSS/about-prof.css (company sections).
+   Covers the "Meet the team" video, the District Manager profile and photo
+   gallery, and the "Our areas" cards. Behavior: JS/about-team.js (gallery).
+   ========================================================== */
+
+/* ==========================================================
+   PAGE BASE AND HEADER — about-page base and top bar look
+   ========================================================== */
 .profile-page {
   --gold: #d4a85a;
   --gold2: #f0cf8e;
@@ -55,6 +64,7 @@ body.profile-nav-page {
   background: #f7f8fa;
 }
 
+/* Small gold labels used in the team sections */
 .areas-small-title,
 .team-position {
   color: #d5a126;
@@ -63,6 +73,9 @@ body.profile-nav-page {
   letter-spacing: 3px;
   text-transform: uppercase;
 }
+/* ==========================================================
+   TEAM AREA LAYOUT — container and the "Our areas" heading in about.html
+   ========================================================== */
 .team-main-container {
   margin: auto;
   max-width: 1560px;
@@ -85,6 +98,9 @@ body.profile-nav-page {
   color: #304b60;
   font-size: 15px;
 }
+/* ==========================================================
+   DISTRICT MANAGER — profile card in about.html (photo, bio, credentials)
+   ========================================================== */
 .district-section {
   margin-bottom: 80px;
 }
@@ -217,6 +233,9 @@ body.profile-nav-page {
   font-style: italic;
   margin: 0;
 }
+/* ==========================================================
+   LEADERSHIP IN ACTION — moving photo gallery under the District Manager
+   ========================================================== */
 .district-gallery {
   border-top: 2px solid #f3d878;
   margin: 80px auto 0;
@@ -352,12 +371,16 @@ body.profile-nav-page {
     );
   }
 }
+/* Line linking the District Manager to the area cards below */
 .hierarchy-connector {
   background: #f3d878;
   height: 2px;
   margin: 55px auto 0;
   width: 100%;
 }
+/* ==========================================================
+   OUR AREAS — the four area cards in about.html (each opens an area page)
+   ========================================================== */
 .areas-grid {
   display: grid;
   gap: 18px;
@@ -526,16 +549,22 @@ body.profile-nav-page {
 .area-card:focus-visible .area-go i {
   transform: translateX(4px);
 }
+/* ==========================================================
+   SCREEN-SIZE ADJUSTMENTS
+   ========================================================== */
+/* ≤1050px: area cards in fewer columns */
 @media (max-width: 1050px) {
   .areas-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* ≤600px: area cards in one column */
 @media (max-width: 600px) {
   .areas-grid {
     grid-template-columns: 1fr;
   }
 }
+/* ≤900px: District Manager card and gallery stack */
 @media (max-width: 900px) {
   .district-card {
     grid-template-columns: 1fr;
@@ -560,6 +589,7 @@ body.profile-nav-page {
     grid-column: span 2;
   }
 }
+/* ≤650px: District Manager section for phones */
 @media (max-width: 650px) {
   .team-main-container {
     padding: 55px 5% 70px;
@@ -582,6 +612,9 @@ body.profile-nav-page {
   }
 }
 
+/* ==========================================================
+   MEET THE TEAM — intro and YouTube video in about.html
+   ========================================================== */
 /* Meet the team hero and video placeholder */
 .a6-team {
   position: relative;
@@ -634,6 +667,7 @@ body.profile-nav-page {
   height: 100%;
   border: 0;
 }
+/* ≤600px: team video size for phones */
 @media (max-width: 600px) {
   .a6-vplace {
     aspect-ratio: 16 / 10;

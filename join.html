@@ -1,6 +1,29 @@
 <!doctype html>
+<!--
+  JOIN US / CAREERS PAGE — recruits new advisors and collects applications.
+  Note: this page has no top navigation bar and uses its own small footer.
+  It has two copies of the same application form (one at the top, one at the
+  bottom). Both send applications to the company portal.
+  Sections, top to bottom:
+    1. Hero + quick application form
+    2. Scrolling banner (what we stand for)
+    3. Who we're looking for
+    4. Why choose us (benefits)
+    5. Life with us (team photo slideshow)
+    6. Why choose The Mega Paragon (PARAGON list)
+    7. How it works (5 steps)
+    8. Stories of success (video + testimonials)
+    9. FAQ
+   10. Application form (main form)
+    -  Footer, floating "Start your journey" button and back-to-top
+  Search for "=====" to jump between sections.
+  Styles: CSS/styles.css (shared) and CSS/join.css (this page).
+  Behavior: JS/join.js (this page), JS/forms.js (sending the forms)
+            and the shared scripts at the bottom.
+-->
 <html lang="en">
   <head>
+    <!-- Page settings, title, description, fonts, styles and icons. -->
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -28,9 +51,11 @@
     />
   </head>
   <body class="join-page">
-    <!-- HERO: quick form at the start -->
+    <!-- ===================== 1. HERO + QUICK FORM =====================
+         Headline, key benefits, animated number counters and a "Start Your
+         Journey" button on the left; a short application form on the right. -->
     <header class="hero">
-      <!-- Layered background: soft animated aurora (CSS) with a low-poly gold-glow pattern on top (Trianglify, built in the script) -->
+      <!-- Animated background (soft glow and a gold geometric pattern). Decoration only. -->
       <div class="h-aurora" aria-hidden="true">
         <span class="h-au a1"></span><span class="h-au a2"></span
         ><span class="h-au a3"></span>
@@ -60,6 +85,7 @@
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
             ></a>
           </div>
+          <!-- Number counters that count up from 0 when the page loads. -->
           <div class="stats in" style="--d: 0.55s">
             <div>
               <b data-to="1" data-suf="M+">0</b
@@ -76,6 +102,9 @@
           </div>
         </div>
 
+        <!-- Quick application form (top copy). Sends name, email, phone and
+             message to the portal, with an invisible spam check. Fields marked
+             * are required. Keep it in sync with the main form in section 10. -->
         <form
           class="card in in-r"
           style="--d: 0.3s"
@@ -155,6 +184,9 @@
       </div>
     </header>
 
+    <!-- ===================== 2. SCROLLING BANNER =====================
+         A strip of words that scrolls sideways endlessly. The list is written
+         twice so the loop looks seamless: edit both copies the same way. -->
     <div class="marq" aria-label="What we stand for">
       <div>
         <span>Professional Growth</span><span>Abundant Earning Potential</span
@@ -168,6 +200,9 @@
       </div>
     </div>
 
+    <!-- ===================== 3. WHO WE'RE LOOKING FOR =====================
+         Six personal traits, a "what you bring / what we teach you"
+         comparison, and a list of backgrounds that do well here. -->
     <section class="bg-dots">
       <div class="wrap">
         <div class="center rv">
@@ -256,6 +291,9 @@
       </div>
     </section>
 
+    <!-- ===================== 4. WHY CHOOSE US =====================
+         Six benefit cards (income, impact, flexibility, training,
+         recognition, legacy). -->
     <section class="soft bg-arcs">
       <div class="wrap">
         <div class="center rv">
@@ -336,6 +374,9 @@
       </div>
     </section>
 
+    <!-- ===================== 5. LIFE WITH US =====================
+         Team photo slideshow with previous/next arrows. To add a photo,
+         copy one photo block, then change the image and caption. -->
     <section class="dark">
       <div class="wrap">
         <div class="center rv">
@@ -424,6 +465,9 @@
       </div>
     </section>
 
+    <!-- ===================== 6. WHY CHOOSE THE MEGA PARAGON =====================
+         The PARAGON list (one benefit per letter) next to a leaders photo
+         and the company quote. -->
     <section class="soft bg-mark">
       <div class="wrap two">
         <div class="rv">
@@ -462,6 +506,8 @@
       </div>
     </section>
 
+    <!-- ===================== 7. HOW IT WORKS =====================
+         The five steps from applying to leading a team. -->
     <section class="bg-lines">
       <div class="wrap">
         <div class="center rv">
@@ -515,7 +561,9 @@
       </div>
     </section>
 
-    <!-- Leadership story video from the official Mega Paragon YouTube channel. -->
+    <!-- ===================== 8. STORIES OF SUCCESS =====================
+         A leadership story video (YouTube), followed by testimonial cards
+         from team members. Edit the testimonials directly here. -->
     <section class="bg-warm">
       <div class="wrap">
         <div class="center rv">
@@ -552,6 +600,7 @@
           </div>
         </div>
 
+        <!-- Testimonial cards: name, previous job, rating, quote and result. -->
         <div class="stories">
           <article class="s">
             <div class="who">
@@ -690,6 +739,9 @@
       </div>
     </section>
 
+    <!-- ===================== 9. FAQ =====================
+         Common questions before applying. Each question expands to show its
+         answer when clicked. To add one, copy an existing question block. -->
     <section>
       <div class="wrap">
         <div class="center rv">
@@ -741,7 +793,10 @@
       </div>
     </section>
 
-    <!-- DEDICATED FORM SECTION: every CTA button on the page leads here -->
+    <!-- ===================== 10. APPLICATION FORM =====================
+         The main application form. Every "Start your journey" button on the
+         page scrolls down to here. Same fields as the quick form in the hero;
+         keep the two in sync. The curved edge at the bottom is decoration. -->
     <section class="join" id="join">
       <svg class="arcs" viewBox="0 0 1000 1000" aria-hidden="true">
         <circle cx="500" cy="500" r="200" />
@@ -850,25 +905,39 @@
       </svg>
     </section>
 
+    <!-- ===================== FOOTER =====================
+         Simple footer for this page only (tagline and copyright). -->
     <footer>
       <b>TRUST | GROWTH | TOGETHER</b><br />© 2026 The Mega Paragon. All Rights
       Reserved.
     </footer>
+    <!-- Floating "Start Your Journey" button. Appears only when neither the
+         hero form nor the main form is on screen. -->
     <div class="sticky" id="sticky">
       <a class="btn mag" href="#join"
         >Start Your Journey
         <i class="fa-solid fa-arrow-down" aria-hidden="true"></i
       ></a>
     </div>
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#top" aria-label="Back to top">
       <span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span>
       <span class="back-to-top-label">Back to top</span>
     </a>
 
+    <!-- ===================== SCRIPTS =====================
+         The version number at the end of each file name makes browsers load
+         the newest copy, so raise it whenever that file is changed. -->
+    <!-- Back-to-top button and remembering scroll position. -->
     <script src="JS/scroll-state.js"></script>
+    <!-- Meta (Facebook) visitor tracking for ads. -->
     <script src="JS/meta-pixel.js"></script>
+    <!-- Menu button behavior (shared; this page has no menu). -->
     <script src="JS/navigation.js"></script>
+    <!-- Sends both application forms to the portal and shows the result. -->
     <script src="JS/forms.js?v=hostinger-php-2"></script>
+    <!-- Outside libraries: gold pattern for the hero background and
+         smooth scrolling. -->
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/trianglify@4.1.1/dist/trianglify.bundle.js"
@@ -877,6 +946,8 @@
       defer
       src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
     ></script>
-    <script defer src="JS/join.js?v=hostinger-php-1"></script>
+    <!-- This page: hero background, counters, slideshows, floating button
+         and scroll animations. -->
+    <script defer src="JS/join.js?v=hostinger-php-2"></script>
   </body>
 </html>

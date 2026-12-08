@@ -1,4 +1,73 @@
 <!doctype html>
+<!--
+  PARAGON CENTRAL — AREA PAGE (team directory / organization chart)
+  Area Manager: Coach Jerome Astorga
+
+  Visitors pick a branch, then a unit team, then see its agents. All people
+  are written directly in this file. Agent counts update automatically.
+
+  DIRECTORY (search "BRANCH 1", a team name or a person's name to jump there):
+    BRANCH 0: Crimson Sentinels Financials — Branch Manager Ram Roldan
+        Unit team: Team Michelle — Unit Manager Michelle Joy Concepcion (3 agents)
+        Unit team: Team Sheila — Unit Manager Sheila Macmac (7 agents)
+    BRANCH 1: Fighting Tigers — Branch Manager Jayson Carganilla
+        Unit team: Paragon Eagles — Unit Manager Marinel Alejo (6 agents)
+        Unit team: Paragon Lions — Unit Manager Jessica Carganilla (6 agents)
+    BRANCH 2: Tiger's Eye — Branch Manager Jose Gabriel Pueyo
+        Unit team: Paragon Amber — Unit Manager Claire Decretales (9 agents)
+        Unit team: Paragon Brightest of Diamond — Unit Manager Bobbie Cang Paye (9 agents)
+        Unit team: Paragon Lumos — Unit Manager Lilybeth Villanueva (3 agents)
+        Unit team: Paragon NexGenX — Unit Manager John Kenneth Abon (10 agents)
+        Unit team: Paragon Royale — Unit Manager Analin Caoile (8 agents)
+    BRANCH 3: Genwin Financials Solutions — Branch Manager Nicanor Nepomuceno Jr.
+        Unit team: GenWin Prime — Unit Manager Hazel Nepomuceno (6 agents)
+        Unit team: Team April Abound — Unit Manager April Ramos Cabel (6 agents)
+    BRANCH 4: Magna Turma — Branch Manager Ferdinand Yu
+        Unit team: Magna Turma Achievers — Unit Manager Jennifer Yu (11 agents)
+        Unit team: Magna Turma Elite — Unit Manager Cherry Balan (5 agents)
+
+  MISSING ITEMS — search "TO ADD" or "TEMPLATE START" in this file:
+    People without a photo: 25
+      - Jerick Llaguno (Team Sheila)
+      - Neolito Atim (Team Sheila)
+      - Marciano Obias (Team Sheila)
+      - Paulo Trinidad (Team Sheila)
+      - Joan Wabe (Team Sheila)
+      - Christian Ragsag (Team Sheila)
+      - Crizelle Ambod (Team Sheila)
+      - Arnold Tabubuca (Paragon Eagles)
+      - Angelito Caramayramay (Paragon Eagles)
+      - Abigail Tanggana (Paragon Eagles)
+      - Beverly Mercado (Paragon Lions)
+      - Maylyn Saladino (Paragon Lions)
+      - Joel Carganilla (Paragon Lions)
+      - Oliver Damonsong (Paragon Brightest of Diamond)
+      - Uldarico Mejorada (Paragon Brightest of Diamond)
+      - Filmor Gutang (Paragon Brightest of Diamond)
+      - Keanna Emerie Bunagan (Paragon NexGenX)
+      - Rudin Bagnol (Paragon Royale)
+      - Jackie Lou Cantar (Paragon Royale)
+      - Griselda Ceballos (Team April Abound)
+      - Joanna Mae Diaz (Magna Turma Achievers)
+      - Alexander Cancio Jr. (Magna Turma Achievers)
+      - Aiza Erat (Magna Turma Achievers)
+      - Raquel Domingo (Magna Turma Achievers)
+      - Randolph Palafox (Magna Turma Achievers)
+    Banners still using the placeholder picture: 8
+      - Team Michelle
+      - Team Sheila
+      - Paragon Eagles
+      - Paragon Lions
+    Empty teams / branches: 0
+  Each one has ready-made code in a comment: add the file or details, then
+  remove the comment marks as described next to it.
+
+  Photos: assets/areas/central/ (one folder per branch, a sub-folder per
+  unit team, and an "agents" folder for agent photos).
+  Banners: assets/areas/central/banners/
+  Styles: CSS/styles.css and CSS/areas/paragon-central.css. Behavior: JS/paragon-central.js
+  This page has 3 sister area pages built the same way.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -26,6 +95,8 @@
 
   <!-- Main content of the Paragon Central Hierarchy page -->
   <body>
+    <!-- Floating "Back" button: goes back one level in the team explorer
+         (agents → unit teams → branches → top of page). -->
     <button
       class="page-back-btn"
       id="pageBack"
@@ -37,6 +108,10 @@
       ><span>Back</span>
     </button>
 
+    <!-- ===================== AREA MANAGER: COACH JEROME ASTORGA =====================
+         Top of the page: area title, the Area Manager's photo, short bio and
+         highlights, then the full credentials list.
+         Edit the text directly here. -->
     <section
       class="hero-shell"
       id="leadership"
@@ -86,6 +161,7 @@
           ></a>
         </div>
       </div>
+      <!-- Coach Jerome Astorga — credentials (experience, education, awards). -->
       <div class="hero-credentials">
         <div class="credential-title">
           <div>
@@ -190,6 +266,11 @@
       ></a>
     </section>
 
+    <!-- ===================== TEAM EXPLORER =====================
+         Visitors pick a branch, then a unit team, then see its agents.
+         Only one level is shown at a time; the rest stays hidden until clicked.
+         Below: the branch cards, then one "BRANCH" block per branch.
+         Search "BRANCH" or a person's name to jump to them. -->
     <div class="directory-wrap" id="team-explorer">
       <div class="wrap">
         <div class="directory-heading">
@@ -197,11 +278,20 @@
           <h2>Explore Our Branch Teams</h2>
           <p>Discover the leaders and people behind each branch.</p>
         </div>
+        <!-- Breadcrumb trail (Area / Branch / Team), filled in automatically. -->
         <nav
           class="breadcrumbs"
           id="crumbs"
           aria-label="Team explorer breadcrumb"
         ></nav>
+        <!-- Branch cards: one per branch. The order must match the BRANCH blocks below
+             (first card = BRANCH 0, second = BRANCH 1, ...).
+               BRANCH 0: Crimson Sentinels Financials — Branch Manager Ram Roldan
+               BRANCH 1: Fighting Tigers — Branch Manager Jayson Carganilla
+               BRANCH 2: Tiger's Eye — Branch Manager Jose Gabriel Pueyo
+               BRANCH 3: Genwin Financials Solutions — Branch Manager Nicanor Nepomuceno Jr.
+               BRANCH 4: Magna Turma — Branch Manager Ferdinand Yu
+        -->
         <div id="branchTiles">
           <div class="section-title" data-reveal>
             <div>
@@ -210,6 +300,7 @@
             </div>
           </div>
           <div class="branch-grid">
+            <!-- Branch card 0: Crimson Sentinels Financials -->
             <button
               class="branch-banner-card"
               data-branch="0"
@@ -227,6 +318,7 @@
                 <div><h3>Crimson Sentinels Financials</h3></div>
               </div>
             </button>
+            <!-- Branch card 1: Fighting Tigers -->
             <button
               class="branch-banner-card"
               data-branch="1"
@@ -244,6 +336,7 @@
                 <div><h3>Fighting Tigers</h3></div>
               </div>
             </button>
+            <!-- Branch card 2: Tiger's Eye -->
             <button
               class="branch-banner-card"
               data-branch="2"
@@ -261,6 +354,7 @@
                 <div><h3>Tiger's Eye</h3></div>
               </div>
             </button>
+            <!-- Branch card 3: Genwin Financials Solutions -->
             <button
               class="branch-banner-card"
               data-branch="3"
@@ -278,6 +372,7 @@
                 <div><h3>Genwin Financials Solutions</h3></div>
               </div>
             </button>
+            <!-- Branch card 4: Magna Turma -->
             <button
               class="branch-banner-card"
               data-branch="4"
@@ -298,6 +393,15 @@
           </div>
         </div>
         <div>
+
+          <!-- ======================= BRANCH 0: CRIMSON SENTINELS FINANCIALS =======================
+               Branch Manager: Ram Roldan
+               Unit teams (2):
+                 - Team Michelle — Unit Manager Michelle Joy Concepcion (3 agents)
+                 - Team Sheila — Unit Manager Sheila Macmac (7 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -331,6 +435,7 @@
               />
             </div>
           </div>
+          <!-- Crimson Sentinels Financials — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="0"
@@ -344,6 +449,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Team Michelle -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -356,11 +462,16 @@
                     src="assets/areas/central/banners/central-placeholder.webp"
                     alt="Team Michelle banner artwork"
                   />
+                  <!-- TO ADD banner (Team Michelle): save the real banner as
+                       assets/areas/central/banners/team-michelle.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/central/banners/team-michelle.webp" alt="Team Michelle banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Michelle</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team Sheila -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -373,6 +484,10 @@
                     src="assets/areas/central/banners/central-placeholder.webp"
                     alt="Team Sheila banner artwork"
                   />
+                  <!-- TO ADD banner (Team Sheila): save the real banner as
+                       assets/areas/central/banners/team-sheila.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/central/banners/team-sheila.webp" alt="Team Sheila banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Sheila</h3></div>
@@ -380,6 +495,7 @@
               </button>
             </div>
           </div>
+          <!-- Crimson Sentinels Financials — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="0"
@@ -411,6 +527,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: TEAM MICHELLE (Branch 0: Crimson Sentinels Financials) -----------
+               Unit Manager: Michelle Joy Concepcion -->
           <div class="team-shell" data-unit-team="u0-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -437,9 +556,16 @@
                   src="assets/areas/central/banners/central-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Michelle): save the real banner as
+                     assets/areas/central/banners/team-michelle.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/central/banners/team-michelle.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Michelle — agents.
+               Agents (3): Jenelyn Cereno, Jeshia Mae Ramolete, Rhea Ora
+          -->
           <section class="agents-section" data-unit-agents="u0-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -448,6 +574,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Jenelyn Cereno -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jenelyn Cereno"
                   ><span>JC</span
@@ -457,6 +584,7 @@
                     alt="" /></span
                 ><strong>Jenelyn Cereno</strong><small>AGENT</small>
               </article>
+              <!-- Jeshia Mae Ramolete -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jeshia Mae Ramolete"
                   ><span>JM</span
@@ -466,6 +594,7 @@
                     alt="" /></span
                 ><strong>Jeshia Mae Ramolete</strong><small>AGENT</small>
               </article>
+              <!-- Rhea Ora -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Rhea Ora"
                   ><span>RO</span
@@ -477,6 +606,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM SHEILA (Branch 0: Crimson Sentinels Financials) -----------
+               Unit Manager: Sheila Macmac -->
           <div class="team-shell" data-unit-team="u0-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -501,9 +633,18 @@
                   src="assets/areas/central/banners/central-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Sheila): save the real banner as
+                     assets/areas/central/banners/team-sheila.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/central/banners/team-sheila.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Sheila — agents.
+               Agents (7): Jerick Llaguno, Neolito Atim, Marciano Obias,
+                           Paulo Trinidad, Joan Wabe, Christian Ragsag,
+                           Crizelle Ambod
+          -->
           <section class="agents-section" data-unit-agents="u0-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -512,36 +653,57 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Jerick Llaguno -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jerick Llaguno"
                   ><span>JL</span><img loading="lazy" alt="" /></span
                 ><strong>Jerick Llaguno</strong><small>AGENT</small>
               </article>
+              <!-- Neolito Atim -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Neolito Atim"
                   ><span>NA</span><img loading="lazy" alt="" /></span
                 ><strong>Neolito Atim</strong><small>AGENT</small>
               </article>
+              <!-- Marciano Obias -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Marciano Obias"
                   ><span>MO</span><img loading="lazy" alt="" /></span
                 ><strong>Marciano Obias</strong><small>AGENT</small>
               </article>
+              <!-- Paulo Trinidad -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Paulo Trinidad"
                   ><span>PT</span><img loading="lazy" alt="" /></span
                 ><strong>Paulo Trinidad</strong><small>AGENT</small>
               </article>
+              <!-- Joan Wabe -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Joan Wabe"
                   ><span>JW</span><img loading="lazy" alt="" /></span
                 ><strong>Joan Wabe</strong><small>AGENT</small>
               </article>
+              <!-- Christian Ragsag -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Christian Ragsag"
                   ><span>CR</span><img loading="lazy" alt="" /></span
                 ><strong>Christian Ragsag</strong><small>AGENT</small>
               </article>
+              <!-- Crizelle Ambod -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Crizelle Ambod"
                   ><span>CA</span><img loading="lazy" alt="" /></span
@@ -549,6 +711,15 @@
               </article>
             </div>
           </section>
+
+          <!-- ======================= BRANCH 1: FIGHTING TIGERS =======================
+               Branch Manager: Jayson Carganilla
+               Unit teams (2):
+                 - Paragon Eagles — Unit Manager Marinel Alejo (6 agents)
+                 - Paragon Lions — Unit Manager Jessica Carganilla (6 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -582,6 +753,7 @@
               />
             </div>
           </div>
+          <!-- Fighting Tigers — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="1"
@@ -595,6 +767,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Paragon Eagles -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -607,11 +780,16 @@
                     src="assets/areas/central/banners/central-placeholder.webp"
                     alt="Paragon Eagles banner artwork"
                   />
+                  <!-- TO ADD banner (Paragon Eagles): save the real banner as
+                       assets/areas/central/banners/paragon-eagles.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/central/banners/paragon-eagles.webp" alt="Paragon Eagles banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Paragon Eagles</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Paragon Lions -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -624,6 +802,10 @@
                     src="assets/areas/central/banners/central-placeholder.webp"
                     alt="Paragon Lions banner artwork"
                   />
+                  <!-- TO ADD banner (Paragon Lions): save the real banner as
+                       assets/areas/central/banners/paragon-lions.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/central/banners/paragon-lions.webp" alt="Paragon Lions banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Paragon Lions</h3></div>
@@ -631,6 +813,7 @@
               </button>
             </div>
           </div>
+          <!-- Fighting Tigers — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="1"
@@ -662,6 +845,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: PARAGON EAGLES (Branch 1: Fighting Tigers) -----------
+               Unit Manager: Marinel Alejo -->
           <div class="team-shell" data-unit-team="u1-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -687,9 +873,18 @@
                   src="assets/areas/central/banners/central-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Paragon Eagles): save the real banner as
+                     assets/areas/central/banners/paragon-eagles.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/central/banners/paragon-eagles.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Paragon Eagles — agents.
+               Agents (6): Abraham Pascual, Geraldine Payod,
+                           Joceilyn Tabubuca, Arnold Tabubuca,
+                           Angelito Caramayramay, Abigail Tanggana
+          -->
           <section class="agents-section" data-unit-agents="u1-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -698,6 +893,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Abraham Pascual -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Abraham Pascual"
                   ><span>AP</span
@@ -707,6 +903,7 @@
                     alt="" /></span
                 ><strong>Abraham Pascual</strong><small>AGENT</small>
               </article>
+              <!-- Geraldine Payod -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Geraldine Payod"
                   ><span>GP</span
@@ -716,6 +913,7 @@
                     alt="" /></span
                 ><strong>Geraldine Payod</strong><small>AGENT</small>
               </article>
+              <!-- Joceilyn Tabubuca -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Joceilyn Tabubuca"
                   ><span>JT</span
@@ -725,16 +923,25 @@
                     alt="" /></span
                 ><strong>Joceilyn Tabubuca</strong><small>AGENT</small>
               </article>
+              <!-- Arnold Tabubuca -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/fighting-tigers/paragon-eagles/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Arnold Tabubuca"
                   ><span>AT</span><img loading="lazy" alt="" /></span
                 ><strong>Arnold Tabubuca</strong><small>AGENT</small>
               </article>
+              <!-- Angelito Caramayramay -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/fighting-tigers/paragon-eagles/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Angelito Caramayramay"
                   ><span>AC</span><img loading="lazy" alt="" /></span
                 ><strong>Angelito Caramayramay</strong><small>AGENT</small>
               </article>
+              <!-- Abigail Tanggana -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/fighting-tigers/paragon-eagles/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Abigail Tanggana"
                   ><span>AT</span><img loading="lazy" alt="" /></span
@@ -742,6 +949,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: PARAGON LIONS (Branch 1: Fighting Tigers) -----------
+               Unit Manager: Jessica Carganilla -->
           <div class="team-shell" data-unit-team="u1-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -766,9 +976,18 @@
                   src="assets/areas/central/banners/central-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Paragon Lions): save the real banner as
+                     assets/areas/central/banners/paragon-lions.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/central/banners/paragon-lions.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Paragon Lions — agents.
+               Agents (6): Angelica Seguro, Jhan Jhan Delos Santos,
+                           Marjorie Javar, Beverly Mercado, Maylyn Saladino,
+                           Joel Carganilla
+          -->
           <section class="agents-section" data-unit-agents="u1-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -777,6 +996,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Angelica Seguro -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Angelica Seguro"
                   ><span>AS</span
@@ -786,6 +1006,7 @@
                     alt="" /></span
                 ><strong>Angelica Seguro</strong><small>AGENT</small>
               </article>
+              <!-- Jhan Jhan Delos Santos -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jhan Jhan Delos Santos"
                   ><span>JJ</span
@@ -795,6 +1016,7 @@
                     alt="" /></span
                 ><strong>Jhan Jhan Delos Santos</strong><small>AGENT</small>
               </article>
+              <!-- Marjorie Javar -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Marjorie Javar"
                   ><span>MJ</span
@@ -804,16 +1026,25 @@
                     alt="" /></span
                 ><strong>Marjorie Javar</strong><small>AGENT</small>
               </article>
+              <!-- Beverly Mercado -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/fighting-tigers/paragon-lions/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Beverly Mercado"
                   ><span>BM</span><img loading="lazy" alt="" /></span
                 ><strong>Beverly Mercado</strong><small>AGENT</small>
               </article>
+              <!-- Maylyn Saladino -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/fighting-tigers/paragon-lions/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Maylyn Saladino"
                   ><span>MS</span><img loading="lazy" alt="" /></span
                 ><strong>Maylyn Saladino</strong><small>AGENT</small>
               </article>
+              <!-- Joel Carganilla -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/fighting-tigers/paragon-lions/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Joel Carganilla"
                   ><span>JC</span><img loading="lazy" alt="" /></span
@@ -821,6 +1052,18 @@
               </article>
             </div>
           </section>
+
+          <!-- ======================= BRANCH 2: TIGER'S EYE =======================
+               Branch Manager: Jose Gabriel Pueyo
+               Unit teams (5):
+                 - Paragon Amber — Unit Manager Claire Decretales (9 agents)
+                 - Paragon Brightest of Diamond — Unit Manager Bobbie Cang Paye (9 agents)
+                 - Paragon Lumos — Unit Manager Lilybeth Villanueva (3 agents)
+                 - Paragon NexGenX — Unit Manager John Kenneth Abon (10 agents)
+                 - Paragon Royale — Unit Manager Analin Caoile (8 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -854,6 +1097,7 @@
               />
             </div>
           </div>
+          <!-- Tiger's Eye — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="2"
@@ -867,6 +1111,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Paragon Amber -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -884,6 +1129,7 @@
                   <div><h3>Paragon Amber</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Paragon Brightest of Diamond -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -901,6 +1147,7 @@
                   <div><h3>Paragon Brightest of Diamond</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Paragon Lumos -->
               <button
                 class="unit-banner-card"
                 data-unit="2"
@@ -918,6 +1165,7 @@
                   <div><h3>Paragon Lumos</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Paragon NexGenX -->
               <button
                 class="unit-banner-card"
                 data-unit="3"
@@ -935,6 +1183,7 @@
                   <div><h3>Paragon NexGenX</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Paragon Royale -->
               <button
                 class="unit-banner-card"
                 data-unit="4"
@@ -954,6 +1203,7 @@
               </button>
             </div>
           </div>
+          <!-- Tiger's Eye — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="2"
@@ -1003,6 +1253,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: PARAGON AMBER (Branch 2: Tiger's Eye) -----------
+               Unit Manager: Claire Decretales -->
           <div class="team-shell" data-unit-team="u2-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1031,6 +1284,12 @@
               </div>
             </div>
           </div>
+          <!-- Paragon Amber — agents.
+               Agents (9): Hannah Era, Joan Barroga, Julius Ruiz,
+                           Justine Villaflores, Kent Estomaguio,
+                           Leilani Decretales, Patricia Bitara, Ramil Aceron,
+                           Thea Decretales
+          -->
           <section class="agents-section" data-unit-agents="u2-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1039,6 +1298,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Hannah Era -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Hannah Era"
                   ><span>HE</span
@@ -1048,6 +1308,7 @@
                     alt="" /></span
                 ><strong>Hannah Era</strong><small>AGENT</small>
               </article>
+              <!-- Joan Barroga -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Joan Barroga"
                   ><span>JB</span
@@ -1057,6 +1318,7 @@
                     alt="" /></span
                 ><strong>Joan Barroga</strong><small>AGENT</small>
               </article>
+              <!-- Julius Ruiz -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Julius Ruiz"
                   ><span>JR</span
@@ -1066,6 +1328,7 @@
                     alt="" /></span
                 ><strong>Julius Ruiz</strong><small>AGENT</small>
               </article>
+              <!-- Justine Villaflores -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Justine Villaflores"
                   ><span>JV</span
@@ -1075,6 +1338,7 @@
                     alt="" /></span
                 ><strong>Justine Villaflores</strong><small>AGENT</small>
               </article>
+              <!-- Kent Estomaguio -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Kent Estomaguio"
                   ><span>KE</span
@@ -1084,6 +1348,7 @@
                     alt="" /></span
                 ><strong>Kent Estomaguio</strong><small>AGENT</small>
               </article>
+              <!-- Leilani Decretales -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Leilani Decretales"
                   ><span>LD</span
@@ -1093,6 +1358,7 @@
                     alt="" /></span
                 ><strong>Leilani Decretales</strong><small>AGENT</small>
               </article>
+              <!-- Patricia Bitara -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Patricia Bitara"
                   ><span>PB</span
@@ -1102,6 +1368,7 @@
                     alt="" /></span
                 ><strong>Patricia Bitara</strong><small>AGENT</small>
               </article>
+              <!-- Ramil Aceron -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Ramil Aceron"
                   ><span>RA</span
@@ -1111,6 +1378,7 @@
                     alt="" /></span
                 ><strong>Ramil Aceron</strong><small>AGENT</small>
               </article>
+              <!-- Thea Decretales -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Thea Decretales"
                   ><span>TD</span
@@ -1122,6 +1390,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: PARAGON BRIGHTEST OF DIAMOND (Branch 2: Tiger's Eye) -----------
+               Unit Manager: Bobbie Cang Paye -->
           <div class="team-shell" data-unit-team="u2-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1150,6 +1421,12 @@
               </div>
             </div>
           </div>
+          <!-- Paragon Brightest of Diamond — agents.
+               Agents (9): Bryan Kim Amigable, Gayle Ann Malinao,
+                           Isolde Lopez, Lorraine Caryl Mae Sy,
+                           Nikki Miranda, Ralph Mcneil Baul,
+                           Oliver Damonsong, Uldarico Mejorada, Filmor Gutang
+          -->
           <section class="agents-section" data-unit-agents="u2-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1160,6 +1437,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Bryan Kim Amigable -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Bryan Kim Amigable"
                   ><span>BK</span
@@ -1169,6 +1447,7 @@
                     alt="" /></span
                 ><strong>Bryan Kim Amigable</strong><small>AGENT</small>
               </article>
+              <!-- Gayle Ann Malinao -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Gayle Ann Malinao"
                   ><span>GA</span
@@ -1178,6 +1457,7 @@
                     alt="" /></span
                 ><strong>Gayle Ann Malinao</strong><small>AGENT</small>
               </article>
+              <!-- Isolde Lopez -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Isolde Lopez"
                   ><span>IL</span
@@ -1187,6 +1467,7 @@
                     alt="" /></span
                 ><strong>Isolde Lopez</strong><small>AGENT</small>
               </article>
+              <!-- Lorraine Caryl Mae Sy -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Lorraine Caryl Mae Sy"
                   ><span>LC</span
@@ -1196,6 +1477,7 @@
                     alt="" /></span
                 ><strong>Lorraine Caryl Mae Sy</strong><small>AGENT</small>
               </article>
+              <!-- Agent -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -1208,6 +1490,7 @@
                 ><strong>Mary Therese Janine U. Paye</strong
                 ><small>AGENT</small>
               </article>
+              <!-- Nikki Miranda -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Nikki Miranda"
                   ><span>NM</span
@@ -1217,6 +1500,7 @@
                     alt="" /></span
                 ><strong>Nikki Miranda</strong><small>AGENT</small>
               </article>
+              <!-- Ralph Mcneil Baul -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Ralph Mcneil Baul"
                   ><span>RM</span
@@ -1226,16 +1510,25 @@
                     alt="" /></span
                 ><strong>Ralph Mcneil Baul</strong><small>AGENT</small>
               </article>
+              <!-- Oliver Damonsong -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Oliver Damonsong"
                   ><span>OD</span><img loading="lazy" alt="" /></span
                 ><strong>Oliver Damonsong</strong><small>AGENT</small>
               </article>
+              <!-- Uldarico Mejorada -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Uldarico Mejorada"
                   ><span>UM</span><img loading="lazy" alt="" /></span
                 ><strong>Uldarico Mejorada</strong><small>AGENT</small>
               </article>
+              <!-- Filmor Gutang -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/tiger's-eye/paragon-brightest-of-diamond/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Filmor Gutang"
                   ><span>FG</span><img loading="lazy" alt="" /></span
@@ -1243,6 +1536,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: PARAGON LUMOS (Branch 2: Tiger's Eye) -----------
+               Unit Manager: Lilybeth Villanueva -->
           <div class="team-shell" data-unit-team="u2-2" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1270,6 +1566,10 @@
               </div>
             </div>
           </div>
+          <!-- Paragon Lumos — agents.
+               Agents (3): Eric John Aquino, Faith Ballesteros,
+                           Shayee Lee Holgado
+          -->
           <section class="agents-section" data-unit-agents="u2-2" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1278,6 +1578,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Eric John Aquino -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Eric John Aquino"
                   ><span>EJ</span
@@ -1287,6 +1588,7 @@
                     alt="" /></span
                 ><strong>Eric John Aquino</strong><small>AGENT</small>
               </article>
+              <!-- Faith Ballesteros -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Faith Ballesteros"
                   ><span>FB</span
@@ -1296,6 +1598,7 @@
                     alt="" /></span
                 ><strong>Faith Ballesteros</strong><small>AGENT</small>
               </article>
+              <!-- Shayee Lee Holgado -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Shayee Lee Holgado"
                   ><span>SH</span
@@ -1307,6 +1610,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: PARAGON NEXGENX (Branch 2: Tiger's Eye) -----------
+               Unit Manager: John Kenneth Abon -->
           <div class="team-shell" data-unit-team="u2-3" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1335,6 +1641,14 @@
               </div>
             </div>
           </div>
+          <!-- Paragon NexGenX — agents.
+               Agents (10): Alexandra Yap, Arlene Taghap,
+                            Darryl Pauline Nietes-Abon,
+                            Jamie Camille Regalado, Jarell Adrian Abon,
+                            Mailani Gustilo, Maricris Mamaclay,
+                            Mikylla Angelica Abon, Sandra Cruz,
+                            Keanna Emerie Bunagan
+          -->
           <section class="agents-section" data-unit-agents="u2-3" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1343,6 +1657,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Alexandra Yap -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Alexandra Yap"
                   ><span>AY</span
@@ -1352,6 +1667,7 @@
                     alt="" /></span
                 ><strong>Alexandra Yap</strong><small>AGENT</small>
               </article>
+              <!-- Arlene Taghap -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Arlene Taghap"
                   ><span>AT</span
@@ -1361,6 +1677,7 @@
                     alt="" /></span
                 ><strong>Arlene Taghap</strong><small>AGENT</small>
               </article>
+              <!-- Darryl Pauline Nietes-Abon -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -1372,6 +1689,7 @@
                     alt="" /></span
                 ><strong>Darryl Pauline Nietes-Abon</strong><small>AGENT</small>
               </article>
+              <!-- Jamie Camille Regalado -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jamie Camille Regalado"
                   ><span>JC</span
@@ -1381,6 +1699,7 @@
                     alt="" /></span
                 ><strong>Jamie Camille Regalado</strong><small>AGENT</small>
               </article>
+              <!-- Jarell Adrian Abon -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jarell Adrian Abon"
                   ><span>JA</span
@@ -1390,6 +1709,7 @@
                     alt="" /></span
                 ><strong>Jarell Adrian Abon</strong><small>AGENT</small>
               </article>
+              <!-- Mailani Gustilo -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Mailani Gustilo"
                   ><span>MG</span
@@ -1399,6 +1719,7 @@
                     alt="" /></span
                 ><strong>Mailani Gustilo</strong><small>AGENT</small>
               </article>
+              <!-- Maricris Mamaclay -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Maricris Mamaclay"
                   ><span>MM</span
@@ -1408,6 +1729,7 @@
                     alt="" /></span
                 ><strong>Maricris Mamaclay</strong><small>AGENT</small>
               </article>
+              <!-- Mikylla Angelica Abon -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Mikylla Angelica Abon"
                   ><span>MA</span
@@ -1417,6 +1739,7 @@
                     alt="" /></span
                 ><strong>Mikylla Angelica Abon</strong><small>AGENT</small>
               </article>
+              <!-- Sandra Cruz -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Sandra Cruz"
                   ><span>SC</span
@@ -1426,6 +1749,9 @@
                     alt="" /></span
                 ><strong>Sandra Cruz</strong><small>AGENT</small>
               </article>
+              <!-- Keanna Emerie Bunagan -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/tiger's-eye/paragon-nexgenx/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Keanna Bunagan"
                   ><span>KB</span><img loading="lazy" alt="" /></span
@@ -1433,6 +1759,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: PARAGON ROYALE (Branch 2: Tiger's Eye) -----------
+               Unit Manager: Analin Caoile -->
           <div class="team-shell" data-unit-team="u2-4" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1461,6 +1790,12 @@
               </div>
             </div>
           </div>
+          <!-- Paragon Royale — agents.
+               Agents (8): Jelhy Ballesteros, Jhayandae Estrella,
+                           Josephine Panganiban, Louise Qianru Caoile,
+                           Meldy Tilbe, Michelle Bagnol, Rudin Bagnol,
+                           Jackie Lou Cantar
+          -->
           <section class="agents-section" data-unit-agents="u2-4" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1469,6 +1804,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Jelhy Ballesteros -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jelhy Ballesteros"
                   ><span>JB</span
@@ -1478,6 +1814,7 @@
                     alt="" /></span
                 ><strong>Jelhy Ballesteros</strong><small>AGENT</small>
               </article>
+              <!-- Jhayandae Estrella -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jhayandae Estrella"
                   ><span>JE</span
@@ -1487,6 +1824,7 @@
                     alt="" /></span
                 ><strong>Jhayandae Estrella</strong><small>AGENT</small>
               </article>
+              <!-- Josephine Panganiban -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Josephine Panganiban"
                   ><span>JP</span
@@ -1496,6 +1834,7 @@
                     alt="" /></span
                 ><strong>Josephine Panganiban</strong><small>AGENT</small>
               </article>
+              <!-- Louise Qianru Caoile -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Louise Qianru Caoile"
                   ><span>LQ</span
@@ -1505,6 +1844,7 @@
                     alt="" /></span
                 ><strong>Louise Qianru Caoile</strong><small>AGENT</small>
               </article>
+              <!-- Meldy Tilbe -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Meldy Tilbe"
                   ><span>MT</span
@@ -1514,6 +1854,7 @@
                     alt="" /></span
                 ><strong>Meldy Tilbe</strong><small>AGENT</small>
               </article>
+              <!-- Michelle Bagnol -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Michelle Bagnol"
                   ><span>MB</span
@@ -1523,11 +1864,17 @@
                     alt="" /></span
                 ><strong>Michelle Bagnol</strong><small>AGENT</small>
               </article>
+              <!-- Rudin Bagnol -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/tiger's-eye/paragon-royale/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Rudin Bagnol"
                   ><span>RB</span><img loading="lazy" alt="" /></span
                 ><strong>Rudin Bagnol</strong><small>AGENT</small>
               </article>
+              <!-- Jackie Lou Cantar -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/tiger's-eye/paragon-royale/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jackie Cantar"
                   ><span>JC</span><img loading="lazy" alt="" /></span
@@ -1535,6 +1882,15 @@
               </article>
             </div>
           </section>
+
+          <!-- ======================= BRANCH 3: GENWIN FINANCIALS SOLUTIONS =======================
+               Branch Manager: Nicanor Nepomuceno Jr.
+               Unit teams (2):
+                 - GenWin Prime — Unit Manager Hazel Nepomuceno (6 agents)
+                 - Team April Abound — Unit Manager April Ramos Cabel (6 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -1568,6 +1924,7 @@
               />
             </div>
           </div>
+          <!-- Genwin Financials Solutions — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="3"
@@ -1581,6 +1938,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: GenWin Prime -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -1598,6 +1956,7 @@
                   <div><h3>GenWin Prime</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team April Abound -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -1617,6 +1976,7 @@
               </button>
             </div>
           </div>
+          <!-- Genwin Financials Solutions — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="3"
@@ -1648,6 +2008,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: GENWIN PRIME (Branch 3: Genwin Financials Solutions) -----------
+               Unit Manager: Hazel Nepomuceno -->
           <div class="team-shell" data-unit-team="u3-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1675,6 +2038,11 @@
               </div>
             </div>
           </div>
+          <!-- GenWin Prime — agents.
+               Agents (6): Marites Cardema, Raquel Gallos, Rexan Gallos,
+                           Rolando Pascual Jr., Shiela Rose Villasenor,
+                           Susie Salumbides
+          -->
           <section class="agents-section" data-unit-agents="u3-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1683,6 +2051,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Marites Cardema -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Marites Cardema"
                   ><span>MC</span
@@ -1692,6 +2061,7 @@
                     alt="" /></span
                 ><strong>Marites Cardema</strong><small>AGENT</small>
               </article>
+              <!-- Raquel Gallos -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Raquel Gallos"
                   ><span>RG</span
@@ -1701,6 +2071,7 @@
                     alt="" /></span
                 ><strong>Raquel Gallos</strong><small>AGENT</small>
               </article>
+              <!-- Rexan Gallos -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Rexan Gallos"
                   ><span>RG</span
@@ -1710,6 +2081,7 @@
                     alt="" /></span
                 ><strong>Rexan Gallos</strong><small>AGENT</small>
               </article>
+              <!-- Rolando Pascual Jr. -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Rolando Pascual Jr."
                   ><span>RP</span
@@ -1719,6 +2091,7 @@
                     alt="" /></span
                 ><strong>Rolando Pascual Jr.</strong><small>AGENT</small>
               </article>
+              <!-- Shiela Rose Villasenor -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Shiela Rose Villasenor"
                   ><span>SR</span
@@ -1728,6 +2101,7 @@
                     alt="" /></span
                 ><strong>Shiela Rose Villasenor</strong><small>AGENT</small>
               </article>
+              <!-- Susie Salumbides -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Susie Salumbides"
                   ><span>SS</span
@@ -1739,6 +2113,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM APRIL ABOUND (Branch 3: Genwin Financials Solutions) -----------
+               Unit Manager: April Ramos Cabel -->
           <div class="team-shell" data-unit-team="u3-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1767,6 +2144,11 @@
               </div>
             </div>
           </div>
+          <!-- Team April Abound — agents.
+               Agents (6): Elrene Magnaye, Jhefferson De Guzman,
+                           John Kenneth Andres, Mark Anthony Dula,
+                           Nylahbai Malaguiok, Griselda Ceballos
+          -->
           <section class="agents-section" data-unit-agents="u3-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1775,6 +2157,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Elrene Magnaye -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Elrene Magnaye"
                   ><span>EM</span
@@ -1784,6 +2167,7 @@
                     alt="" /></span
                 ><strong>Elrene Magnaye</strong><small>AGENT</small>
               </article>
+              <!-- Jhefferson De Guzman -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jhefferson De Guzman"
                   ><span>JD</span
@@ -1793,6 +2177,7 @@
                     alt="" /></span
                 ><strong>Jhefferson De Guzman</strong><small>AGENT</small>
               </article>
+              <!-- John Kenneth Andres -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="John Kenneth Andres"
                   ><span>JK</span
@@ -1802,6 +2187,7 @@
                     alt="" /></span
                 ><strong>John Kenneth Andres</strong><small>AGENT</small>
               </article>
+              <!-- Mark Anthony Dula -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Mark Anthony Dula"
                   ><span>MA</span
@@ -1811,6 +2197,7 @@
                     alt="" /></span
                 ><strong>Mark Anthony Dula</strong><small>AGENT</small>
               </article>
+              <!-- Nylahbai Malaguiok -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Nylahbai Malaguiok"
                   ><span>NM</span
@@ -1820,6 +2207,9 @@
                     alt="" /></span
                 ><strong>Nylahbai Malaguiok</strong><small>AGENT</small>
               </article>
+              <!-- Griselda Ceballos -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/genwin-financials-solutions/team-april-abound/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Griselda Ceballos"
                   ><span>GD</span><img loading="lazy" alt="" /></span
@@ -1827,6 +2217,15 @@
               </article>
             </div>
           </section>
+
+          <!-- ======================= BRANCH 4: MAGNA TURMA =======================
+               Branch Manager: Ferdinand Yu
+               Unit teams (2):
+                 - Magna Turma Achievers — Unit Manager Jennifer Yu (11 agents)
+                 - Magna Turma Elite — Unit Manager Cherry Balan (5 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -1860,6 +2259,7 @@
               />
             </div>
           </div>
+          <!-- Magna Turma — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="4"
@@ -1873,6 +2273,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Magna Turma Achievers -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -1890,6 +2291,7 @@
                   <div><h3>Magna Turma Achievers</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Magna Turma Elite -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -1909,6 +2311,7 @@
               </button>
             </div>
           </div>
+          <!-- Magna Turma — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="4"
@@ -1940,6 +2343,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: MAGNA TURMA ACHIEVERS (Branch 4: Magna Turma) -----------
+               Unit Manager: Jennifer Yu -->
           <div class="team-shell" data-unit-team="u4-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1968,6 +2374,13 @@
               </div>
             </div>
           </div>
+          <!-- Magna Turma Achievers — agents.
+               Agents (11): Abigail Joy Roque, Ariel Layug, Erica Layug,
+                            Jeny Rose Andaya, Jerome Artieda,
+                            Ma. Christine Quebrado, Joanna Mae Diaz,
+                            Alexander Cancio Jr., Aiza Erat, Raquel Domingo,
+                            Randolph Palafox
+          -->
           <section class="agents-section" data-unit-agents="u4-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1976,6 +2389,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Abigail Joy Roque -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Abigail Joy Roque"
                   ><span>AJ</span
@@ -1985,6 +2399,7 @@
                     alt="" /></span
                 ><strong>Abigail Joy Roque</strong><small>AGENT</small>
               </article>
+              <!-- Ariel Layug -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Ariel Layug"
                   ><span>AL</span
@@ -1994,6 +2409,7 @@
                     alt="" /></span
                 ><strong>Ariel Layug</strong><small>AGENT</small>
               </article>
+              <!-- Erica Layug -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Erica Layug"
                   ><span>EL</span
@@ -2003,6 +2419,7 @@
                     alt="" /></span
                 ><strong>Erica Layug</strong><small>AGENT</small>
               </article>
+              <!-- Jeny Rose Andaya -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jeny Rose Andaya"
                   ><span>JA</span
@@ -2012,6 +2429,7 @@
                     alt="" /></span
                 ><strong>Jeny Rose Andaya</strong><small>AGENT</small>
               </article>
+              <!-- Jerome Artieda -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jerome Artieda"
                   ><span>JA</span
@@ -2021,6 +2439,7 @@
                     alt="" /></span
                 ><strong>Jerome Artieda</strong><small>AGENT</small>
               </article>
+              <!-- Ma. Christine Quebrado -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Ma. Christine Quebrado"
                   ><span>MC</span
@@ -2030,26 +2449,41 @@
                     alt="" /></span
                 ><strong>Ma. Christine Quebrado</strong><small>AGENT</small>
               </article>
+              <!-- Joanna Mae Diaz -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/magna-turma/magna-turma-achievers/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Joanna Diaz"
                   ><span>JD</span><img loading="lazy" alt="" /></span
                 ><strong>Joanna Mae Diaz</strong><small>AGENT</small>
               </article>
+              <!-- Alexander Cancio Jr. -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/magna-turma/magna-turma-achievers/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Alexander Cancio Jr."
                   ><span>AC</span><img loading="lazy" alt="" /></span
                 ><strong>Alexander Cancio Jr.</strong><small>AGENT</small>
               </article>
+              <!-- Aiza Erat -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/magna-turma/magna-turma-achievers/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Aiza Erat"
                   ><span>AE</span><img loading="lazy" alt="" /></span
                 ><strong>Aiza Erat</strong><small>AGENT</small>
               </article>
+              <!-- Raquel Domingo -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/magna-turma/magna-turma-achievers/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Raquel Domingo"
                   ><span>RD</span><img loading="lazy" alt="" /></span
                 ><strong>Raquel Domingo</strong><small>AGENT</small>
               </article>
+              <!-- Randolph Palafox -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/central/magna-turma/magna-turma-achievers/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Randolph Palafox"
                   ><span>RP</span><img loading="lazy" alt="" /></span
@@ -2057,6 +2491,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: MAGNA TURMA ELITE (Branch 4: Magna Turma) -----------
+               Unit Manager: Cherry Balan -->
           <div class="team-shell" data-unit-team="u4-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -2085,6 +2522,10 @@
               </div>
             </div>
           </div>
+          <!-- Magna Turma Elite — agents.
+               Agents (5): Aira Balan, Carina Millan, Jessico Cadalin,
+                           Romar Manalang, Sidney Balan
+          -->
           <section class="agents-section" data-unit-agents="u4-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -2093,6 +2534,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Aira Balan -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Aira Balan"
                   ><span>AB</span
@@ -2102,6 +2544,7 @@
                     alt="" /></span
                 ><strong>Aira Balan</strong><small>AGENT</small>
               </article>
+              <!-- Carina Millan -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Carina Millan"
                   ><span>CM</span
@@ -2111,6 +2554,7 @@
                     alt="" /></span
                 ><strong>Carina Millan</strong><small>AGENT</small>
               </article>
+              <!-- Jessico Cadalin -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jessico Cadalin"
                   ><span>JC</span
@@ -2120,6 +2564,7 @@
                     alt="" /></span
                 ><strong>Jessico Cadalin</strong><small>AGENT</small>
               </article>
+              <!-- Romar Manalang -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Romar Manalang"
                   ><span>RM</span
@@ -2129,6 +2574,7 @@
                     alt="" /></span
                 ><strong>Romar Manalang</strong><small>AGENT</small>
               </article>
+              <!-- Sidney Balan -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Sidney Balan"
                   ><span>SB</span
@@ -2143,6 +2589,7 @@
         </div>
       </div>
     </div>
+    <!-- Footer strip with the area name. -->
     <div class="footer-accent">
       <span
         ><strong>PARAGON CENTRAL</strong> &nbsp;&middot;&nbsp; Organization
@@ -2151,9 +2598,12 @@
         >Financial Services &nbsp;&middot;&nbsp; Leadership &amp; Growth</span
       >
     </div>
+    <!-- Scripts: smooth scrolling (outside library), back-to-top + scroll memory,
+         and this page's team explorer (JS/paragon-central.js). -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="JS/scroll-state.js"></script>
     <script src="JS/paragon-central.js?v=3.2"></script>
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#" aria-label="Back to top"
       ><span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span
       ><span class="back-to-top-label">Back to top</span></a

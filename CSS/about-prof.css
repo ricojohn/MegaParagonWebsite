@@ -1,3 +1,15 @@
+/* ==========================================================
+   ABOUT PAGE STYLES (company sections) — loaded by about.html
+   together with CSS/about-team.css (team sections).
+   Covers the header look, hero, "Our company", "Our journey", vision and
+   mission, and core values. Behavior: JS/about-prof.js.
+   Note: "Our journey" has several layers of fixes below; later blocks
+   override earlier ones.
+   ========================================================== */
+
+/* ==========================================================
+   HEADER — about-page look of the shared top bar (navy bar)
+   ========================================================== */
 .profile-nav-page .site-header {
   background: transparent;
   border-bottom: 0;
@@ -28,6 +40,9 @@
   border-radius: 0;
   padding: 0;
 }
+/* ==========================================================
+   PAGE BASE — shared text and spacing for the about.html sections
+   ========================================================== */
 .profile-page {
   background: #fff;
   color: var(--navy);
@@ -64,6 +79,9 @@
   margin: -0.08em -0.04em;
   padding: 0.08em 0.04em;
 }
+/* ==========================================================
+   OUR JOURNEY — company history card in about.html (first version)
+   ========================================================== */
 .profile-history {
   background: #f6f6f4;
 }
@@ -166,6 +184,9 @@
   margin: 28px 0 16px;
   width: 45px;
 }
+/* ==========================================================
+   HEADER — more top bar adjustments for about.html
+   ========================================================== */
 .profile-nav-page .site-header {
   background: var(--navy);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -205,6 +226,7 @@
   padding: 0 16px;
   transform: none;
 }
+/* ≤760px: journey card and page spacing for phones */
 @media (max-width: 760px) {
   .profile-page {
     padding-top: 0;
@@ -223,6 +245,7 @@
   }
 }
 
+/* ≤600px: smaller journey card text for phones */
 @media (max-width: 600px) {
   .journey-card {
     border-radius: 20px;
@@ -239,6 +262,10 @@
   }
 }
 
+/* ==========================================================
+   OUR JOURNEY — photo collage and history card in about.html
+   (the blocks below refine this section; later ones win)
+   ========================================================== */
 /* Journey section design, scoped to the Company Profile page section. */
 .profile-history.journey-section {
   background: #f6f6f4;
@@ -571,6 +598,7 @@
   width: 100%;
 }
 
+/* ≤800px: journey collage and card for tablets and phones */
 @media (max-width: 800px) {
   .profile-history.journey-section,
   .profile-history .journey-content {
@@ -629,6 +657,7 @@
   margin: 0;
 }
 
+/* ≤800px: journey collage for tablets and phones */
 @media (max-width: 800px) {
   .profile-history .background-collage {
     gap: 8px;
@@ -672,6 +701,7 @@
   row-gap: 18px;
 }
 
+/* ≤800px: journey collage for tablets and phones */
 @media (max-width: 800px) {
   .profile-history .background-collage {
     gap: 12px;
@@ -760,6 +790,7 @@
   display: block;
 }
 
+/* ≤800px: journey collage for tablets and phones */
 @media (max-width: 800px) {
   .profile-history .bg-frame-14,
   .profile-history .bg-frame-15 {
@@ -914,6 +945,7 @@
   width: 55px;
 }
 
+/* ≤800px: journey section for tablets and phones */
 @media (max-width: 800px) {
   .profile-history.journey-section {
     min-height: 680px;
@@ -959,6 +991,7 @@
   margin-right: auto;
 }
 
+/* 801–1200px: journey collage on laptops and tablets */
 @media (min-width: 801px) and (max-width: 1200px) {
   .profile-history .background-collage {
     grid-auto-flow: row;
@@ -1080,6 +1113,7 @@
   margin: 27px 0 16px;
   width: 45px;
 }
+/* ≤900px: journey card for tablets */
 @media (max-width: 900px) {
   .profile-history .journey-card {
     grid-template-columns: 1fr;
@@ -1088,6 +1122,7 @@
     min-height: 500px;
   }
 }
+/* ≤600px: journey section for phones */
 @media (max-width: 600px) {
   .profile-history.journey-section {
     padding: 68px 0 78px;
@@ -1219,6 +1254,7 @@
   width: 55px;
 }
 
+/* ≤800px: journey card for tablets and phones */
 @media (max-width: 800px) {
   .profile-history .journey-content {
     padding: 45px 20px;
@@ -1265,6 +1301,7 @@
   width: auto;
 }
 
+/* ≤800px: journey collage for tablets and phones */
 @media (max-width: 800px) {
   .profile-history .background-collage {
     grid-template-columns: repeat(3, 1fr);
@@ -1291,6 +1328,10 @@
   }
 }
 
+/* ==========================================================
+   ABOUT SECTIONS — hero, "Our company", vision and mission, core values
+   (about.html sections 1, 2, 4 and 5)
+   ========================================================== */
 /* About hero, welcome, vision/mission, core values */
 .a6 {
   position: relative;
@@ -1346,7 +1387,7 @@
   position: relative;
 }
 
-/* Hero */
+/* Hero: first section of about.html (title, mission, photo) */
 .a6-hero {
   overflow: hidden;
   isolation: isolate;
@@ -1476,6 +1517,9 @@
   animation-delay: 0.15s;
 }
 
+/* ==========================================================
+   OUR COMPANY — intro text and photo slideshow in about.html
+   ========================================================== */
 /* Welcome (reference design): white section, pale ring motif, two-column intro, photo carousel */
 .a6-welcome {
   position: relative;
@@ -1629,6 +1673,9 @@
   color: #0a2240;
 }
 
+/* ==========================================================
+   VISION AND MISSION — the two cards in about.html
+   ========================================================== */
 /* Vision and mission: stacked bands over a faint grid */
 .a6-vm-section {
   position: relative;
@@ -1820,6 +1867,9 @@
   color: #0a2240;
 }
 
+/* ==========================================================
+   CORE VALUES (IRICCA) — values strip and cards in about.html
+   ========================================================== */
 /* Core values: navy panel with IRICCA strip and spotlight cards */
 .a6-values {
   position: relative;
@@ -1971,6 +2021,9 @@
   color: #c8d6e6;
 }
 
+/* ==========================================================
+   SCROLL ANIMATIONS — about.html sections fade in while scrolling
+   ========================================================== */
 /* Scroll reveal for elements marked data-rv (JS adds .rv-ready to <html>
    and .rv-in once the element enters the screen). */
 .rv-ready [data-rv] {
@@ -2001,6 +2054,10 @@
   --rd: 400ms;
 }
 
+/* ==========================================================
+   SCREEN-SIZE ADJUSTMENTS
+   ========================================================== */
+/* ≤900px: hero, company intro and value cards stack */
 @media (max-width: 900px) {
   .a6-hgrid {
     grid-template-columns: 1fr;
@@ -2021,6 +2078,7 @@
   }
 }
 
+/* ≤600px: values and IRICCA strip for phones */
 @media (max-width: 600px) {
   .a6-vals {
     grid-template-columns: 1fr;
@@ -2050,6 +2108,7 @@
   }
 }
 
+/* Reduced motion: turns off the about page animations */
 @media (prefers-reduced-motion: reduce) {
   .a6-hero .a6-kick,
   .a6-hero h1,

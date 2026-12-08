@@ -1,4 +1,13 @@
-// Welcome carousel (reference design): slide track, prev/next buttons, dots, and 5s autoplay.
+/* ==========================================================
+   ABOUT PAGE SCRIPT - loaded by about.html (together with JS/about-team.js)
+     1. Welcome photo carousel
+     2. Scroll animations and card glow
+     3. Pause/resume of the Meet the Team video
+     4. Smooth scrolling
+   Related: about.html, CSS/about-prof.css, CSS/about-team.css
+   ========================================================== */
+
+// 1. Welcome photo carousel (about.html): arrows, dots, and a new photo every 5 seconds.
 const welcomeCarousel = document.querySelector("[data-welcome-carousel]");
 if (welcomeCarousel) {
   const welcomeTrack = welcomeCarousel.querySelector("[data-welcome-track]");
@@ -7,6 +16,7 @@ if (welcomeCarousel) {
   let welcomeIndex = 0;
   let welcomeTimer;
 
+  // Creates one dot per photo
   for (let k = 0; k < welcomeSlideCount; k++) {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -15,6 +25,8 @@ if (welcomeCarousel) {
     welcomeDots.appendChild(dot);
   }
 
+  // Shows photo number k, marks its dot and schedules the next one
+  // (no auto-play for visitors who prefer less motion)
   function goWelcome(k) {
     welcomeIndex = (k + welcomeSlideCount) % welcomeSlideCount;
     welcomeTrack.style.transform = `translateX(-${welcomeIndex * 100}%)`;
@@ -27,6 +39,7 @@ if (welcomeCarousel) {
     }
   }
 
+  // Previous and next arrows
   document
     .querySelector("[data-welcome-prev]")
     .addEventListener("click", () => goWelcome(welcomeIndex - 1));
@@ -36,7 +49,7 @@ if (welcomeCarousel) {
   goWelcome(0);
 }
 
-// Scroll reveal for elements marked data-rv, and the pointer spotlight on value cards.
+// 2. Scroll animations: items fade in as they scroll into view (skipped for less motion).
 const aboutRevealItems = document.querySelectorAll("[data-rv]");
 if (
   aboutRevealItems.length &&
@@ -57,6 +70,7 @@ if (
   aboutRevealItems.forEach((el) => aboutRevealObserver.observe(el));
 }
 
+// Soft glow that follows the mouse over the value cards
 document.querySelectorAll(".a6-val, .a6-band").forEach((card) => {
   card.addEventListener("pointermove", (event) => {
     const rect = card.getBoundingClientRect();
@@ -65,7 +79,7 @@ document.querySelectorAll(".a6-val, .a6-band").forEach((card) => {
   });
 });
 
-// Pauses the Meet the Team video when it scrolls away and resumes it when it
+// 3. Pauses the Meet the Team video when it scrolls away and resumes it when it
 // returns, but only if it was playing when it left the screen.
 const teamVideoFrame = document.querySelector(".a6-vplace iframe");
 if (teamVideoFrame && "IntersectionObserver" in window) {
@@ -77,6 +91,7 @@ if (teamVideoFrame && "IntersectionObserver" in window) {
     teamVideoPlayer = new window.YT.Player(teamVideoFrame);
   };
 
+  // Connects to the YouTube video once YouTube's script is ready (loaded at the bottom of about.html)
   const previousApiReady = window.onYouTubeIframeAPIReady;
   window.onYouTubeIframeAPIReady = () => {
     if (previousApiReady) previousApiReady();
@@ -84,6 +99,7 @@ if (teamVideoFrame && "IntersectionObserver" in window) {
   };
   createTeamVideoPlayer();
 
+  // Pause when less than a quarter is visible; resume when half is back on screen
   new IntersectionObserver(
     ([entry]) => {
       if (!teamVideoPlayer || typeof teamVideoPlayer.pauseVideo !== "function") {
@@ -102,6 +118,8 @@ if (teamVideoFrame && "IntersectionObserver" in window) {
   ).observe(teamVideoFrame);
 }
 
+// 4. Smooth scrolling for mouse users (Lenis, loaded at the bottom of about.html).
+// In-page links glide to their target, leaving room for the fixed header.
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) return;

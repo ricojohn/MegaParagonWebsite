@@ -1,3 +1,12 @@
+/* ==========================================================
+   CONTACT PAGE STYLES — loaded only by contact.html
+   Covers the hero, the "Reach out" contact cards and the "Our office" map.
+   Shared header, footer and buttons: CSS/styles.css. Behavior: JS/contact.js.
+   ========================================================== */
+
+/* ==========================================================
+   HEADER — contact-page look of the shared top bar (navy bar)
+   ========================================================== */
 .profile-nav-page .site-header {
   background: var(--navy);
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -48,6 +57,9 @@ body.profile-nav-page {
   background: #fff;
 }
 
+/* ==========================================================
+   PAGE BASE — colors, spacing and headings for the whole contact page
+   ========================================================== */
 /* Contact page: design from the Mega Paragon contact reference.
    Everything is scoped to .contact-page so the global h1/h2 and
    header/footer styles in styles.css are not affected. */
@@ -123,7 +135,7 @@ body.profile-nav-page {
   width: 34px;
 }
 
-/* buttons */
+/* Buttons used in the hero and office sections of contact.html */
 .contact-page .btn {
   align-items: center;
   background: var(--gold);
@@ -156,7 +168,9 @@ body.profile-nav-page {
   font-size: 14px;
 }
 
-/* hero */
+/* ==========================================================
+   HERO — first section of contact.html (title, quick buttons, photo, waves)
+   ========================================================== */
 .contact-page .hero {
   background:
     radial-gradient(
@@ -270,7 +284,10 @@ body.profile-nav-page {
   stroke-width: 3;
 }
 
-/* reach out + contact cards */
+/* ==========================================================
+   REACH OUT — the four contact cards in contact.html
+   (phone, email, office location, business hours)
+   ========================================================== */
 .contact-page .chap {
   padding: 92px 0;
 }
@@ -409,7 +426,9 @@ body.profile-nav-page {
   }
 }
 
-/* office */
+/* ==========================================================
+   OUR OFFICE — address and Google map in contact.html
+   ========================================================== */
 .contact-page .office {
   background: var(--soft);
   overflow: hidden;
@@ -477,7 +496,9 @@ body.profile-nav-page {
   position: absolute;
   width: 100%;
 }
-/* scroll reveal */
+/* ==========================================================
+   SCROLL ANIMATIONS — contact.html sections fade in while scrolling
+   ========================================================== */
 .contact-page [data-reveal] {
   transition:
     opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rd, 0s),
@@ -494,6 +515,10 @@ body.profile-nav-page {
   transform: translateX(40px);
 }
 
+/* ==========================================================
+   SCREEN-SIZE ADJUSTMENTS
+   ========================================================== */
+/* ≤900px: hero and contact cards stack into one column */
 @media (max-width: 900px) {
   .contact-page .hgrid,
   .contact-page .ogrid,
@@ -520,11 +545,13 @@ body.profile-nav-page {
     transform: translateY(28px);
   }
 }
+/* ≤560px: contact cards for small phones */
 @media (max-width: 560px) {
   .contact-page .cc {
     padding: 24px;
   }
 }
+/* Reduced motion: turns off the contact page animations */
 @media (prefers-reduced-motion: reduce) {
   .contact-page *,
   .contact-page *::before,

@@ -1,15 +1,35 @@
-/**
- * Forms.js - Handle form submission with data sanitization
- * Sends to the PHP proxy, which loads .env and authenticates with the portal.
- * Secret API keys must never be included in browser JavaScript.
- */
+/* ==========================================================
+   FORM SENDING SCRIPT (shared) - loaded by join.html and prod-serv.html
+   Handles every join and inquiry form (each page has two: top and bottom).
+     1. Cleans the typed values (removes HTML tags; phone numbers keep digits only)
+     2. Runs Google's invisible reCAPTCHA check to block spam bots
+     3. Sends the form to the website's own server files:
+          Careers forms  -> api/join.php
+          Products forms -> api/inquiry.php
+        Those PHP files add the secret key and pass the form on to the company portal.
+     4. Shows a success or error message, records a "Lead" in the Meta Pixel
+        (JS/meta-pixel.js) and clears the form
+   Secret API keys must never be added to browser JavaScript; they live only on the server.
+   Related: api/portal.php, the forms in join.html and prod-serv.html, and the
+   message styles in CSS/styles.css.
+   Search "// ====" to jump between the parts.
+   ========================================================== */
 
+// ==========================================================
+// 1. CLEANING THE TYPED VALUES
+// ==========================================================
+// Removes anything that looks like an HTML tag and trims spaces
 function sanitizeInput(input) {
   if (typeof input !== "string") return input;
   // Remove HTML tags and trim whitespace
   return input.replace(/<[^>]*>/g, "").trim();
 }
 
+// ==========================================================
+// 2. SUCCESS / ERROR MESSAGE
+// ==========================================================
+// Shows a small on-screen message for 5 seconds (tick icon for success, warning icon for errors).
+// The message box is created the first time it is needed.
 function showFormToast(type, message) {
   let toast = document.getElementById("formToast");
   if (!toast) {
@@ -36,9 +56,14 @@ function showFormToast(type, message) {
   }, 5000);
 }
 
+// ==========================================================
+// 3. GOOGLE reCAPTCHA (spam protection)
+// ==========================================================
+// Google's script is loaded only once, the first time someone sends a form
 let recaptchaApiPromise;
 const recaptchaWidgets = new WeakMap();
 
+// Loads Google's reCAPTCHA script (or reuses it if it is already loaded)
 function loadRecaptcha() {
   if (window.grecaptcha && typeof window.grecaptcha.ready === "function") {
     return Promise.resolve(window.grecaptcha);
@@ -47,8 +72,7 @@ function loadRecaptcha() {
   if (!recaptchaApiPromise) {
     recaptchaApiPromise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src =
-        "https://www.google.com/recaptcha/api.js?render=explicit";
+      script.src = "https://www.google.com/recaptcha/api.js?render=explicit";
       script.async = true;
       script.defer = true;
       script.onload = () => {
@@ -73,11 +97,15 @@ function loadRecaptcha() {
   return recaptchaApiPromise;
 }
 
+// Runs the invisible check for one form and returns Google's pass token.
+// The public site key is read from the form's reCAPTCHA box in the HTML.
 function getRecaptchaToken(form) {
   const container = form.querySelector("[data-recaptcha]");
   const sitekey = container && container.dataset.sitekey;
   if (!sitekey) {
-    return Promise.reject(new Error("The reCAPTCHA site key is not configured."));
+    return Promise.reject(
+      new Error("The reCAPTCHA site key is not configured."),
+    );
   }
 
   return loadRecaptcha().then((grecaptcha) => {
@@ -94,12 +122,16 @@ function getRecaptchaToken(form) {
         },
         "error-callback": () => {
           if (!state.pending) return;
-          state.pending.reject(new Error("Google reCAPTCHA verification failed."));
+          state.pending.reject(
+            new Error("Google reCAPTCHA verification failed."),
+          );
           state.pending = null;
         },
         "expired-callback": () => {
           if (!state.pending) return;
-          state.pending.reject(new Error("Google reCAPTCHA expired. Please try again."));
+          state.pending.reject(
+            new Error("Google reCAPTCHA expired. Please try again."),
+          );
           state.pending = null;
         },
       });
@@ -111,6 +143,7 @@ function getRecaptchaToken(form) {
       try {
         grecaptcha.reset(state.widgetId);
         grecaptcha.execute(state.widgetId);
+      // Any failure: show a friendly error (a special message after too many attempts)
       } catch (error) {
         state.pending = null;
         reject(error);
@@ -119,12 +152,17 @@ function getRecaptchaToken(form) {
   });
 }
 
+// ==========================================================
+// 4. SENDING A FORM
+// ==========================================================
+// Sets up one form: what kind it is, where it is sent, and what happens on submit
 function setupForm(form) {
   const formType = form.dataset.formType || form.id.replace("Form", "");
   const submitButton = form.querySelector("[type=submit]");
   const originalButtonContent = submitButton.innerHTML;
   const phoneInput = form.querySelector('input[name="phone"]');
 
+  // Phone box: removes anything that is not a digit while typing
   if (phoneInput) {
     phoneInput.addEventListener("input", () => {
       phoneInput.value = phoneInput.value.replace(/\D/g, "");
@@ -143,6 +181,7 @@ function setupForm(form) {
     return;
   }
 
+  // On submit: lock the button, get the reCAPTCHA pass, package the form and send it
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     submitButton.disabled = true;
@@ -153,7 +192,9 @@ function setupForm(form) {
       const isJoinForm = formType === "join";
 
       if (isJoinForm) {
-        // Handle multipart form data (file uploads for join-team)
+        // Careers forms are sent as form data. The line below can also pass a file
+        // through; that is NOT IN USE (no form has a file upload) and is only kept
+        // in case a CV upload is added in the future.
         const formData = new FormData(form);
         payload = new FormData();
 
@@ -191,12 +232,15 @@ function setupForm(form) {
         headers["Content-Type"] = "application/json";
       }
 
+      // Send the form to the PHP file
       const response = await fetch(endpoint, {
         method: "POST",
         body: isJoinForm ? payload : JSON.stringify(payload),
         headers: headers,
       });
 
+      // Read the reply. A reply that is not JSON usually means the PHP files are
+      // missing on the server.
       const responseText = await response.text();
       let data = {};
 
@@ -210,12 +254,16 @@ function setupForm(form) {
         }
       }
 
+      // The server reported a problem: treat it as a failure
       if (!response.ok) {
-        const error = new Error(data.error || data.message || "Submission failed");
+        const error = new Error(
+          data.error || data.message || "Submission failed",
+        );
         error.status = response.status;
         throw error;
       }
 
+      // Success: the button shows "Sent" and a success message appears
       submitButton.classList.add("is-sent");
       submitButton.innerHTML =
         '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Sent';
@@ -245,6 +293,7 @@ function setupForm(form) {
           ? "Too many attempts. Please wait a few minutes and try again."
           : "We could not submit your form. Please try again.",
       );
+    // Either way, the button can be clicked again
     } finally {
       submitButton.disabled = false;
     }

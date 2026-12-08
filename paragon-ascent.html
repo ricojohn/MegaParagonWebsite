@@ -1,4 +1,86 @@
 <!doctype html>
+<!--
+  PARAGON ASCENT — AREA PAGE (team directory / organization chart)
+  Area Manager: Clarissa Dela Cruz
+
+  Visitors pick a branch, then a unit team, then see its agents. All people
+  are written directly in this file. Agent counts update automatically.
+
+  DIRECTORY (search "BRANCH 1", a team name or a person's name to jump there):
+    BRANCH 0: Ascent Alpha — Branch Manager Rolando Bartido
+        Direct agents: 4
+        Unit team: Team Edison — Unit Manager Edison Limin (no agents yet)
+        Unit team: Phoenix Ascent — Unit Manager Marichel Subido (5 agents)
+        Unit team: Griffin Ascent — Unit Manager Ruth Delena (6 agents)
+    BRANCH 1: Ascent Draco — Branch Manager Wilson Cruz
+        Direct agents: 1
+        Unit team: Zion Ascent — Unit Manager Elizabeth Capa (6 agents)
+        Unit team: Haizum Ascent — Unit Manager Rowena Joy Dimatulac (5 agents)
+        Unit team: Aquila Ascent — Unit Manager Mariel De Guzman (6 agents)
+        Unit team: Ascent Peak — Unit Manager Imelda Clarianes (6 agents)
+    BRANCH 2: Ascent Fantastic — Branch Manager Roland Bongais
+        (no unit teams yet)
+    BRANCH 3: Ascent Oragon — Branch Manager Mary Ellen Esmundo
+        Direct agents: 1
+        Unit team: Team Tamayo — Unit Manager Analyn Tamayo (no agents yet)
+        Unit team: Team Valente — Unit Manager Gina Valente (no agents yet)
+        Unit team: Team Tan — Unit Manager Ma. Coleta Isabel Tan (no agents yet)
+    BRANCH 4: Ascent Telos Prime — Branch Manager Evelyn Pua
+        Direct agents: 1
+        Unit team: Team Pancho — Unit Manager Marforie Abellana Pancho (1 agents)
+        Unit team: Team Sales — Unit Manager Maria Crispina Sales (no agents yet)
+        Unit team: Team Bolima — Unit Manager Pearly Angely Bolima (no agents yet)
+
+  MISSING ITEMS — search "TO ADD" or "TEMPLATE START" in this file:
+    People without a photo: 22
+      - Analyn Tamayo (Ascent Oragon › Team Tamayo)
+      - Gina Valente (Ascent Oragon › Team Valente)
+      - Ma. Coleta Isabel Tan (Ascent Oragon › Team Tan)
+      - Marforie Abellana Pancho (Ascent Telos Prime › Team Pancho)
+      - Maria Crispina Sales (Ascent Telos Prime › Team Sales)
+      - Pearly Angely Bolima (Ascent Telos Prime › Team Bolima)
+      - Geraldine Espinosa (Ascent Alpha)
+      - Sherlyn Mangaring (Ascent Draco)
+      - Hannah Mae De Gucena (Zion Ascent)
+      - Rafael Paragas (Zion Ascent)
+      - Vivian Nogal (Zion Ascent)
+      - Dave Garcia Esquivel (Aquila Ascent)
+      - Dyna Layco (Aquila Ascent)
+      - Gliessie Alonzo (Ascent Peak)
+      - Jan Mariz Clarianes (Ascent Peak)
+      - John Enrique Ramirez (Ascent Peak)
+      - Jose Mangalao (Ascent Peak)
+      - Ryan Mitch Cabusao (Ascent Peak)
+      - Jeanne Esquivel Santos (Ascent Peak)
+      - Stephen Martos (Ascent Oragon)
+      - Guillyn Autor Ebog (Ascent Telos Prime)
+      - Cyrus Nemenio (Team Pancho)
+    Banners still using the placeholder picture: 16
+      - Team Edison
+      - Zion Ascent
+      - Team Tamayo
+      - Team Valente
+      - Team Tan
+      - Team Pancho
+      - Team Sales
+      - Team Bolima
+    Empty teams / branches: 7
+      - Ascent Alpha › Team Edison: no agents
+      - Ascent Fantastic: no unit teams
+      - Ascent Oragon › Team Tamayo: no agents
+      - Ascent Oragon › Team Valente: no agents
+      - Ascent Oragon › Team Tan: no agents
+      - Ascent Telos Prime › Team Sales: no agents
+      - Ascent Telos Prime › Team Bolima: no agents
+  Each one has ready-made code in a comment: add the file or details, then
+  remove the comment marks as described next to it.
+
+  Photos: assets/areas/ascent/ (one folder per branch, a sub-folder per
+  unit team, and an "agents" folder for agent photos).
+  Banners: assets/areas/ascent/banners/
+  Styles: CSS/styles.css and CSS/areas/paragon-ascent.css. Behavior: JS/paragon-ascent.js
+  This page has 3 sister area pages built the same way.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -22,6 +104,8 @@
 
   <!-- Main content of the Paragon Ascent Hierarchy page -->
   <body>
+    <!-- Floating "Back" button: goes back one level in the team explorer
+         (agents → unit teams → branches → top of page). -->
     <button
       class="page-back-btn"
       id="pageBack"
@@ -33,6 +117,10 @@
       ><span>Back</span>
     </button>
 
+    <!-- ===================== AREA MANAGER: CLARISSA DELA CRUZ =====================
+         Top of the page: area title, the Area Manager's photo, short bio and
+         highlights, then the full credentials list.
+         Edit the text directly here. -->
     <section
       class="hero-shell"
       id="leadership"
@@ -82,6 +170,7 @@
           ></a>
         </div>
       </div>
+      <!-- Clarissa Dela Cruz — credentials (experience, education, awards). -->
       <div class="hero-credentials">
         <div class="credential-title">
           <div>
@@ -149,6 +238,11 @@
       ></a>
     </section>
 
+    <!-- ===================== TEAM EXPLORER =====================
+         Visitors pick a branch, then a unit team, then see its agents.
+         Only one level is shown at a time; the rest stays hidden until clicked.
+         Below: the branch cards, then one "BRANCH" block per branch.
+         Search "BRANCH" or a person's name to jump to them. -->
     <div class="directory-wrap" id="team-explorer">
       <div class="wrap">
         <div class="directory-heading">
@@ -156,11 +250,20 @@
           <h2>Explore Our Branch Teams</h2>
           <p>Discover the leaders and people behind each branch.</p>
         </div>
+        <!-- Breadcrumb trail (Area / Branch / Team), filled in automatically. -->
         <nav
           class="breadcrumbs"
           id="crumbs"
           aria-label="Team explorer breadcrumb"
         ></nav>
+        <!-- Branch cards: one per branch. The order must match the BRANCH blocks below
+             (first card = BRANCH 0, second = BRANCH 1, ...).
+               BRANCH 0: Ascent Alpha — Branch Manager Rolando Bartido
+               BRANCH 1: Ascent Draco — Branch Manager Wilson Cruz
+               BRANCH 2: Ascent Fantastic — Branch Manager Roland Bongais
+               BRANCH 3: Ascent Oragon — Branch Manager Mary Ellen Esmundo
+               BRANCH 4: Ascent Telos Prime — Branch Manager Evelyn Pua
+        -->
         <div id="branchTiles">
           <div class="section-title" data-reveal>
             <div>
@@ -169,6 +272,7 @@
             </div>
           </div>
           <div class="branch-grid">
+            <!-- Branch card 0: Ascent Alpha -->
             <button
               class="branch-banner-card"
               data-branch="0"
@@ -186,6 +290,7 @@
                 <div><h3>Ascent Alpha</h3></div>
               </div>
             </button>
+            <!-- Branch card 1: Ascent Draco -->
             <button
               class="branch-banner-card"
               data-branch="1"
@@ -203,6 +308,7 @@
                 <div><h3>Ascent Draco</h3></div>
               </div>
             </button>
+            <!-- Branch card 2: Ascent Fantastic -->
             <button
               class="branch-banner-card"
               data-branch="2"
@@ -220,6 +326,7 @@
                 <div><h3>Ascent Fantastic</h3></div>
               </div>
             </button>
+            <!-- Branch card 3: Ascent Oragon -->
             <button
               class="branch-banner-card"
               data-branch="3"
@@ -237,6 +344,7 @@
                 <div><h3>Ascent Oragon</h3></div>
               </div>
             </button>
+            <!-- Branch card 4: Ascent Telos Prime -->
             <button
               class="branch-banner-card"
               data-branch="4"
@@ -257,7 +365,18 @@
           </div>
         </div>
         <div>
-          <!-- Branch 0: Ascent Alpha -->
+
+          <!-- ======================= BRANCH 0: ASCENT ALPHA =======================
+               Branch Manager: Rolando Bartido
+               Direct agents (4): Clarlita Agustin, Marissa Cruz,
+                                  Roma Mae Ruado, Geraldine Espinosa
+               Unit teams (3):
+                 - Team Edison — Unit Manager Edison Limin (0 agents)
+                 - Phoenix Ascent — Unit Manager Marichel Subido (5 agents)
+                 - Griffin Ascent — Unit Manager Ruth Delena (6 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -291,6 +410,10 @@
               />
             </div>
           </div>
+          <!-- Ascent Alpha — direct agents (report to Branch Manager Rolando Bartido).
+               Agents (4): Clarlita Agustin, Marissa Cruz, Roma Mae Ruado,
+                           Geraldine Espinosa
+          -->
           <section
             class="agents-section"
             data-branch-part="direct"
@@ -306,6 +429,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Clarlita Agustin -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Clarlita Agustin"
                   ><span>CA</span
@@ -315,6 +439,7 @@
                     alt="" /></span
                 ><strong>Clarlita Agustin</strong><small>AGENT</small>
               </article>
+              <!-- Marissa Cruz -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Marissa Cruz"
                   ><span>MC</span
@@ -324,6 +449,7 @@
                     alt="" /></span
                 ><strong>Marissa Cruz</strong><small>AGENT</small>
               </article>
+              <!-- Roma Mae Ruado -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Roma Mae Ruado"
                   ><span>RR</span
@@ -333,6 +459,9 @@
                     alt="" /></span
                 ><strong>Roma Mae Ruado</strong><small>AGENT</small>
               </article>
+              <!-- Geraldine Espinosa -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/ascent/ascent-alpha/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Geraldine Espinosa"
                   ><span>GE</span><img loading="lazy" alt="" /></span
@@ -340,6 +469,7 @@
               </article>
             </div>
           </section>
+          <!-- Ascent Alpha — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="0"
@@ -353,6 +483,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Team Edison -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -365,11 +496,16 @@
                     src="assets/areas/ascent/banners/ascent-placeholder.webp"
                     alt="Team Edison banner artwork"
                   />
+                  <!-- TO ADD banner (Team Edison): save the real banner as
+                       assets/areas/ascent/banners/team-edison.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-edison.webp" alt="Team Edison banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Edison</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Phoenix Ascent -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -387,6 +523,7 @@
                   <div><h3>Phoenix Ascent</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Griffin Ascent -->
               <button
                 class="unit-banner-card"
                 data-unit="2"
@@ -406,6 +543,7 @@
               </button>
             </div>
           </div>
+          <!-- Ascent Alpha — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="0"
@@ -442,6 +580,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: TEAM EDISON (Branch 0: Ascent Alpha) -----------
+               Unit Manager: Edison Limin -->
           <div class="team-shell" data-unit-team="u0-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -466,9 +607,16 @@
                   src="assets/areas/ascent/banners/ascent-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Edison): save the real banner as
+                     assets/areas/ascent/banners/team-edison.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-edison.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Edison — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u0-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -479,7 +627,26 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Edison.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/ascent/ascent-alpha/team-edison/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/ascent-alpha/team-edison/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
+
+          <!-- ----------- UNIT TEAM: PHOENIX ASCENT (Branch 0: Ascent Alpha) -----------
+               Unit Manager: Marichel Subido -->
           <div class="team-shell" data-unit-team="u0-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -508,6 +675,10 @@
               </div>
             </div>
           </div>
+          <!-- Phoenix Ascent — agents.
+               Agents (5): Angelica Callueng, Iya Marie Mariano,
+                           Janice Carrera, Rene Rose Batuigas, Sharlene Templa
+          -->
           <section class="agents-section" data-unit-agents="u0-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -516,6 +687,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Angelica Callueng -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Angelica Callueng"
                   ><span>AC</span
@@ -525,6 +697,7 @@
                     alt="" /></span
                 ><strong>Angelica Callueng</strong><small>AGENT</small>
               </article>
+              <!-- Iya Marie Mariano -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Iya Marie Mariano"
                   ><span>IM</span
@@ -534,6 +707,7 @@
                     alt="" /></span
                 ><strong>Iya Marie Mariano</strong><small>AGENT</small>
               </article>
+              <!-- Janice Carrera -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Janice Carrera"
                   ><span>JC</span
@@ -543,6 +717,7 @@
                     alt="" /></span
                 ><strong>Janice Carrera</strong><small>AGENT</small>
               </article>
+              <!-- Rene Rose Batuigas -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Rene Rose Batuigas"
                   ><span>RB</span
@@ -552,6 +727,7 @@
                     alt="" /></span
                 ><strong>Rene Rose Batuigas</strong><small>AGENT</small>
               </article>
+              <!-- Sharlene Templa -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Sharlene Templa"
                   ><span>ST</span
@@ -563,6 +739,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: GRIFFIN ASCENT (Branch 0: Ascent Alpha) -----------
+               Unit Manager: Ruth Delena -->
           <div class="team-shell" data-unit-team="u0-2" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -591,6 +770,11 @@
               </div>
             </div>
           </div>
+          <!-- Griffin Ascent — agents.
+               Agents (6): Jacquelyn Miloren, John Antonio Cuyson,
+                           Liza Angelie Cruz, Maree Faie Alba,
+                           Reynaldo Delena, Romela Tolentino
+          -->
           <section class="agents-section" data-unit-agents="u0-2" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -599,6 +783,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Jacquelyn Miloren -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jacquelyn Miloren"
                   ><span>JM</span
@@ -608,6 +793,7 @@
                     alt="" /></span
                 ><strong>Jacquelyn Miloren</strong><small>AGENT</small>
               </article>
+              <!-- John Antonio Cuyson -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="John Antonio Cuyson"
                   ><span>JC</span
@@ -617,6 +803,7 @@
                     alt="" /></span
                 ><strong>John Antonio Cuyson</strong><small>AGENT</small>
               </article>
+              <!-- Liza Angelie Cruz -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Liza Angelie Cruz"
                   ><span>LC</span
@@ -626,6 +813,7 @@
                     alt="" /></span
                 ><strong>Liza Angelie Cruz</strong><small>AGENT</small>
               </article>
+              <!-- Maree Faie Alba -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Maree Faie Alba"
                   ><span>MA</span
@@ -635,6 +823,7 @@
                     alt="" /></span
                 ><strong>Maree Faie Alba</strong><small>AGENT</small>
               </article>
+              <!-- Reynaldo Delena -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Reynaldo Delena"
                   ><span>RD</span
@@ -644,6 +833,7 @@
                     alt="" /></span
                 ><strong>Reynaldo Delena</strong><small>AGENT</small>
               </article>
+              <!-- Romela Tolentino -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Romela Tolentino"
                   ><span>RT</span
@@ -656,7 +846,17 @@
             </div>
           </section>
 
-          <!-- Branch 1: Ascent Draco -->
+          <!-- ======================= BRANCH 1: ASCENT DRACO =======================
+               Branch Manager: Wilson Cruz
+               Direct agents (1): Sherlyn Mangaring
+               Unit teams (4):
+                 - Zion Ascent — Unit Manager Elizabeth Capa (6 agents)
+                 - Haizum Ascent — Unit Manager Rowena Joy Dimatulac (5 agents)
+                 - Aquila Ascent — Unit Manager Mariel De Guzman (6 agents)
+                 - Ascent Peak — Unit Manager Imelda Clarianes (6 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -690,6 +890,9 @@
               />
             </div>
           </div>
+          <!-- Ascent Draco — direct agents (report to Branch Manager Wilson Cruz).
+               Agents (1): Sherlyn Mangaring
+          -->
           <section
             class="agents-section"
             data-branch-part="direct"
@@ -705,6 +908,9 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Sherlyn Mangaring -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Sherlyn Mangaring"
                   ><span>SM</span></span
@@ -712,6 +918,7 @@
               </article>
             </div>
           </section>
+          <!-- Ascent Draco — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="1"
@@ -725,6 +932,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Zion Ascent -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -737,11 +945,16 @@
                     src="assets/areas/ascent/banners/ascent-placeholder.webp"
                     alt="Zion Ascent banner artwork"
                   />
+                  <!-- TO ADD banner (Zion Ascent): save the real banner as
+                       assets/areas/ascent/banners/zion-ascent.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/ascent/banners/zion-ascent.webp" alt="Zion Ascent banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Zion Ascent</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Haizum Ascent -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -759,6 +972,7 @@
                   <div><h3>Haizum Ascent</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Aquila Ascent -->
               <button
                 class="unit-banner-card"
                 data-unit="2"
@@ -776,6 +990,7 @@
                   <div><h3>Aquila Ascent</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Ascent Peak -->
               <button
                 class="unit-banner-card"
                 data-unit="3"
@@ -795,6 +1010,7 @@
               </button>
             </div>
           </div>
+          <!-- Ascent Draco — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="1"
@@ -838,6 +1054,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: ZION ASCENT (Branch 1: Ascent Draco) -----------
+               Unit Manager: Elizabeth Capa -->
           <div class="team-shell" data-unit-team="u1-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -862,9 +1081,18 @@
                   src="assets/areas/ascent/banners/ascent-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Zion Ascent): save the real banner as
+                     assets/areas/ascent/banners/zion-ascent.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/ascent/banners/zion-ascent.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Zion Ascent — agents.
+               Agents (6): Hannah Grace Capa, Maria Ronnette Atienza,
+                           Teresita Flores, Hannah Mae De Gucena,
+                           Rafael Paragas, Vivian Nogal
+          -->
           <section class="agents-section" data-unit-agents="u1-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -873,6 +1101,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Hannah Grace Capa -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Hannah Grace Capa"
                   ><span>HC</span
@@ -882,6 +1111,7 @@
                     alt="" /></span
                 ><strong>Hannah Grace Capa</strong><small>AGENT</small>
               </article>
+              <!-- Maria Ronnette Atienza -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Maria Ronnette Atienza"
                   ><span>MA</span
@@ -891,6 +1121,7 @@
                     alt="" /></span
                 ><strong>Maria Ronnette Atienza</strong><small>AGENT</small>
               </article>
+              <!-- Teresita Flores -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Teresita Flores"
                   ><span>TF</span
@@ -900,16 +1131,25 @@
                     alt="" /></span
                 ><strong>Teresita Flores</strong><small>AGENT</small>
               </article>
+              <!-- Hannah Mae De Gucena -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/ascent/ascent-draco/zion-ascent/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Hannah Gucena"
                   ><span>HG</span><img loading="lazy" alt="" /></span
                 ><strong>Hannah Mae De Gucena</strong><small>AGENT</small>
               </article>
+              <!-- Rafael Paragas -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/ascent/ascent-draco/zion-ascent/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Rafael Paragas"
                   ><span>RP</span><img loading="lazy" alt="" /></span
                 ><strong>Rafael Paragas</strong><small>AGENT</small>
               </article>
+              <!-- Vivian Nogal -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/ascent/ascent-draco/zion-ascent/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Vivian Nogal"
                   ><span>VN</span><img loading="lazy" alt="" /></span
@@ -917,6 +1157,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: HAIZUM ASCENT (Branch 1: Ascent Draco) -----------
+               Unit Manager: Rowena Joy Dimatulac -->
           <div class="team-shell" data-unit-team="u1-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -944,6 +1187,11 @@
               </div>
             </div>
           </div>
+          <!-- Haizum Ascent — agents.
+               Agents (5): Al Andrew Carillo, Chris Venson Castillo,
+                           Krishamer Villanueva, Marlowe Navarro,
+                           Sharmaine Anne Gozon
+          -->
           <section class="agents-section" data-unit-agents="u1-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -952,6 +1200,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Al Andrew Carillo -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Al Andrew Carillo"
                   ><span>AC</span
@@ -961,6 +1210,7 @@
                     alt="" /></span
                 ><strong>Al Andrew Carillo</strong><small>AGENT</small>
               </article>
+              <!-- Chris Venson Castillo -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Chris Venson Castillo"
                   ><span>CC</span
@@ -970,6 +1220,7 @@
                     alt="" /></span
                 ><strong>Chris Venson Castillo</strong><small>AGENT</small>
               </article>
+              <!-- Krishamer Villanueva -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Krishamer Villanueva"
                   ><span>KV</span
@@ -979,6 +1230,7 @@
                     alt="" /></span
                 ><strong>Krishamer Villanueva</strong><small>AGENT</small>
               </article>
+              <!-- Marlowe Navarro -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Marlowe Navarro"
                   ><span>MN</span
@@ -988,6 +1240,7 @@
                     alt="" /></span
                 ><strong>Marlowe Navarro</strong><small>AGENT</small>
               </article>
+              <!-- Sharmaine Anne Gozon -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Sharmaine Anne Gozon"
                   ><span>SG</span
@@ -999,6 +1252,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: AQUILA ASCENT (Branch 1: Ascent Draco) -----------
+               Unit Manager: Mariel De Guzman -->
           <div class="team-shell" data-unit-team="u1-2" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1026,6 +1282,11 @@
               </div>
             </div>
           </div>
+          <!-- Aquila Ascent — agents.
+               Agents (6): Allyza Mae Viloria, Anjanete Reyes,
+                           Hanna Katrina Antonio, Nathania Fajardo,
+                           Dave Garcia Esquivel, Dyna Layco
+          -->
           <section class="agents-section" data-unit-agents="u1-2" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1034,6 +1295,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Allyza Mae Viloria -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Allyza Mae Viloria"
                   ><span>AV</span
@@ -1043,6 +1305,7 @@
                     alt="" /></span
                 ><strong>Allyza Mae Viloria</strong><small>AGENT</small>
               </article>
+              <!-- Anjanete Reyes -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Anjanete Reyes"
                   ><span>AR</span
@@ -1052,6 +1315,7 @@
                     alt="" /></span
                 ><strong>Anjanete Reyes</strong><small>AGENT</small>
               </article>
+              <!-- Hanna Katrina Antonio -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Hanna Katrina Antonio"
                   ><span>HA</span
@@ -1061,6 +1325,7 @@
                     alt="" /></span
                 ><strong>Hanna Katrina Antonio</strong><small>AGENT</small>
               </article>
+              <!-- Nathania Fajardo -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Nathania Fajardo"
                   ><span>NF</span
@@ -1070,11 +1335,17 @@
                     alt="" /></span
                 ><strong>Nathania Fajardo</strong><small>AGENT</small>
               </article>
+              <!-- Dave Garcia Esquivel -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Dave Garcia Esquivel"
                   ><span>DE</span><img loading="lazy" alt="" /></span
                 ><strong>Dave Garcia Esquivel</strong><small>AGENT</small>
               </article>
+              <!-- Dyna Layco -->
+              <!-- TO ADD photo: save the photo, then replace the <img> in this card with:
+              <img loading="lazy" src="assets/areas/ascent/ascent-draco/aquila-ascent/agents/[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Dyna Layco"
                   ><span>DL</span><img loading="lazy" alt="" /></span
@@ -1082,6 +1353,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: ASCENT PEAK (Branch 1: Ascent Draco) -----------
+               Unit Manager: Imelda Clarianes -->
           <div class="team-shell" data-unit-team="u1-3" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -1109,6 +1383,11 @@
               </div>
             </div>
           </div>
+          <!-- Ascent Peak — agents.
+               Agents (6): Gliessie Alonzo, Jan Mariz Clarianes,
+                           John Enrique Ramirez, Jose Mangalao,
+                           Ryan Mitch Cabusao, Jeanne Esquivel Santos
+          -->
           <section class="agents-section" data-unit-agents="u1-3" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1117,11 +1396,17 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Gliessie Alonzo -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Gliessie Noble Alonzo"
                   ><span>GA</span></span
                 ><strong>Gliessie Alonzo</strong><small>AGENT</small>
               </article>
+              <!-- Jan Mariz Clarianes -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -1129,6 +1414,9 @@
                   ><span>JC</span></span
                 ><strong>Jan Mariz Clarianes</strong><small>AGENT</small>
               </article>
+              <!-- John Enrique Ramirez -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -1136,11 +1424,17 @@
                   ><span>JR</span></span
                 ><strong>John Enrique Ramirez</strong><small>AGENT</small>
               </article>
+              <!-- Jose Mangalao -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jose Jr Jose Mangalao"
                   ><span>JM</span></span
                 ><strong>Jose Mangalao</strong><small>AGENT</small>
               </article>
+              <!-- Ryan Mitch Cabusao -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -1148,6 +1442,9 @@
                   ><span>RC</span></span
                 ><strong>Ryan Mitch Cabusao</strong><small>AGENT</small>
               </article>
+              <!-- Jeanne Esquivel Santos -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jeanne Esquivel Santos"
                   ><span>JS</span></span
@@ -1155,6 +1452,13 @@
               </article>
             </div>
           </section>
+
+          <!-- ======================= BRANCH 2: ASCENT FANTASTIC =======================
+               Branch Manager: Roland Bongais
+               Unit teams: none yet (see the TEMPLATE below to add one)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -1188,6 +1492,7 @@
               />
             </div>
           </div>
+          <!-- Ascent Fantastic — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="2"
@@ -1203,9 +1508,91 @@
             <div class="teams-empty">
               No Unit Manager teams are listed for this branch.
             </div>
+            <!-- TEMPLATE START — add a unit team card to Ascent Fantastic (part 1 of 2).
+                 How to use: delete the "No Unit Manager teams" message above, fill in
+                 the team name, then delete this note and the "TEMPLATE END" line.
+                 For more teams, copy the button and count data-unit up (0, 1, 2...).
+            <div class="unit-banner-grid">
+              <button class="unit-banner-card" data-unit="0" data-reveal aria-label="Explore Team Name">
+                <div class="unit-banner-visual">
+                  <img loading="lazy" src="assets/areas/ascent/banners/ascent-placeholder.webp" alt="Team Name banner artwork" />
+                </div>
+                <div class="unit-banner-caption"><div><h3>Team Name</h3></div></div>
+              </button>
+            </div>
+            TEMPLATE END -->
           </div>
+          <!-- TEMPLATE START — unit team details for Ascent Fantastic (part 2 of 2).
+               How to use: fill in the Unit Manager, team name and agents, save the
+               photos in assets/areas/ascent/ascent-fantastic/team-name/ (agents in its "agents" folder), then delete
+               this note and the "TEMPLATE END" line. Also change "0 Unit Managers"
+               in the Branch Manager card above. "u2-0" means branch 2, first team;
+               a second team would be "u2-1" with data-unit="1".
+          <div data-branch-part="agents" data-branch-key="2" data-step="agents" hidden>
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span><strong>Team Name</strong><small>Unit Manager Name</small></span>
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u2-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Unit Manager Name"
+                  ><span>UM</span
+                  ><img loading="lazy" src="assets/areas/ascent/ascent-fantastic/team-name/[image file name of unit manager]" alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Unit Manager Name</h2>
+                  <p>
+                    Team Name · <span data-count-unit="u2-0">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img loading="lazy" src="assets/areas/ascent/banners/ascent-placeholder.webp" alt="Unit team banner artwork" />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u2-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Name</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img loading="lazy" src="assets/areas/ascent/ascent-fantastic/team-name/agents/[image file name of agent]" alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          TEMPLATE END -->
 
-          <!-- Branch 3: Ascent Oragon -->
+          <!-- ======================= BRANCH 3: ASCENT ORAGON =======================
+               Branch Manager: Mary Ellen Esmundo
+               Direct agents (1): Stephen Martos
+               Unit teams (3):
+                 - Team Tamayo — Unit Manager Analyn Tamayo (0 agents)
+                 - Team Valente — Unit Manager Gina Valente (0 agents)
+                 - Team Tan — Unit Manager Ma. Coleta Isabel Tan (0 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -1239,6 +1626,9 @@
               />
             </div>
           </div>
+          <!-- Ascent Oragon — direct agents (report to Branch Manager Mary Ellen Esmundo).
+               Agents (1): Stephen Martos
+          -->
           <section
             class="agents-section"
             data-branch-part="direct"
@@ -1254,6 +1644,9 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Stephen Martos -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Stephen Martos"
                   ><span>SM</span></span
@@ -1261,6 +1654,7 @@
               </article>
             </div>
           </section>
+          <!-- Ascent Oragon — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="3"
@@ -1274,6 +1668,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Team Tamayo -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -1286,11 +1681,16 @@
                     src="assets/areas/ascent/banners/ascent-placeholder.webp"
                     alt="Team Tamayo banner artwork"
                   />
+                  <!-- TO ADD banner (Team Tamayo): save the real banner as
+                       assets/areas/ascent/banners/team-tamayo.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-tamayo.webp" alt="Team Tamayo banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Tamayo</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team Valente -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -1303,11 +1703,16 @@
                     src="assets/areas/ascent/banners/ascent-placeholder.webp"
                     alt="Team Valente banner artwork"
                   />
+                  <!-- TO ADD banner (Team Valente): save the real banner as
+                       assets/areas/ascent/banners/team-valente.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-valente.webp" alt="Team Valente banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Valente</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team Tan -->
               <button
                 class="unit-banner-card"
                 data-unit="2"
@@ -1320,6 +1725,10 @@
                     src="assets/areas/ascent/banners/ascent-placeholder.webp"
                     alt="Team Tan banner artwork"
                   />
+                  <!-- TO ADD banner (Team Tan): save the real banner as
+                       assets/areas/ascent/banners/team-tan.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-tan.webp" alt="Team Tan banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Tan</h3></div>
@@ -1327,6 +1736,7 @@
               </button>
             </div>
           </div>
+          <!-- Ascent Oragon — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="3"
@@ -1362,11 +1772,14 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: TEAM TAMAYO (Branch 3: Ascent Oragon) -----------
+               Unit Manager: Analyn Tamayo -->
           <div class="team-shell" data-unit-team="u3-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
                 <span class="portrait large" aria-label="Analyn Tamayo"
-                  ><span>AT</span></span
+                  ><span>AT</span><!-- TO ADD photo: <img loading="lazy" src="assets/areas/ascent/ascent-oragon/[image file name of unit manager]" alt="" /> --></span
                 >
                 <div>
                   <div class="eyebrow">Unit Manager</div>
@@ -1382,9 +1795,16 @@
                   src="assets/areas/ascent/banners/ascent-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Tamayo): save the real banner as
+                     assets/areas/ascent/banners/team-tamayo.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-tamayo.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Tamayo — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u3-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1395,12 +1815,31 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Tamayo.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/ascent/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM VALENTE (Branch 3: Ascent Oragon) -----------
+               Unit Manager: Gina Valente -->
           <div class="team-shell" data-unit-team="u3-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
                 <span class="portrait large" aria-label="Gina Valente"
-                  ><span>GV</span></span
+                  ><span>GV</span><!-- TO ADD photo: <img loading="lazy" src="assets/areas/ascent/ascent-oragon/[image file name of unit manager]" alt="" /> --></span
                 >
                 <div>
                   <div class="eyebrow">Unit Manager</div>
@@ -1416,9 +1855,16 @@
                   src="assets/areas/ascent/banners/ascent-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Valente): save the real banner as
+                     assets/areas/ascent/banners/team-valente.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-valente.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Valente — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u3-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1429,12 +1875,31 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Valente.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/ascent/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM TAN (Branch 3: Ascent Oragon) -----------
+               Unit Manager: Ma. Coleta Isabel Tan -->
           <div class="team-shell" data-unit-team="u3-2" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
                 <span class="portrait large" aria-label="Ma. Coleta Isabel Tan"
-                  ><span>MT</span></span
+                  ><span>MT</span><!-- TO ADD photo: <img loading="lazy" src="assets/areas/ascent/ascent-oragon/[image file name of unit manager]" alt="" /> --></span
                 >
                 <div>
                   <div class="eyebrow">Unit Manager</div>
@@ -1450,9 +1915,16 @@
                   src="assets/areas/ascent/banners/ascent-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Tan): save the real banner as
+                     assets/areas/ascent/banners/team-tan.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-tan.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Tan — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u3-2" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1463,9 +1935,34 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Tan.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/ascent/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
 
-          <!-- Branch 4: Ascent Telos Prime -->
+          <!-- ======================= BRANCH 4: ASCENT TELOS PRIME =======================
+               Branch Manager: Evelyn Pua
+               Direct agents (1): Guillyn Autor Ebog
+               Unit teams (3):
+                 - Team Pancho — Unit Manager Marforie Abellana Pancho (1 agents)
+                 - Team Sales — Unit Manager Maria Crispina Sales (0 agents)
+                 - Team Bolima — Unit Manager Pearly Angely Bolima (0 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -1499,6 +1996,9 @@
               />
             </div>
           </div>
+          <!-- Ascent Telos Prime — direct agents (report to Branch Manager Evelyn Pua).
+               Agents (1): Guillyn Autor Ebog
+          -->
           <section
             class="agents-section"
             data-branch-part="direct"
@@ -1514,6 +2014,9 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Guillyn Autor Ebog -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Guillyn Autor Ebog"
                   ><span>GE</span></span
@@ -1521,6 +2024,7 @@
               </article>
             </div>
           </section>
+          <!-- Ascent Telos Prime — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="4"
@@ -1534,6 +2038,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Team Pancho -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -1546,11 +2051,16 @@
                     src="assets/areas/ascent/banners/ascent-placeholder.webp"
                     alt="Team Pancho banner artwork"
                   />
+                  <!-- TO ADD banner (Team Pancho): save the real banner as
+                       assets/areas/ascent/banners/team-pancho.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-pancho.webp" alt="Team Pancho banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Pancho</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team Sales -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -1563,11 +2073,16 @@
                     src="assets/areas/ascent/banners/ascent-placeholder.webp"
                     alt="Team Sales banner artwork"
                   />
+                  <!-- TO ADD banner (Team Sales): save the real banner as
+                       assets/areas/ascent/banners/team-sales.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-sales.webp" alt="Team Sales banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Sales</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team Bolima -->
               <button
                 class="unit-banner-card"
                 data-unit="2"
@@ -1580,6 +2095,10 @@
                     src="assets/areas/ascent/banners/ascent-placeholder.webp"
                     alt="Team Bolima banner artwork"
                   />
+                  <!-- TO ADD banner (Team Bolima): save the real banner as
+                       assets/areas/ascent/banners/team-bolima.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-bolima.webp" alt="Team Bolima banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Bolima</h3></div>
@@ -1587,6 +2106,7 @@
               </button>
             </div>
           </div>
+          <!-- Ascent Telos Prime — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="4"
@@ -1624,11 +2144,14 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: TEAM PANCHO (Branch 4: Ascent Telos Prime) -----------
+               Unit Manager: Marforie Abellana Pancho -->
           <div class="team-shell" data-unit-team="u4-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
                 <span class="portrait large" aria-label="Marforie Abellana Pancho"
-                  ><span>MP</span></span
+                  ><span>MP</span><!-- TO ADD photo: <img loading="lazy" src="assets/areas/ascent/ascent-telos-prime/[image file name of unit manager]" alt="" /> --></span
                 >
                 <div>
                   <div class="eyebrow">Unit Manager</div>
@@ -1644,9 +2167,16 @@
                   src="assets/areas/ascent/banners/ascent-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Pancho): save the real banner as
+                     assets/areas/ascent/banners/team-pancho.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-pancho.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Pancho — agents.
+               Agents (1): Cyrus Nemenio
+          -->
           <section class="agents-section" data-unit-agents="u4-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1655,6 +2185,9 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Cyrus Nemenio -->
+              <!-- TO ADD photo: save the photo, then add this right after the initials in this card:
+              <img loading="lazy" src="[image file name of agent]" alt="" /> -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Cyrus Nemenio"
                   ><span>CN</span></span
@@ -1662,11 +2195,14 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM SALES (Branch 4: Ascent Telos Prime) -----------
+               Unit Manager: Maria Crispina Sales -->
           <div class="team-shell" data-unit-team="u4-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
                 <span class="portrait large" aria-label="Maria Crispina Sales"
-                  ><span>MS</span></span
+                  ><span>MS</span><!-- TO ADD photo: <img loading="lazy" src="assets/areas/ascent/ascent-telos-prime/[image file name of unit manager]" alt="" /> --></span
                 >
                 <div>
                   <div class="eyebrow">Unit Manager</div>
@@ -1682,9 +2218,16 @@
                   src="assets/areas/ascent/banners/ascent-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Sales): save the real banner as
+                     assets/areas/ascent/banners/team-sales.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-sales.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Sales — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u4-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1695,12 +2238,31 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Sales.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/ascent/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM BOLIMA (Branch 4: Ascent Telos Prime) -----------
+               Unit Manager: Pearly Angely Bolima -->
           <div class="team-shell" data-unit-team="u4-2" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
                 <span class="portrait large" aria-label="Pearly Angely Bolima"
-                  ><span>PB</span></span
+                  ><span>PB</span><!-- TO ADD photo: <img loading="lazy" src="assets/areas/ascent/ascent-telos-prime/[image file name of unit manager]" alt="" /> --></span
                 >
                 <div>
                   <div class="eyebrow">Unit Manager</div>
@@ -1716,9 +2278,16 @@
                   src="assets/areas/ascent/banners/ascent-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Bolima): save the real banner as
+                     assets/areas/ascent/banners/team-bolima.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/ascent/banners/team-bolima.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Bolima — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u4-2" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -1729,19 +2298,39 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Bolima.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/ascent/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/ascent/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
         </div>
       </div>
     </div>
+    <!-- Footer strip with the area name. -->
     <div class="footer-accent">
       <span
         ><strong>PARAGON ASCENT</strong> &nbsp;&middot;&nbsp; Organization
         Structure</span
       ><span>THE MEGA PARAGON</span>
     </div>
+    <!-- Scripts: smooth scrolling (outside library), back-to-top + scroll memory,
+         and this page's team explorer (JS/paragon-ascent.js). -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="JS/scroll-state.js"></script>
     <script src="JS/paragon-ascent.js?v=3.2"></script>
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#" aria-label="Back to top"
       ><span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span
       ><span class="back-to-top-label">Back to top</span></a

@@ -1,3 +1,13 @@
+/* ==========================================================
+   PRODUCTS & SERVICES PAGE STYLES — loaded only by prod-serv.html
+   Covers the side progress bar, hero and quick form, chapters 1-6, the
+   "Reach out" form and the floating button.
+   Shared form messages: CSS/styles.css. Behavior: JS/prod-serv.js and JS/forms.js.
+   ========================================================== */
+
+/* ==========================================================
+   PAGE BASE — colors, text and buttons shared by all prod-serv.html sections
+   ========================================================== */
 
       :root {
         --navy: #0a2240;
@@ -14,6 +24,7 @@
         padding-top: env(safe-area-inset-top, 0px);
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
+      /* Dark colors, used when the visitor's device is set to dark mode */
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
           --paper: #0b1a2e;
@@ -146,6 +157,7 @@
         text-align: center;
         margin-top: 48px;
       }
+      /* Photo placeholders and round icons */
       .ph {
         position: relative;
         border-radius: 22px;
@@ -191,7 +203,9 @@
         font-size: 26px;
       }
 
-      /* story rail */
+      /* ==========================================================
+         SIDE PROGRESS BAR — chapter links along the side of prod-serv.html
+         ========================================================== */
       .rail {
         position: fixed;
         z-index: 40;
@@ -266,13 +280,16 @@
         opacity: 1;
         transform: none;
       }
+      /* ≥1320px: progress bar on wide screens */
       @media (min-width: 1320px) {
         .rail {
           display: flex;
         }
       }
 
-      /* hero */
+      /* ==========================================================
+         HERO + QUICK FORM — first section of prod-serv.html
+         ========================================================== */
       .hero {
         position: relative;
         overflow: hidden;
@@ -458,7 +475,7 @@
         }
       }
 
-      /* the inquiry form (one design, used twice) */
+      /* Inquiry form: one design used for both forms on prod-serv.html (hero and "Reach out") */
       .inq {
         background: #fff;
         color: #0a2240;
@@ -561,7 +578,9 @@
         margin: 0 auto 14px;
       }
 
-      /* chapter 1 */
+      /* ==========================================================
+         CHAPTER 1 — "Every family has a story" (prod-serv.html)
+         ========================================================== */
       .split {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -591,7 +610,9 @@
         aspect-ratio: 4/3;
       }
 
-      /* chapter 2: "what if" cards */
+      /* ==========================================================
+         CHAPTER 2 — "what if" strip and flip cards (prod-serv.html)
+         ========================================================== */
       .mq {
         overflow: hidden;
         white-space: nowrap;
@@ -731,7 +752,9 @@
         cursor: pointer;
       }
 
-      /* chapter 3: pinned horizontal scroll */
+      /* ==========================================================
+         CHAPTER 3 — "Our insurance solutions" sideways-scrolling cards (prod-serv.html)
+         ========================================================== */
       .hs {
         position: relative;
       }
@@ -843,7 +866,9 @@
         color: var(--gold2);
       }
 
-      /* chapter 4: stacking cards */
+      /* ==========================================================
+         CHAPTER 4 — "Protection, growth & guidance" stacking cards (prod-serv.html)
+         ========================================================== */
       .dark {
         color: #fff;
         background: linear-gradient(170deg, #0a2240, #0d2c52 65%, #143a63);
@@ -928,7 +953,9 @@
         color: var(--gold2);
       }
 
-      /* chapter 5: scroll story */
+      /* ==========================================================
+         CHAPTER 5 — "Why choose us" scroll story with the shield (prod-serv.html)
+         ========================================================== */
       .cv-pin {
         position: relative;
         height: 300vh;
@@ -1076,7 +1103,9 @@
         transform: none;
       }
 
-      /* chapter 6: one-tap situations */
+      /* ==========================================================
+         CHAPTER 6 — "Not sure where to start?" situation buttons (prod-serv.html)
+         ========================================================== */
       .chips {
         display: flex;
         flex-wrap: wrap;
@@ -1150,7 +1179,9 @@
         line-height: 1.65;
       }
 
-      /* final: reach out */
+      /* ==========================================================
+         REACH OUT — main inquiry form section at the bottom of prod-serv.html
+         ========================================================== */
       .reach {
         overflow: hidden;
         color: #fff;
@@ -1244,6 +1275,7 @@
         stroke-width: 3;
       }
 
+      /* Page footer and the floating "Get a Free Quote" button */
       footer {
         background: #081a31;
         color: #a9b8ca;
@@ -1259,7 +1291,9 @@
         display: none;
       }
 
-      /* reveal + smooth scroll support */
+      /* ==========================================================
+         SCROLL ANIMATIONS AND SMOOTH SCROLLING — whole page
+         ========================================================== */
       [data-reveal] {
         transition:
           opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rd, 0s),
@@ -1292,6 +1326,10 @@
         pointer-events: none;
       }
 
+      /* ==========================================================
+         SCREEN-SIZE ADJUSTMENTS
+         ========================================================== */
+      /* ≤900px: hero, chapters and forms stack for tablets and phones */
       @media (max-width: 900px) {
         .reveal-ready [data-reveal="left"]:not(.revealed),
         .reveal-ready [data-reveal="right"]:not(.revealed) {
@@ -1385,11 +1423,13 @@
           padding-bottom: 90px;
         }
       }
+      /* ≤560px: "what if" cards in one column */
       @media (max-width: 560px) {
         .wgrid {
           grid-template-columns: 1fr;
         }
       }
+      /* ≤800px: Chapter 3 cards scroll normally instead of sideways */
       @media (max-width: 800px) {
         .hs-in {
           position: static;
@@ -1406,6 +1446,7 @@
           scroll-snap-align: center;
         }
       }
+      /* Reduced motion: turns off the scroll story and other animations */
       @media (prefers-reduced-motion: reduce) {
         .cv-pin {
           height: auto;

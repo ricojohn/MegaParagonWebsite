@@ -1,3 +1,16 @@
+/* ==========================================================
+   JOIN US / CAREERS PAGE STYLES — loaded only by join.html
+   Covers every section: hero and quick form, scrolling banner, who we're
+   looking for, why choose us, team slideshow, PARAGON list, how it works,
+   stories of success, FAQ and the main application form.
+   Shared form messages: CSS/styles.css. Behavior: JS/join.js and JS/forms.js.
+   Note: rules are written compactly (several per line), and later blocks
+   override earlier ones. Search a section name to find all its parts.
+   ========================================================== */
+
+/* ==========================================================
+   PAGE BASE — colors, headings and buttons shared by all join.html sections
+   ========================================================== */
 .join-page{--navy: #0a2240; --navy2: #143a63; --gold: #d4a85a; --gold2: #f0cf8e; --gold-d: #e0b86a; --paper: #0b1a2e; --soft: #10233b; --ink: #eef3f9; --mut: #a9b8ca; --line: #24384f; --ph1: #17304d; --ph2: #10233b; --phi: #9db3cc; --sh: 0 18px 44px rgba(0, 0, 0, 0.4); box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);}
 .join-page *,
 .join-page *::before,
@@ -18,6 +31,7 @@
 .join-page .btn:hover{transform: translateY(-2px); background: var(--gold2); box-shadow: 0 10px 24px rgba(212, 168, 90, 0.4);}
 .join-page .cta-row{text-align: center; margin-top: 48px;}
 .join-page :focus-visible{outline: 3px solid var(--gold); outline-offset: 3px;}
+/* Photo placeholders (shown where an image is not available) */
 .join-page .ph{position: relative; display: grid; place-items: center; text-align: center; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, var(--ph1), var(--ph2)); color: var(--phi); border: 2px dashed rgba(72, 96, 128, 0.45); width: 100%;}
 .join-page .ph div::before{content: "\f030"; display: block; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 1.7rem; margin-bottom: 4px;}
 .join-page .ph b{display: block; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;}
@@ -27,6 +41,9 @@
 .join-page .ph.av div::before{content: "\f007"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 1.3rem; margin: 0;}
 .join-page .ph.av b,
 .join-page .ph.av span{display: none;}
+/* ==========================================================
+   HERO + QUICK FORM — first section of join.html
+   ========================================================== */
 .join-page .hero{position: relative; overflow: hidden; color: #fff; padding: 72px 0 72px; isolation: isolate; background: radial-gradient( 800px 500px at 88% 30%, rgba(212, 168, 90, 0.24), transparent 62% ), linear-gradient(160deg, var(--navy), #0d2c52 55%, #2f5679);}
 .join-page .arcs{position: absolute; z-index: -1; left: -320px; bottom: -420px; width: 900px; height: 900px; opacity: 0.35; pointer-events: none;}
 .join-page .arcs circle{fill: none; stroke: var(--gold); stroke-width: 1.2;}
@@ -41,6 +58,7 @@
 .join-page .stats{display: flex; gap: 40px; flex-wrap: wrap; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.2);}
 .join-page .stats b{display: block; font-size: 2.1rem; line-height: 1; color: var(--gold2);}
 .join-page .stats span{font-size: 0.78rem; opacity: 0.85;}
+/* Application form card (same design for both forms on join.html) */
 .join-page .card{background: #fff; color: #0a2240; border-radius: 20px; padding: 32px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);}
 .join-page .card h3{margin: 0 0 6px; font-size: 1.45rem; letter-spacing: -0.02em;}
 .join-page .card .s2{margin: 0 0 20px; color: #5b6b7f; font-size: 0.88rem;}
@@ -58,10 +76,16 @@
 .join-page .ok{text-align: center; padding: 40px 0;}
 .join-page .tick{width: 64px; height: 64px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; font-size: 30px; margin: 0 auto 14px;}
 .join-page .hero .card{padding: 28px;}
+/* ==========================================================
+   SCROLLING BANNER — moving strip of words under the hero
+   ========================================================== */
 .join-page .marq{background: var(--gold); color: var(--navy); overflow: hidden; padding: 16px 0; font-weight: 800; white-space: nowrap;}
 .join-page .marq div{display: inline-flex; animation: slide 38s linear infinite;}
 .join-page .marq span{padding: 0 26px;}
 .join-page .marq span::after{content: "◆"; margin-left: 52px; font-size: 0.6rem; vertical-align: middle;}
+/* ==========================================================
+   WHO WE'RE LOOKING FOR — traits, what you bring / what we teach, backgrounds
+   ========================================================== */
 .join-page .traits{display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;}
 .join-page .tr{background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 28px; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;}
 .join-page .tr:hover{transform: translateY(-6px); box-shadow: var(--sh); border-color: var(--gold);}
@@ -80,10 +104,14 @@
 .join-page .fits{display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 34px;}
 .join-page .fits b{width: 100%; text-align: center; margin-bottom: 6px; color: var(--mut); font-size: 0.9rem;}
 .join-page .fits span{border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 0.88rem;}
+/* ≤900px: "what you bring / what we teach" boxes stack */
 @media (max-width: 900px){.join-page .traits{grid-template-columns: 1fr;}
 .join-page .bring{grid-template-columns: 1fr;}
 .join-page .bx{padding: 28px 24px;}
 }
+/* ==========================================================
+   WHY CHOOSE US — the six benefit cards
+   ========================================================== */
 .join-page .cards{display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;}
 .join-page .c{background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 30px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;}
 .join-page .c::after{content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--gold), var(--gold2)); transform: scaleX(0.25); transform-origin: left; transition: transform 0.4s;}
@@ -92,6 +120,9 @@
 .join-page .ic{width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg, var(--navy), var(--navy2)); color: var(--gold2); display: grid; place-items: center; font-size: 1.3rem; font-weight: 800; margin-bottom: 18px;}
 .join-page .c h3{margin: 0 0 8px; font-size: 1.15rem; line-height: 1.25;}
 .join-page .c p{margin: 0; color: var(--mut); font-size: 0.93rem;}
+/* ==========================================================
+   LIFE WITH US — team photo slideshow
+   ========================================================== */
 .join-page .team-carousel{display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 18px; align-items: center; width: 100%; margin: 0 auto; max-width: 1120px;}
 .join-page .team-carousel-viewport{overflow: hidden; border: 2px solid var(--gold); border-radius: 22px; background: var(--navy); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);}
 .join-page .team-carousel-track{display: flex; transition: transform 0.35s ease;}
@@ -100,6 +131,9 @@
 .join-page .team-slide figcaption{position: absolute; right: 16px; bottom: 14px; padding: 6px 12px; border: 1px solid var(--gold); border-radius: 999px; background: rgba(7, 27, 51, 0.82); color: var(--gold2); font: 800 0.72rem Roboto, sans-serif; letter-spacing: 0.12em; text-transform: uppercase;}
 .join-page .team-carousel-control{display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--gold); border-radius: 50%; background: var(--navy); color: var(--gold2); cursor: pointer; font-size: 1rem; transition: transform 0.2s ease, background 0.2s ease;}
 .join-page .team-carousel-control:hover,.join-page .team-carousel-control:focus-visible{transform: scale(1.08); background: var(--gold); color: var(--navy);}
+/* ==========================================================
+   WHY CHOOSE THE MEGA PARAGON — PARAGON list, leaders photo and quote
+   ========================================================== */
 .join-page .two{display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start;}
 .join-page .leaders-photo{border: 2px solid var(--gold); background: var(--navy); box-shadow: 0 16px 34px rgba(10, 34, 64, 0.24);}
 .join-page .leaders-photo img{display: block; width: 100%; height: 100%; object-fit: cover;}
@@ -112,6 +146,9 @@
 .join-page .quote .bar{width: 34px; height: 3px; background: var(--gold); margin-bottom: 22px;}
 .join-page .quote p{font-size: 1.7rem; font-style: italic; line-height: 1.25; margin: 0 0 22px; font-weight: 700;}
 .join-page .quote small{opacity: 0.8;}
+/* ==========================================================
+   HOW IT WORKS — the five-step path
+   ========================================================== */
 .join-page .road{display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; position: relative; margin-top: 50px;}
 .join-page .road::before{content: ""; position: absolute; top: 27px; left: 10%; right: 10%; height: 3px; background: var(--line);}
 .join-page .road::after{content: ""; position: absolute; top: 27px; left: 10%; height: 3px; width: 0; background: var(--gold); transition: width 1.6s 0.2s ease;}
@@ -120,6 +157,9 @@
 .join-page .dot{width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-weight: 800; background: var(--navy); color: var(--gold2); border: 4px solid var(--paper); box-shadow: 0 0 0 2px var(--gold); position: relative; z-index: 1;}
 .join-page .st h3{margin: 0 0 6px; font-size: 1.02rem;}
 .join-page .st p{margin: 0; color: var(--mut); font-size: 0.88rem;}
+/* ==========================================================
+   STORIES OF SUCCESS — testimonial cards
+   ========================================================== */
 .join-page .feat{display: grid; grid-template-columns: 1.05fr 1fr; border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, var(--navy), var(--navy2)); color: #fff; margin-bottom: 36px; box-shadow: 0 24px 50px rgba(10, 34, 64, 0.25);}
 .join-page .feat .ph{border-radius: 0; border: 0; border-right: 2px dashed rgba(255, 255, 255, 0.25); height: 100%; min-height: 320px; background: linear-gradient(135deg, #1c4470, #10294a); color: #b8c8dc;}
 .join-page .feat .tx{padding: 44px;}
@@ -144,6 +184,10 @@
 .join-page .bg-mark,
 .join-page .bg-lines,
 .join-page .bg-warm,
+/* ==========================================================
+   SECTION BACKGROUNDS — dotted, arcs, lines and warm patterns behind
+   sections, plus the dark "Life with us" section colors
+   ========================================================== */
 .join-page .dark{position: relative; overflow: hidden;}
 .join-page :is(.bg-dots, .bg-arcs, .bg-mark, .bg-lines, .bg-warm, .dark) > *{position: relative; z-index: 1;}
 .join-page .bg-dots::before,
@@ -163,6 +207,9 @@
 .join-page .dark .eyebrow{color: var(--gold);}
 .join-page .dark .sub{color: #b8c8dc;}
 .join-page .dark .ph{background: linear-gradient(135deg, #1c4470, #10294a); color: #b8c8dc; border-color: rgba(255, 255, 255, 0.28);}
+/* ==========================================================
+   STORIES OF SUCCESS — leadership video player
+   ========================================================== */
 .join-page .vcar{width: 100%; max-width: 980px; margin: 0 auto;}
 .join-page .vtrack{position: relative; display: block; padding: 0; overflow: visible;}
 .join-page .vs{width: 100%; opacity: 1; transform: none;}
@@ -181,11 +228,16 @@
 .join-page .vdots{display: flex; gap: 8px; align-items: center;}
 .join-page .vdots button{width: 10px; height: 10px; border-radius: 50%; border: 0; background: var(--line); padding: 0; cursor: pointer; transition: all 0.25s;}
 .join-page .vdots button[aria-current="true"]{background: var(--gold); width: 26px; border-radius: 6px;}
+/* ≤900px: video player for phones */
 @media (max-width: 900px){.join-page .vs{flex-basis: 86vw;}
 .join-page .vcar{max-width: 100%;}
 }
+/* Reduced motion: video slides switch without sliding */
 @media (prefers-reduced-motion: reduce){.join-page .vs{transition: none;}
 }
+/* ==========================================================
+   FAQ — "Before you apply" questions
+   ========================================================== */
 .join-page .faq{display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; max-width: 960px; margin: 34px auto 0; align-items: start;}
 .join-page details{border: 1px solid var(--line); border-radius: 14px; background: var(--paper); transition: box-shadow 0.2s;}
 .join-page details[open]{box-shadow: var(--sh);}
@@ -193,6 +245,9 @@
 .join-page summary::after{content: "\2b"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 1.4rem; line-height: 1; color: var(--gold-d); transition: transform 0.2s;}
 .join-page details[open] summary::after{transform: rotate(45deg);}
 .join-page details p{margin: 0; padding: 0 22px 18px; color: var(--mut);}
+/* ==========================================================
+   APPLICATION FORM — main form section at the bottom of join.html
+   ========================================================== */
 .join-page .join{position: relative; overflow: hidden; color: #fff; isolation: isolate; background: radial-gradient( 700px 450px at 10% 90%, rgba(212, 168, 90, 0.2), transparent 60% ), linear-gradient(160deg, var(--navy), #0d2c52 60%, var(--navy2));}
 .join-page .join .arcs{left: auto; right: -340px; top: -300px; bottom: auto;}
 .join-page .join .grid{display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center;}
@@ -200,6 +255,9 @@
 .join-page .join h2 em{color: var(--gold2);}
 .join-page .join p{opacity: 0.9; max-width: 30em;}
 .join-page .slogan{font-size: 1.4rem; font-weight: 800; font-style: italic; line-height: 1.25; margin: 28px 0 0; padding-left: 18px; border-left: 3px solid var(--gold); color: var(--gold2);}
+/* ==========================================================
+   FOOTER, FLOATING BUTTON AND SCROLL ANIMATIONS
+   ========================================================== */
 .join-page footer{background: #081a31; color: #a9b8ca; text-align: center; padding: 32px 24px; font-size: 0.85rem;}
 .join-page footer b{color: #fff; letter-spacing: 0.14em;}
 .join-page .sticky{display: none;}
@@ -209,6 +267,10 @@
 }
 @keyframes pulse{50% { opacity: 0.35; }
 }
+/* ==========================================================
+   SCREEN-SIZE ADJUSTMENTS
+   ========================================================== */
+/* ≤900px: hero, forms, cards, slideshow and steps stack for tablets and phones */
 @media (max-width: 900px){.join-page section{padding: 64px 0;}
 .join-page .hero{padding: 44px 0 52px;}
 .join-page .hero .grid,
@@ -238,12 +300,17 @@
 .join-page .sticky .btn{display: block; text-align: center;}
 .join-page footer{padding-bottom: 90px;}
 }
+/* Reduced motion: turns off the join page animations */
 @media (prefers-reduced-motion: reduce){.join-page .rv{opacity: 1; transform: none; transition: none;}
 .join-page .road::after,
 .join-page .sticky{transition: none;}
 .join-page .marq div,
 .join-page .pill b{animation: none;}
 }
+/* ==========================================================
+   HERO BACKGROUND AND FINAL TOUCHES — animated hero glows and pattern,
+   card glow, spinning form border and the bottom wave
+   ========================================================== */
 @property --ring{syntax: "<angle>"; initial-value: 0deg; inherits: false;}
 .join-page .hero .wrap.grid{position: relative; z-index: 1;}
 .join-page .h-aurora{position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;}
@@ -272,14 +339,19 @@
 .join-page .join-wave{position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 90px; display: block; z-index: 1;}
 .join-page .join-wave path{fill: #081a31;}
 .join-page .join-wave .gold{fill: none; stroke: var(--gold); stroke-width: 3;}
+/* ==========================================================
+   SMOOTH SCROLLING — Lenis library rules
+   ========================================================== */
 html.lenis,
 html.lenis body{height: auto;}
 .lenis.lenis-smooth{scroll-behavior: auto !important;}
 .lenis.lenis-stopped{overflow: hidden;}
 .lenis.lenis-smooth iframe{pointer-events: none;}
+/* ≤900px: smaller hero glows and form section on phones */
 @media (max-width: 900px){.join-page .h-au{filter: blur(60px);}
 .join-page .join{padding-bottom: 130px;}
 }
+/* Reduced motion: stops the hero glows and entrance animations */
 @media (prefers-reduced-motion: reduce){.join-page .in{animation: none;}
 .join-page .h-au,
 .join-page #joinFormBottom::before{animation: none;}

@@ -1,3 +1,17 @@
+/* ==========================================================
+   ANNOUNCEMENTS SCRIPT - loaded by home.html and announcements.html
+   Gets the announcements from the website's own server file
+   (api/announcements.php, which asks the company portal) and shows them:
+     - home.html: the sliding banner and the 3 newest cards
+     - announcements.html: the full list with search, filters and category buttons
+   "Read More" opens a pop-up with the full announcement.
+   Parts: 1 connection and helpers, 2 filter dropdowns, 3 cards, 4 home banner,
+   5 pop-up and search, 6 loading, 7 smooth scrolling, 8 category buttons and effects.
+   Search "// ====" to jump between the parts.
+   Related: CSS/announcements.css, CSS/home.css, JS/home.js (home card effects).
+   The note right below describes the portal's admin screens and API (reference only).
+   ========================================================== */
+
 /*
 ADMIN SYSTEM: CREATE ANNOUNCEMENT FIELDS
 
@@ -42,14 +56,19 @@ const{data} = await res.json();
 
 */
 
+// ==========================================================
+// 1. CONNECTION AND SMALL HELPERS
+// ==========================================================
 // Shared announcement connection and rendering for home.html and announcements.html.
 // Fetch through PHP so the announcement key stays on the server.
 const announcementsApiUrl = "/api/announcements.php";
 
+// Reads an announcement's category name (falls back to "Announcement")
 function getAnnouncementCategory(announcement) {
   return announcement.category?.name || announcement.category || "Announcement";
 }
 
+// Picks the tag colour: event, news or general announcement
 function getCategoryClass(category) {
   const normalizedCategory = category.toLowerCase();
   if (normalizedCategory.includes("event")) return "tag-event";
@@ -57,6 +76,7 @@ function getCategoryClass(category) {
   return "tag-announcement";
 }
 
+// Turns the publish date into a readable date and time
 function formatAnnouncementDate(value) {
   if (!value) return "";
   const date = new Date(value);
@@ -67,6 +87,10 @@ function formatAnnouncementDate(value) {
   });
 }
 
+// ==========================================================
+// 2. FILTER DROPDOWNS (announcements.html)
+// ==========================================================
+// Fills the category, month and year dropdowns from the loaded announcements
 function populateAnnouncementFilters(announcements) {
   const categoryFilter = document.getElementById("filterCategory");
   const monthFilter = document.getElementById("filterMonth");
@@ -114,8 +138,13 @@ function populateAnnouncementFilters(announcements) {
   }
 }
 
+// ==========================================================
+// 3. BUILDING THE CARDS
+// ==========================================================
+// Logo shown when an announcement has no photo or its photo fails to load
 const FALLBACK_ANNOUNCEMENT_IMAGE = "assets/mainlogo/TMP Logo with Outline.png";
 
+// Creates the announcement photo, with the logo as backup
 function createAnnouncementImage(announcement, className = "") {
   const image = document.createElement("img");
   if (className) image.className = className;
@@ -135,6 +164,8 @@ function createAnnouncementImage(announcement, className = "") {
   return image;
 }
 
+// Builds one card: photo, category tag, date, title, text and Read More.
+// "compact" is the smaller card used on home.html.
 function createAnnouncementCard(announcement, compact = false) {
   const category = getAnnouncementCategory(announcement);
   const card = document.createElement("article");
@@ -180,6 +211,8 @@ function createAnnouncementCard(announcement, compact = false) {
   return card;
 }
 
+// Puts the cards on the page: all of them on announcements.html, the newest 3
+// on home.html, then fills the home banner
 function renderAnnouncements(announcements) {
   const fullGrid = document.querySelector("#announcementsGrid");
   const homeGrid = document.querySelector("#announcements .news-grid");
@@ -204,12 +237,18 @@ function renderAnnouncements(announcements) {
   renderHomeBanner(announcements);
 }
 
+// Remembers which Read More was clicked, so focus returns to it when the pop-up closes
 let activeAnnouncementTrigger = null;
 
+// ==========================================================
+// 4. HOME BANNER (sliding announcements in the Latest Announcements section of home.html)
+// ==========================================================
+// Each slide stays for 6 seconds (6000 milliseconds)
 const homeBannerDelay = 6000;
 let homeBannerTimer = null;
 let homeBannerIndex = 0;
 
+// Waits, then moves to the next slide (no auto-play for visitors who prefer less motion)
 function scheduleHomeBanner() {
   clearTimeout(homeBannerTimer);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -219,6 +258,7 @@ function scheduleHomeBanner() {
   );
 }
 
+// Shows one slide and marks its dot
 function showHomeBannerSlide(index) {
   const banner = document.getElementById("newsBanner");
   if (!banner) return;
@@ -236,6 +276,7 @@ function showHomeBannerSlide(index) {
   scheduleHomeBanner();
 }
 
+// Sets up the arrows once; auto-play pauses while the mouse is over the banner
 function initHomeBannerControls(banner) {
   if (banner.dataset.ready) return;
   banner.dataset.ready = "true";
@@ -249,6 +290,7 @@ function initHomeBannerControls(banner) {
   banner.addEventListener("pointerleave", scheduleHomeBanner);
 }
 
+// Builds one slide: text with a "Read more" link to the Announcements page, plus the photo
 function createBannerSlide(announcement, index) {
   const category = getAnnouncementCategory(announcement);
   const slide = document.createElement("div");
@@ -315,6 +357,11 @@ function renderHomeBanner(announcements) {
   showHomeBannerSlide(0);
 }
 
+// ==========================================================
+// 5. READ MORE POP-UP, SEARCH AND FILTERS
+// ==========================================================
+// Opens the pop-up and copies the clicked card's photo, tag, date, title and text into it.
+// home.html and announcements.html each have their own pop-up in the HTML.
 function showAnnouncementModal(card, prefix) {
   const modalId = prefix ? `${prefix}AnnouncementModal` : "announcementModal";
   const modal = document.getElementById(modalId);
@@ -345,6 +392,7 @@ function showAnnouncementModal(card, prefix) {
   if (typeof modal.showModal === "function" && !modal.open) modal.showModal();
 }
 
+// Connects the search box, filters, Read More buttons and the pop-up close button
 function setupAnnouncementInteractions() {
   const fullGrid = document.querySelector("#announcementsGrid");
   const homeGrid = document.querySelector("#announcements .news-grid");
@@ -356,6 +404,8 @@ function setupAnnouncementInteractions() {
   ].filter(Boolean);
   const emptyState = document.getElementById("announcementsEmpty");
 
+  // Shows only the cards that match the search text and every chosen filter;
+  // shows the "no results" message when nothing matches
   function applyFilters() {
     if (!fullGrid) return;
     const query = searchInput?.value.trim().toLowerCase() || "";
@@ -376,10 +426,12 @@ function setupAnnouncementInteractions() {
     if (emptyState) emptyState.hidden = visibleCount !== 0;
   }
 
+  // Re-filter whenever the search text or a dropdown changes
   [...filters, searchInput].filter(Boolean).forEach((control) => {
     control.addEventListener("input", applyFilters);
   });
 
+  // Read More on any card opens the matching pop-up
   [fullGrid, homeGrid].filter(Boolean).forEach((grid) => {
     grid.addEventListener("click", (event) => {
       const action = event.target.closest(".read-more");
@@ -413,6 +465,11 @@ function setupAnnouncementInteractions() {
   });
 }
 
+// ==========================================================
+// 6. LOADING
+// ==========================================================
+// Asks the server for the announcements, then fills the filters and cards.
+// If it fails, the error only appears in the browser console.
 async function loadAnnouncements() {
   try {
     const response = await fetch(announcementsApiUrl, {
@@ -429,9 +486,15 @@ async function loadAnnouncements() {
   }
 }
 
+// Runs as soon as the page loads this script
 setupAnnouncementInteractions();
 loadAnnouncements();
 
+// ==========================================================
+// 7. SMOOTH SCROLLING (Lenis, loaded at the bottom of each page)
+// ==========================================================
+// Note: this file is also loaded on home.html, which has its own smooth
+// scrolling in JS/home.js.
 (() => {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -440,6 +503,7 @@ loadAnnouncements();
 
   let smoothScroller = null;
 
+  // Turns smooth scrolling on for mouse users
   const startSmoothScroll = () => {
     if (
       smoothScroller ||
@@ -465,6 +529,7 @@ loadAnnouncements();
 
   window.addEventListener("load", startSmoothScroll);
 
+  // In-page links glide to their target, leaving room for the fixed header
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || !smoothScroller) return;
@@ -478,6 +543,7 @@ loadAnnouncements();
     );
   });
 
+  // Stops smooth scrolling while the Read More pop-up is open, so the pop-up can scroll
   new MutationObserver(() => {
     if (document.body.classList.contains("announcement-modal-open")) {
       stopSmoothScroll();
@@ -487,6 +553,9 @@ loadAnnouncements();
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
 
+// ==========================================================
+// 8. CATEGORY BUTTONS, CARD ANIMATIONS AND GLOW (announcements.html)
+// ==========================================================
 /* ----Announcements Revamp ----
    Elements: #announcementsCats (quick category chips),
    .announcement-card (spotlight + reveal),
@@ -506,6 +575,7 @@ loadAnnouncements();
   ).matches;
   const cards = () => grid.querySelectorAll(".announcement-card");
 
+  // Highlights the category button that matches the dropdown
   function syncChips() {
     if (!chipsHost || !categorySelect) return;
     chipsHost.querySelectorAll(".announcements-chip").forEach((chip) => {
@@ -516,6 +586,7 @@ loadAnnouncements();
     });
   }
 
+  // Creates one button per category; clicking it sets the dropdown, which does the filtering
   function renderChips() {
     if (!chipsHost || !categorySelect) return;
     chipsHost.replaceChildren(
@@ -536,6 +607,7 @@ loadAnnouncements();
     syncChips();
   }
 
+  // Fades items in as they scroll into view (skipped for visitors who prefer less motion)
   const revealObserver =
     reduceMotion || !("IntersectionObserver" in window)
       ? null
@@ -555,6 +627,7 @@ loadAnnouncements();
           { threshold: 0.12, rootMargin: "0px 0px -5% 0px" },
         );
 
+  // Marks one item to fade in, with an optional small delay
   function setupReveal(el, delay = 0) {
     if (!revealObserver || !el) return;
     el.setAttribute("data-reveal", "up");
@@ -563,12 +636,14 @@ loadAnnouncements();
     revealObserver.observe(el);
   }
 
+  // The search/filter bar and the category buttons fade in too
   if (revealObserver) {
     document.documentElement.classList.add("announcements-rv");
     setupReveal(document.querySelector(".announcements-toolbar"));
     setupReveal(chipsHost);
   }
 
+  // Soft glow that follows the mouse across each card
   if (finePointer) {
     grid.addEventListener("pointermove", (event) => {
       const card = event.target.closest(".announcement-card");
@@ -579,6 +654,7 @@ loadAnnouncements();
     });
   }
 
+  // Keep the buttons in sync with the dropdown, and rebuild them when the categories load
   if (categorySelect) {
     categorySelect.addEventListener("input", syncChips);
     categorySelect.addEventListener("change", syncChips);
@@ -587,6 +663,7 @@ loadAnnouncements();
     });
   }
 
+  // New cards fade in, staggered in groups of three
   new MutationObserver((records) => {
     records.forEach((record) => {
       record.addedNodes.forEach((node) => {
@@ -601,6 +678,7 @@ loadAnnouncements();
     });
   }).observe(grid, { childList: true, subtree: true });
 
+  // First run for anything already on the page
   renderChips();
   cards().forEach((card, index) => setupReveal(card, (index % 3) * 90));
 })();

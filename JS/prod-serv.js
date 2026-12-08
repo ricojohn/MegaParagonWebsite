@@ -1,13 +1,46 @@
+/* ==========================================================
+   PRODUCTS PAGE SCRIPT - loaded by prod-serv.html only
+   Parts, in order:
+     1. Settings and short helpers
+     2. Icons
+     3. Buttons that lead to the inquiry form
+     4. Back-to-top button
+     5. Hero numbers (rolling digits)
+     6. "What if" flip cards (Chapter 2)
+     7. Situation buttons (Chapter 6)
+     8. Scroll-linked effects: side progress bar, Chapter 3 sideways cards,
+        Chapter 5 story and the floating bottom bar
+     9. Scroll animations
+    10. Gold orbs in the Reach out section
+    11. Hero: headline, background and text animation
+    12. Start-up
+   The inquiry forms are handled by JS/forms.js, not this file.
+   Related: prod-serv.html, CSS/prod-serv.css. Libraries loaded at the bottom of
+   prod-serv.html: GSAP (hero text animation) and Lenis (smooth scrolling).
+   Search "// ====" to jump between the parts.
+   ========================================================== */
+
+// ==========================================================
+// 1. SETTINGS AND SHORT HELPERS
+// ==========================================================
+// Short helpers: find one element by id / find all matching elements
 const $ = (id) => document.getElementById(id),
   $$ = (s) => [...document.querySelectorAll(s)];
+// Does the visitor prefer less motion? Do they use a mouse?
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
   fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+// Keeps a number between 0 and 1 (used for scroll progress)
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const SMOOTH_SCROLL = true; // set to false for normal scrolling
 const HERO_BG = "flow"; // 'flow' (gold flow lines), 'poly' (cool low-poly) or 'none'
+// The smooth-scrolling helper once it has started (see part 12)
 let smooth = null;
 
-/* Font Awesome mappings for service and feature icons. */
+// ==========================================================
+// 2. ICONS
+// ==========================================================
+/* Short icon names used in prod-serv.html, matched to Font Awesome icons.
+   To use a new icon on the page, add its short name here first. */
 const IC = {
   umbrella: "fa-umbrella",
   cap: "fa-graduation-cap",
@@ -25,12 +58,18 @@ const IC = {
   car: "fa-car",
   headset: "fa-headset",
 };
+// Puts the matching icon inside each element on the page that asks for one
 const renderIcon = (el) => {
   el.innerHTML = `<i class="fa-solid ${IC[el.dataset.ic]}" aria-hidden="true"></i>`;
 };
 $$("[data-ic]").forEach(renderIcon);
 
-/* every call to action leads to the bottom form (optionally pre-selecting the subject) */
+// ==========================================================
+// 3. BUTTONS THAT LEAD TO THE INQUIRY FORM
+// ==========================================================
+/* Every call-to-action scrolls to the main form in "Reach out", can choose the Subject
+   and fill in a starting message, then puts the cursor in the Name box.
+   A Subject is only chosen if it matches an option in the form's list. */
 function goToForm(subject, message) {
   const form = document.getElementById("inquiryFormBottom");
   if (subject) {
@@ -47,16 +86,22 @@ function goToForm(subject, message) {
   } else form.scrollIntoView({ behavior: "smooth", block: "center" });
   setTimeout(() => form.elements.name.focus({ preventScroll: true }), 900);
 }
+// Links that point to the form section
 $$('a[href="#inquire"]').forEach((a) =>
   a.addEventListener("click", (e) => {
     e.preventDefault();
     goToForm();
   }),
 );
+// Buttons that also choose a product as the Subject
 $$("[data-subject]").forEach((b) =>
   b.addEventListener("click", () => goToForm(b.dataset.subject)),
 );
 
+// ==========================================================
+// 4. BACK-TO-TOP BUTTON
+// ==========================================================
+// Shows the button after scrolling down a little (JS/scroll-state.js also handles this button)
 const backToTop = document.querySelector(".back-to-top");
 if (backToTop) {
   const updateBackToTopVisibility = () => {
@@ -68,7 +113,11 @@ if (backToTop) {
   updateBackToTopVisibility();
 }
 
-/* odometer stats */
+// ==========================================================
+// 5. HERO NUMBERS (rolling digits)
+// ==========================================================
+/* Builds the rolling-digit display for each stat in the hero. Each stat's value is
+   written in prod-serv.html as prefix|number|suffix, for example P|500|M+ */
 function od(el) {
   const [pre, num, suf] = el.dataset.od.split("|");
   el.innerHTML =
@@ -82,6 +131,7 @@ function od(el) {
       .join("") +
     (suf ? `<span class="s">${suf}</span>` : "");
 }
+// The digits roll into place when the stats scroll into view
 $$(".od").forEach((el) => {
   od(el);
   const go = () =>
@@ -100,6 +150,9 @@ $$(".od").forEach((el) => {
   ).observe(el);
 });
 
+// ==========================================================
+// 6. "WHAT IF" FLIP CARDS (Chapter 2 - Life happens)
+// ==========================================================
 /* "what if" cards: tap / Enter flips a card (hover and focus also flip it) */
 $$(".flip").forEach((f) => {
   f.addEventListener("click", (e) => {
@@ -114,7 +167,12 @@ $$(".flip").forEach((f) => {
   });
 });
 
+// ==========================================================
+// 7. SITUATION BUTTONS (Chapter 6 - Not sure where to start?)
+// ==========================================================
 /* one-tap situations: tap a situation, see a tailored suggestion, go to the form with the Subject selected */
+// Suggested product for each situation: icon and description.
+// The names must match the Subject options in the inquiry form.
 const PROD = {
   "Family Protection": [
     "umbrella",
@@ -141,6 +199,7 @@ const PROD = {
     "Grow your wealth with investment-linked insurance plans that offer protection and potential returns.",
   ],
 };
+// Clicking a situation shows its suggestion card, whose "Tell us more" button goes to the form
 $$("#chips .chip").forEach((c) =>
   c.addEventListener("click", () => {
     $$("#chips .chip").forEach((x) => x.setAttribute("aria-pressed", x === c));
@@ -154,11 +213,17 @@ $$("#chips .chip").forEach((c) =>
   }),
 );
 
+// ==========================================================
+// 8. SCROLL-LINKED EFFECTS
+// ==========================================================
+// (Chapter 3 sideways cards, side progress bar, Chapter 5 story, floating bottom bar)
 /* pinned horizontal scroll (desktop); a swipe row on small screens */
 const hs = $("hs"),
   hst = $("hst");
 let dist = 0;
 const small = () => matchMedia("(max-width: 800px)").matches;
+// Makes the Chapter 3 section tall enough that scrolling down moves the cards sideways
+// (turned off at 800px and below, where the cards become a swipe row)
 function layoutHS() {
   if (small()) {
     hs.style.height = "";
@@ -174,12 +239,16 @@ const rail = $("rail"),
   fill = $("railFill"),
   chapters = $$("[data-c]"),
   stickyBar = $("sticky");
+// Sections tracked by the side progress bar, in page order
 const secIds = ["c1", "c2", "c3", "c4", "c5", "inquire"];
 /* chapter 5 scroll story: reasons arrive one by one, then "We've got you covered" */
 const cvPin = $("cvPin"),
   cvItems = $$("#cvList .rs");
 let cvLast = "";
 const cvStatic = () => reduce || matchMedia("(max-width: 900px)").matches;
+// Updates the Chapter 5 progress line, shows each reason in turn, and switches the
+// heading to "We've got you covered" near the end. Everything shows at once on
+// small screens (900px and below) or for visitors who prefer less motion.
 function frameCV() {
   if (!cvPin) return;
   let p;
@@ -204,6 +273,9 @@ function frameCV() {
       : "Here's what you<br>can count on.";
   }
 }
+// Runs on every scroll: fills the side progress bar, moves the Chapter 3 cards,
+// highlights the current chapter in the side bar (hidden over Chapters 3 and 5)
+// and updates the Chapter 5 story
 function frame() {
   const max = document.documentElement.scrollHeight - innerHeight;
   fill.style.height = clamp(scrollY / max) * (rail.clientHeight - 12) + "px";
@@ -220,11 +292,13 @@ function frame() {
   rail.classList.toggle("hide", cur === "c3" || cur === "c5");
   frameCV();
 }
+// Re-run on scroll and on resize
 addEventListener("scroll", frame, { passive: true });
 addEventListener("resize", () => {
   layoutHS();
   frame();
 });
+// Floating "Get a Free Quote" bar: shown only when neither the hero nor the Reach out form is on screen
 const sv = new Set(),
   sync = () => stickyBar.classList.toggle("show", sv.size === 0);
 const so = new IntersectionObserver(
@@ -239,7 +313,10 @@ const so = new IntersectionObserver(
 so.observe($("top"));
 so.observe($("inquire"));
 
-/* scroll reveal */
+// ==========================================================
+// 9. SCROLL ANIMATIONS
+// ==========================================================
+/* Items fade and rise in as they scroll into view (skipped for less motion) */
 if (!reduce && "IntersectionObserver" in window) {
   document.documentElement.classList.add("reveal-ready");
   const ro = new IntersectionObserver(
@@ -262,6 +339,9 @@ if (!reduce && "IntersectionObserver" in window) {
   });
 }
 
+// ==========================================================
+// 10. GOLD ORBS (Reach out section)
+// ==========================================================
 /* floating gold orbs in the final section */
 (function () {
   const s = $("inquire");
@@ -273,6 +353,9 @@ if (!reduce && "IntersectionObserver" in window) {
   s.insertAdjacentHTML("afterbegin", h);
 })();
 
+// ==========================================================
+// 11. HERO: HEADLINE, BACKGROUND AND TEXT ANIMATION
+// ==========================================================
 /* ===== hero: split the headline into words (the GSAP reveal animates them) ===== */
 (function () {
   const h = $("h1");
@@ -298,6 +381,7 @@ if (!reduce && "IntersectionObserver" in window) {
 })();
 
 /* ===== hero background ===== */
+// Builds one wavy line (used by the gold "flow" background)
 const line = (W, base, a1, w1, p1, a2, w2, p2) => {
   let d = "";
   for (let x = 0; x <= W; x += 30) {
@@ -306,6 +390,7 @@ const line = (W, base, a1, w1, p1, a2, w2, p2) => {
   }
   return d;
 };
+// "flow" background: 22 gold and white wavy lines
 function buildFlow() {
   let h = "";
   for (let i = 0; i < 22; i++) {
@@ -315,6 +400,7 @@ function buildFlow() {
   $("heroBg").innerHTML =
     `<svg class="flow" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${h}</svg>`;
 }
+// "poly" background: triangle pattern (only used if the setting in part 1 is changed to 'poly')
 function buildPoly() {
   const hero = document.querySelector(".hero"),
     box = $("heroBg");
@@ -341,6 +427,7 @@ function buildPoly() {
   v.className = "veil";
   box.appendChild(v);
 }
+// Draws the background chosen in part 1; 'poly' first loads its library
 if (HERO_BG === "flow") buildFlow();
 if (HERO_BG === "poly") {
   const t = document.createElement("script");
@@ -351,6 +438,8 @@ if (HERO_BG === "poly") {
 }
 
 /* ===== hero: GSAP text reveal ===== */
+// Fades in the small heading, the headline words, intro text, buttons and stats one
+// after another. Without GSAP, or for less motion, everything simply shows.
 function heroReveal() {
   const root = document.documentElement;
   if (!window.gsap || reduce) {
@@ -393,6 +482,11 @@ function heroReveal() {
     );
 }
 
+// ==========================================================
+// 12. START-UP
+// ==========================================================
+// After the page loads: run the hero animation, set up the scroll effects and
+// start smooth scrolling (mouse users who allow motion only)
 addEventListener("load", () => {
   heroReveal();
   layoutHS();
@@ -406,6 +500,8 @@ addEventListener("load", () => {
     })(0);
   }
 });
+// Also run once right away, and make sure the hero text is visible after 4.5 seconds
+// even if the animation never runs
 layoutHS();
 frame();
 setTimeout(() => document.documentElement.classList.remove("g-pre"), 4500);

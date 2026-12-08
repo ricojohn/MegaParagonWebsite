@@ -1,12 +1,36 @@
-﻿/* Reference careers interactions kept separate from the shared form workflow. */
+﻿/* ==========================================================
+   JOIN / CAREERS PAGE SCRIPT - loaded by join.html only
+   Parts, in order:
+     1. Hero background pattern
+     2. Smooth scrolling
+     3. Scroll animations
+     4. Counting numbers in the hero
+     5. Success story videos (section 8, "Stories of success")
+     6. Team photo carousel (section 5, "Life with us")
+     7. Floating "Start Your Journey" bar at the bottom of the screen
+     8. Card glow and magnetic buttons
+     9. Back-to-top button
+   The application forms are handled by JS/forms.js, not this file.
+   Related: join.html, CSS/join.css. Libraries loaded at the bottom of join.html:
+   Trianglify (hero pattern) and Lenis (smooth scrolling).
+   Search "// ====" to jump between the parts.
+   ========================================================== */
+// Everything below runs inside this wrapper so its names don't clash with other scripts
 (() => {
+  // Page pieces used below: the hero, its background box and the main application form (section 10)
   const hero = document.querySelector(".hero");
   const heroBackground = document.getElementById("heroBg");
   const form = document.getElementById("joinFormBottom");
+  // Visitors who prefer less motion get no smooth scrolling and no counting animation
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const smoothScrollEnabled = !reducedMotion;
   let smoothScroller = null;
 
+  // ==========================================================
+  // 1. HERO BACKGROUND PATTERN
+  // ==========================================================
+  // Draws the navy-to-gold triangle pattern behind the hero (Trianglify library).
+  // The colours are listed below.
   const renderHeroPattern = () => {
     if (!hero || !heroBackground || typeof window.trianglify !== "function") return;
 
@@ -31,9 +55,14 @@
     heroBackground.replaceChildren(svg, veil);
   };
 
+  // Draw it now, and redraw it when the window is resized
   renderHeroPattern();
   window.addEventListener("resize", renderHeroPattern, { passive: true });
 
+  // ==========================================================
+  // 2. SMOOTH SCROLLING (mouse users only)
+  // ==========================================================
+  // Turns smooth scrolling on (Lenis library)
   const startSmoothScroll = () => {
     if (
       smoothScroller ||
@@ -52,12 +81,8 @@
     window.requestAnimationFrame(frame);
   };
 
-  const stopSmoothScroll = () => {
-    if (!smoothScroller) return;
-    smoothScroller.destroy();
-    smoothScroller = null;
-  };
-
+  // Starts after the page loads. In-page links glide to their target; links to the
+  // application form also put the cursor in the Name box.
   if (smoothScrollEnabled) {
     window.addEventListener("load", startSmoothScroll);
     document.addEventListener("click", (event) => {
@@ -79,12 +104,10 @@
     });
   }
 
-  window.megaParagonJoinSmoothScroll = {
-    start: startSmoothScroll,
-    stop: stopSmoothScroll,
-    isActive: () => Boolean(smoothScroller),
-  };
-
+  // ==========================================================
+  // 3. SCROLL ANIMATIONS
+  // ==========================================================
+  // Items fade in as they scroll into view, staggered in groups of three
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
@@ -100,6 +123,12 @@
     revealObserver.observe(element);
   });
 
+  // ==========================================================
+  // 4. COUNTING NUMBERS (hero stats)
+  // ==========================================================
+  // Each number counts up from 0 when it scrolls into view (shown straight away for
+  // visitors who prefer less motion). The final number and its ending, like "+",
+  // are set on each number in join.html.
   document.querySelectorAll("[data-to]").forEach((element) => {
     const target = Number(element.dataset.to);
     const suffix = element.dataset.suf || "";
@@ -123,11 +152,16 @@
     counterObserver.observe(element);
   });
 
+  // ==========================================================
+  // 5. SUCCESS STORY VIDEOS (section 8, "Stories of success")
+  // ==========================================================
+  // Sideways row of video cards with dots and previous/next arrows
   const track = document.getElementById("vtrack");
   const slides = track ? [...track.children] : [];
   const dots = document.getElementById("vdots");
   let currentSlide = 0;
 
+  // Marks which card and dot are active
   const setActiveSlide = (index) => {
     currentSlide = Math.max(0, Math.min(slides.length - 1, index));
     dots?.querySelectorAll("button").forEach((dot, dotIndex) => {
@@ -138,6 +172,7 @@
     });
   };
 
+  // Scrolls the row so the chosen card sits in the middle
   const goToSlide = (index) => {
     if (!track || !slides.length) return;
     setActiveSlide(index);
@@ -148,6 +183,9 @@
     });
   };
 
+  // For each card: create its dot, and load the YouTube video when Play is pressed.
+  // A card whose video id starts with "VIDEO_ID_" is a placeholder, so its Play is disabled.
+  // To add a video, put its YouTube id on the card in join.html.
   slides.forEach((slide, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -172,6 +210,7 @@
       frame?.replaceChildren(iframe);
     });
   });
+  // Start on the first card; when the visitor swipes the row, the nearest card becomes active
   goToSlide(0);
   track?.addEventListener(
     "scroll",
@@ -193,6 +232,10 @@
     { passive: true },
   );
 
+  // ==========================================================
+  // 6. TEAM PHOTO CAROUSEL (section 5, "Life with us")
+  // ==========================================================
+  // Shows one photo at a time with previous/next arrows (loops around at the ends)
   const teamTrack = document.getElementById("teamCarouselTrack");
   const teamSlides = teamTrack ? [...teamTrack.children] : [];
   const teamPrevious = document.querySelector(
@@ -215,11 +258,16 @@
     showTeamSlide(teamSlideIndex + 1);
   });
   showTeamSlide(0);
+  // Previous/next arrows for the success story videos (part 5)
   const previousButton = document.getElementById("vprev");
   const nextButton = document.getElementById("vnext");
   if (previousButton) previousButton.onclick = () => goToSlide(currentSlide - 1);
   if (nextButton) nextButton.onclick = () => goToSlide(currentSlide + 1);
 
+  // ==========================================================
+  // 7. FLOATING "START YOUR JOURNEY" BAR
+  // ==========================================================
+  // Shows the bar only when neither the hero nor the application form is on screen
   const sticky = document.getElementById("sticky");
   if (sticky && hero && form && "IntersectionObserver" in window) {
     const visible = new Set();
@@ -236,6 +284,10 @@
     stickyObserver.observe(form);
   }
 
+  // ==========================================================
+  // 8. CARD GLOW AND MAGNETIC BUTTONS
+  // ==========================================================
+  // Soft glow that follows the mouse on the trait cards and the benefit cards
   document.addEventListener("pointermove", (event) => {
     const card = event.target.closest?.(".c,.tr");
     if (!card) return;
@@ -244,6 +296,7 @@
     card.style.setProperty("--my", `${event.clientY - rect.top}px`);
   });
 
+  // Buttons that lean toward the mouse (mouse users who allow motion only)
   if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".mag").forEach((el) => {
       el.addEventListener("pointermove", (event) => {
@@ -256,6 +309,10 @@
     });
   }
 
+  // ==========================================================
+  // 9. BACK-TO-TOP BUTTON
+  // ==========================================================
+  // Shows the button after scrolling down a little (JS/scroll-state.js also handles this button)
   const backToTop = document.querySelector(".back-to-top");
   if (backToTop) {
     const updateBackToTopVisibility = () => {

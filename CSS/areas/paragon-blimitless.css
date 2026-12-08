@@ -1,3 +1,17 @@
+/* ==========================================================
+   PARAGON BE LIMITLESS — AREA PAGE STYLES, loaded only by paragon-blimitless.html
+   The team directory: Area Manager section, branch and unit team cards,
+   manager profiles and agent cards. Shared styles: CSS/styles.css.
+   Behavior: JS/paragon-blimitless.js.
+   The 4 area pages have near-identical styles: a fix here usually belongs
+   in the other three CSS/areas/ files too.
+   Note: later blocks override earlier ones. Search a part's name (e.g.
+   "BRANCH AND UNIT TEAM CARDS") to find all of its styles.
+   ========================================================== */
+
+/* ==========================================================
+   PAGE BASE — colors, fonts and text styles for the whole area page
+   ========================================================== */
 :root {
   --gold-light: #f3d878;
   --manager-art-height: 335px;
@@ -71,6 +85,7 @@ h3 {
   width: min(1190px, calc(100% - 36px));
   margin: auto;
 }
+/* Small gold labels above headings */
 .eyebrow {
   text-transform: uppercase;
   color: #e0b753;
@@ -78,6 +93,7 @@ h3 {
   letter-spacing: 0.2em;
   font-size: 10px;
 }
+/* Breadcrumb trail above the team explorer (Area / Branch / Team) */
 .breadcrumbs {
   display: flex;
   align-items: center;
@@ -103,6 +119,9 @@ h3 {
 .breadcrumbs strong {
   color: #f4eee1;
 }
+/* ==========================================================
+   SCROLL ANIMATIONS — cards fade in one after another
+   ========================================================== */
 /* Scroll reveal, matching the other pages. JS adds .reveal-ready to <html>
    and .revealed once an item scrolls into view. */
 [data-reveal] {
@@ -138,6 +157,10 @@ h3 {
 .agents > :nth-child(5) {
   --rd: 0.24s;
 }
+/* ==========================================================
+   TEAM EXPLORER PIECES — section titles, portraits, buttons, manager
+   profiles, team switcher and agent cards
+   ========================================================== */
 .section-title {
   display: flex;
   justify-content: space-between;
@@ -145,6 +168,7 @@ h3 {
   align-items: end;
   margin-bottom: 15px;
 }
+/* Round portraits: the photo, or the initials when a photo is missing */
 .portrait {
   position: relative;
   display: grid;
@@ -167,6 +191,7 @@ h3 {
   position: absolute;
   inset: 0;
 }
+/* Buttons, such as "All unit teams" */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -189,6 +214,7 @@ h3 {
   background: #f0cf8e;
   box-shadow: 0 10px 24px rgba(212, 168, 90, 0.4);
 }
+/* Branch Manager profile card */
 .identity {
   overflow: hidden;
   border: 1px solid #685332;
@@ -210,6 +236,7 @@ h3 {
   object-fit: contain;
   object-position: center;
 }
+/* Unit Manager profile card */
 .team-shell {
   margin-top: 16px;
 }
@@ -219,6 +246,7 @@ h3 {
   overflow: hidden;
   background: #171717;
 }
+/* Team switcher buttons (jump between a branch's unit teams) */
 .switcher {
   display: flex;
   gap: 10px;
@@ -255,6 +283,7 @@ h3 {
   margin-top: 3px;
   color: #aaa296;
 }
+/* Agent lists and agent cards */
 .agents-section {
   margin: 20px 0 45px;
 }
@@ -289,6 +318,9 @@ h3 {
   color: #dcb75c;
   letter-spacing: 0.12em;
 }
+/* ==========================================================
+   FOOTER STRIP — area name at the bottom of the page
+   ========================================================== */
 .footer-accent {
   border-top: 1px solid rgba(216, 169, 46, 0.28);
   color: #777;
@@ -305,6 +337,7 @@ h3 {
   color: var(--gold-light);
   font-weight: 600;
 }
+/* ≤720px: footer strip on phones */
 @media (max-width: 720px) {
   .footer-accent {
     flex-direction: column;
@@ -312,12 +345,17 @@ h3 {
     text-align: center;
   }
 }
+/* Reduced motion: turns off animations */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
     scroll-behavior: auto !important;
   }
 }
+/* ==========================================================
+   BRANCH AND UNIT TEAM CARDS — the "Select a branch" and
+   "Explore unit teams" pickers
+   ========================================================== */
 /* Branch and unit banner cards: one image proportion and one caption height. */
 .branch-grid,
 .unit-banner-grid {
@@ -414,12 +452,16 @@ h3 {
   color: #fff;
   line-height: 1.18;
 }
+/* ≤720px: branch cards and unit team cards on phones */
 @media (max-width: 720px) {
   .branch-grid,
   .unit-banner-grid {
     grid-template-columns: 1fr;
   }
 }
+/* ==========================================================
+   MANAGER PROFILES — Branch Manager and Unit Manager cards
+   ========================================================== */
 /* Editorial BM and UM panels: portrait and copy on the left, banner artwork on the right. */
 .identity.editorial,
 .team-card.editorial {
@@ -462,6 +504,7 @@ h3 {
   font-size: 34px;
   flex: 0 0 138px;
 }
+/* ≤760px: manager profiles on phones */
 @media (max-width: 760px) {
   .identity.editorial .person,
   .team-card.editorial .profile {
@@ -477,6 +520,7 @@ h3 {
     flex-basis: 100px;
   }
 }
+/* ≤720px: manager profiles on phones */
 @media (max-width: 720px) {
   .identity.editorial,
   .team-card.editorial {
@@ -495,6 +539,10 @@ h3 {
   }
 }
 
+/* ==========================================================
+   AREA MANAGER — intro, photo, highlights and credentials at the top
+   of the page
+   ========================================================== */
 .hero-shell {
   position: relative;
   isolation: isolate;
@@ -678,6 +726,9 @@ h3 {
   align-self: center;
 }
 
+/* ==========================================================
+   TEAM EXPLORER — heading and layout under the Area Manager section
+   ========================================================== */
 .directory-wrap {
   padding: 55px 0 40px;
 }
@@ -707,6 +758,7 @@ h3 {
 .directory-wrap .unit-banner-card:hover {
   transform: translateY(-3px);
 }
+/* ≤1100px: Area Manager section on tablets and smaller screens */
 @media (max-width: 1100px) {
   .hero-top {
     min-height: 0;
@@ -718,6 +770,7 @@ h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* ≤720px: Area Manager section on phones */
 @media (max-width: 720px) {
   .hero-shell {
     padding: 20px 18px 44px;
@@ -786,6 +839,7 @@ h3 {
   flex-direction: column;
   justify-content: flex-start;
 }
+/* ≤720px: Area Manager section on phones */
 @media (max-width: 720px) {
   .hero-highlight,
   .credential-group {
@@ -796,6 +850,10 @@ h3 {
   }
 }
 
+/* ==========================================================
+   BACK BUTTON AND FINAL TOUCHES — floating Back button, spacing and
+   team switcher
+   ========================================================== */
 .page-back-btn {
   position: fixed;
   z-index: 90;
@@ -848,6 +906,7 @@ h3 {
 .directory-wrap .section-title {
   margin-top: 12px;
 }
+/* ≤760px: Back button, Area Manager section and team switcher on phones */
 @media (max-width: 760px) {
   .page-back-btn {
     top: 12px;
@@ -879,6 +938,9 @@ h3 {
   }
 }
 
+/* ==========================================================
+   AREA MANAGER PORTRAIT — frame around the photo
+   ========================================================== */
 .hero-portrait img {
   display: block;
   width: auto;
@@ -900,6 +962,7 @@ h3 {
   filter: none;
 }
 
+/* Message shown when a branch or team has no one listed yet */
 .teams-empty {
   border: 1px dashed #755c32;
   border-radius: 16px;

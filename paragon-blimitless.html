@@ -1,4 +1,53 @@
 <!doctype html>
+<!--
+  PARAGON BE LIMITLESS — AREA PAGE (team directory / organization chart)
+  Area Manager: Brian Neil Borje
+
+  Visitors pick a branch, then a unit team, then see its agents. All people
+  are written directly in this file. Agent counts update automatically.
+
+  DIRECTORY (search "BRANCH 1", a team name or a person's name to jump there):
+    Area Manager's direct agents: 2
+    BRANCH 0: Team Campillo — Branch Manager Reynaldo Campillo
+        (no unit teams yet)
+    BRANCH 1: Team Guinte — Branch Manager Marilou Taneo Guinte
+        Unit team: Team Araneta — Unit Manager Roderick Belarmino Araneta Jr. (5 agents)
+        Unit team: Team Maravilla — Unit Manager Mark Anthony Galit Maravilla (no agents yet)
+    BRANCH 2: Team Jimenez — Branch Manager Maria Cristina Jimenez
+        (no unit teams yet)
+    BRANCH 3: Team Maquinana — Branch Manager Salvacion Maquinana
+        Unit team: Team Ardena — Unit Manager Jamer Ardena (no agents yet)
+        Unit team: Team Padua — Unit Manager Reynante Padua Jr. (no agents yet)
+        Unit team: Team Recote — Unit Manager Peter Recote Jr. (no agents yet)
+
+  MISSING ITEMS — search "TO ADD" or "TEMPLATE START" in this file:
+    People without a photo: 0
+    Banners still using the placeholder picture: 18
+      - Team Campillo
+      - Team Guinte
+      - Team Jimenez
+      - Team Maquinana
+      - Team Araneta
+      - Team Maravilla
+      - Team Ardena
+      - Team Padua
+      - Team Recote
+    Empty teams / branches: 6
+      - Team Campillo: no unit teams
+      - Team Guinte › Team Maravilla: no agents
+      - Team Jimenez: no unit teams
+      - Team Maquinana › Team Ardena: no agents
+      - Team Maquinana › Team Padua: no agents
+      - Team Maquinana › Team Recote: no agents
+  Each one has ready-made code in a comment: add the file or details, then
+  remove the comment marks as described next to it.
+
+  Photos: assets/areas/pbl/ (one folder per branch, a sub-folder per
+  unit team, and an "agents" folder for agent photos).
+  Banners: assets/areas/pbl/banners/
+  Styles: CSS/styles.css and CSS/areas/paragon-blimitless.css. Behavior: JS/paragon-blimitless.js
+  This page has 3 sister area pages built the same way.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -22,6 +71,8 @@
 
   <!-- Main content of the Paragon Be Limitless Hierarchy page -->
   <body>
+    <!-- Floating "Back" button: goes back one level in the team explorer
+         (agents → unit teams → branches → top of page). -->
     <button
       class="page-back-btn"
       id="pageBack"
@@ -33,6 +84,10 @@
       ><span>Back</span>
     </button>
 
+    <!-- ===================== AREA MANAGER: BRIAN NEIL BORJE =====================
+         Top of the page: area title, the Area Manager's photo, short bio and
+         highlights, then the full credentials list and their direct agents.
+         Edit the text directly here. -->
     <section
       class="hero-shell"
       id="leadership"
@@ -81,6 +136,7 @@
           ></a>
         </div>
       </div>
+      <!-- Brian Neil Borje — credentials (experience, education, awards). -->
       <div class="hero-credentials">
         <div class="credential-title">
           <div>
@@ -150,6 +206,9 @@
           </section>
         </div>
       </div>
+      <!-- Brian Neil Borje — direct agents (report to the Area Manager, not to a branch).
+           Agents (2): Aldwin Yancy Carta Alonte, Luigi Earl Santos
+      -->
       <section
         class="agents-section"
         aria-label="Area Manager direct agents"
@@ -161,6 +220,7 @@
           </div>
         </div>
         <div class="agents">
+          <!-- Aldwin Yancy Carta Alonte -->
           <article class="agent" data-reveal>
             <span class="portrait large" aria-label="Aldwin Yancy Carta Alonte"
               ><span>AA</span
@@ -171,6 +231,7 @@
             /></span>
             <strong>Aldwin Yancy Carta Alonte</strong><small>AGENT</small>
           </article>
+          <!-- Luigi Earl Santos -->
           <article class="agent" data-reveal>
             <span class="portrait large" aria-label="Luigi Earl Santos"
               ><span>LS</span
@@ -189,6 +250,11 @@
       ></a>
     </section>
 
+    <!-- ===================== TEAM EXPLORER =====================
+         Visitors pick a branch, then a unit team, then see its agents.
+         Only one level is shown at a time; the rest stays hidden until clicked.
+         Below: the branch cards, then one "BRANCH" block per branch.
+         Search "BRANCH" or a person's name to jump to them. -->
     <div class="directory-wrap" id="team-explorer">
       <div class="wrap">
         <div class="directory-heading">
@@ -196,11 +262,19 @@
           <h2>Explore Our Branch Teams</h2>
           <p>Discover the leaders and people behind each branch.</p>
         </div>
+        <!-- Breadcrumb trail (Area / Branch / Team), filled in automatically. -->
         <nav
           class="breadcrumbs"
           id="crumbs"
           aria-label="Team explorer breadcrumb"
         ></nav>
+        <!-- Branch cards: one per branch. The order must match the BRANCH blocks below
+             (first card = BRANCH 0, second = BRANCH 1, ...).
+               BRANCH 0: Team Campillo — Branch Manager Reynaldo Campillo
+               BRANCH 1: Team Guinte — Branch Manager Marilou Taneo Guinte
+               BRANCH 2: Team Jimenez — Branch Manager Maria Cristina Jimenez
+               BRANCH 3: Team Maquinana — Branch Manager Salvacion Maquinana
+        -->
         <div id="branchTiles">
           <div class="section-title" data-reveal>
             <div>
@@ -209,6 +283,7 @@
             </div>
           </div>
           <div class="branch-grid">
+            <!-- Branch card 0: Team Campillo -->
             <button
               class="branch-banner-card"
               data-branch="0"
@@ -221,11 +296,16 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Team Campillo placeholder branch artwork"
                 />
+                <!-- TO ADD banner (Team Campillo): save the real banner as
+                     assets/areas/pbl/banners/team-campillo.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-campillo.webp" alt="Team Campillo branch artwork" /> -->
               </div>
               <div class="branch-banner-caption">
                 <div><h3>Team Campillo</h3></div>
               </div>
             </button>
+            <!-- Branch card 1: Team Guinte -->
             <button
               class="branch-banner-card"
               data-branch="1"
@@ -238,11 +318,16 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Team Guinte placeholder branch artwork"
                 />
+                <!-- TO ADD banner (Team Guinte): save the real banner as
+                     assets/areas/pbl/banners/team-guinte.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-guinte.webp" alt="Team Guinte branch artwork" /> -->
               </div>
               <div class="branch-banner-caption">
                 <div><h3>Team Guinte</h3></div>
               </div>
             </button>
+            <!-- Branch card 2: Team Jimenez -->
             <button
               class="branch-banner-card"
               data-branch="2"
@@ -255,11 +340,16 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Team Jimenez placeholder branch artwork"
                 />
+                <!-- TO ADD banner (Team Jimenez): save the real banner as
+                     assets/areas/pbl/banners/team-jimenez.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-jimenez.webp" alt="Team Jimenez branch artwork" /> -->
               </div>
               <div class="branch-banner-caption">
                 <div><h3>Team Jimenez</h3></div>
               </div>
             </button>
+            <!-- Branch card 3: Team Maquinana -->
             <button
               class="branch-banner-card"
               data-branch="3"
@@ -272,6 +362,10 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Team Maquinana placeholder branch artwork"
                 />
+                <!-- TO ADD banner (Team Maquinana): save the real banner as
+                     assets/areas/pbl/banners/team-maquinana.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-maquinana.webp" alt="Team Maquinana branch artwork" /> -->
               </div>
               <div class="branch-banner-caption">
                 <div><h3>Team Maquinana</h3></div>
@@ -280,7 +374,13 @@
           </div>
         </div>
         <div>
-          <!-- Branch 0: Team Campillo -->
+
+          <!-- ======================= BRANCH 0: TEAM CAMPILLO =======================
+               Branch Manager: Reynaldo Campillo
+               Unit teams: none yet (see the TEMPLATE below to add one)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -312,8 +412,13 @@
                 src="assets/areas/pbl/banners/pbl-placeholder.webp"
                 alt="Branch banner artwork"
               />
+              <!-- TO ADD banner (Team Campillo): save the real banner as
+                   assets/areas/pbl/banners/team-campillo.webp
+                   then delete the placeholder image above and uncomment the line below. -->
+              <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-campillo.webp" alt="Branch banner artwork" /> -->
             </div>
           </div>
+          <!-- Team Campillo — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="0"
@@ -329,9 +434,89 @@
             <div class="teams-empty">
               No Unit Manager teams are listed for this branch.
             </div>
+            <!-- TEMPLATE START — add a unit team card to Team Campillo (part 1 of 2).
+                 How to use: delete the "No Unit Manager teams" message above, fill in
+                 the team name, then delete this note and the "TEMPLATE END" line.
+                 For more teams, copy the button and count data-unit up (0, 1, 2...).
+            <div class="unit-banner-grid">
+              <button class="unit-banner-card" data-unit="0" data-reveal aria-label="Explore Team Name">
+                <div class="unit-banner-visual">
+                  <img loading="lazy" src="assets/areas/pbl/banners/pbl-placeholder.webp" alt="Team Name banner artwork" />
+                </div>
+                <div class="unit-banner-caption"><div><h3>Team Name</h3></div></div>
+              </button>
+            </div>
+            TEMPLATE END -->
           </div>
+          <!-- TEMPLATE START — unit team details for Team Campillo (part 2 of 2).
+               How to use: fill in the Unit Manager, team name and agents, save the
+               photos in assets/areas/pbl/team-campillo/team-name/ (agents in its "agents" folder), then delete
+               this note and the "TEMPLATE END" line. Also change "0 Unit Managers"
+               in the Branch Manager card above. "u0-0" means branch 0, first team;
+               a second team would be "u0-1" with data-unit="1".
+          <div data-branch-part="agents" data-branch-key="0" data-step="agents" hidden>
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span><strong>Team Name</strong><small>Unit Manager Name</small></span>
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u0-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Unit Manager Name"
+                  ><span>UM</span
+                  ><img loading="lazy" src="assets/areas/pbl/team-campillo/team-name/[image file name of unit manager]" alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Unit Manager Name</h2>
+                  <p>
+                    Team Name · <span data-count-unit="u0-0">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img loading="lazy" src="assets/areas/pbl/banners/pbl-placeholder.webp" alt="Unit team banner artwork" />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u0-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Name</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img loading="lazy" src="assets/areas/pbl/team-campillo/team-name/agents/[image file name of agent]" alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          TEMPLATE END -->
 
-          <!-- Branch 1: Team Guinte -->
+          <!-- ======================= BRANCH 1: TEAM GUINTE =======================
+               Branch Manager: Marilou Taneo Guinte
+               Unit teams (2):
+                 - Team Araneta — Unit Manager Roderick Belarmino Araneta Jr. (5 agents)
+                 - Team Maravilla — Unit Manager Mark Anthony Galit Maravilla (0 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -363,8 +548,13 @@
                 src="assets/areas/pbl/banners/pbl-placeholder.webp"
                 alt="Branch banner artwork"
               />
+              <!-- TO ADD banner (Team Guinte): save the real banner as
+                   assets/areas/pbl/banners/team-guinte.webp
+                   then delete the placeholder image above and uncomment the line below. -->
+              <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-guinte.webp" alt="Branch banner artwork" /> -->
             </div>
           </div>
+          <!-- Team Guinte — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="1"
@@ -378,6 +568,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Team Araneta -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -390,11 +581,16 @@
                     src="assets/areas/pbl/banners/pbl-placeholder.webp"
                     alt="Team Araneta placeholder banner artwork"
                   />
+                  <!-- TO ADD banner (Team Araneta): save the real banner as
+                       assets/areas/pbl/banners/team-araneta.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-araneta.webp" alt="Team Araneta banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Araneta</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team Maravilla -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -407,6 +603,10 @@
                     src="assets/areas/pbl/banners/pbl-placeholder.webp"
                     alt="Team Maravilla placeholder banner artwork"
                   />
+                  <!-- TO ADD banner (Team Maravilla): save the real banner as
+                       assets/areas/pbl/banners/team-maravilla.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-maravilla.webp" alt="Team Maravilla banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Maravilla</h3></div>
@@ -414,6 +614,7 @@
               </button>
             </div>
           </div>
+          <!-- Team Guinte — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="1"
@@ -445,6 +646,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: TEAM ARANETA (Branch 1: Team Guinte) -----------
+               Unit Manager: Roderick Belarmino Araneta Jr. -->
           <div class="team-shell" data-unit-team="u1-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -472,9 +676,18 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Araneta): save the real banner as
+                     assets/areas/pbl/banners/team-araneta.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-araneta.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Araneta — agents.
+               Agents (5): Cybelle Basa Araneta, Lailani Gurtiza Alipado,
+                           Raquel Belarmino Araneta, Ricky Guntinas Chavez,
+                           Rolando R. Paguirigan Jr.
+          -->
           <section class="agents-section" data-unit-agents="u1-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -483,6 +696,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Cybelle Basa Araneta -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Cybelle Basa Araneta"
                   ><span>CA</span
@@ -492,6 +706,7 @@
                     alt="" /></span
                 ><strong>Cybelle Basa Araneta</strong><small>AGENT</small>
               </article>
+              <!-- Lailani Gurtiza Alipado -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -503,6 +718,7 @@
                     alt="" /></span
                 ><strong>Lailani Gurtiza Alipado</strong><small>AGENT</small>
               </article>
+              <!-- Raquel Belarmino Araneta -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -514,6 +730,7 @@
                     alt="" /></span
                 ><strong>Raquel Belarmino Araneta</strong><small>AGENT</small>
               </article>
+              <!-- Ricky Guntinas Chavez -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Ricky Guntinas Chavez"
                   ><span>RC</span
@@ -523,6 +740,7 @@
                     alt="" /></span
                 ><strong>Ricky Guntinas Chavez</strong><small>AGENT</small>
               </article>
+              <!-- Rolando R. Paguirigan Jr. -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -536,6 +754,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM MARAVILLA (Branch 1: Team Guinte) -----------
+               Unit Manager: Mark Anthony Galit Maravilla -->
           <div class="team-shell" data-unit-team="u1-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -563,9 +784,16 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Maravilla): save the real banner as
+                     assets/areas/pbl/banners/team-maravilla.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-maravilla.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Maravilla — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u1-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -576,9 +804,30 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Maravilla.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/pbl/team-guinte/team-maravilla/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-guinte/team-maravilla/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
 
-          <!-- Branch 2: Team Jimenez -->
+          <!-- ======================= BRANCH 2: TEAM JIMENEZ =======================
+               Branch Manager: Maria Cristina Jimenez
+               Unit teams: none yet (see the TEMPLATE below to add one)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -610,8 +859,13 @@
                 src="assets/areas/pbl/banners/pbl-placeholder.webp"
                 alt="Branch banner artwork"
               />
+              <!-- TO ADD banner (Team Jimenez): save the real banner as
+                   assets/areas/pbl/banners/team-jimenez.webp
+                   then delete the placeholder image above and uncomment the line below. -->
+              <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-jimenez.webp" alt="Branch banner artwork" /> -->
             </div>
           </div>
+          <!-- Team Jimenez — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="2"
@@ -627,9 +881,90 @@
             <div class="teams-empty">
               No Unit Manager teams are listed for this branch.
             </div>
+            <!-- TEMPLATE START — add a unit team card to Team Jimenez (part 1 of 2).
+                 How to use: delete the "No Unit Manager teams" message above, fill in
+                 the team name, then delete this note and the "TEMPLATE END" line.
+                 For more teams, copy the button and count data-unit up (0, 1, 2...).
+            <div class="unit-banner-grid">
+              <button class="unit-banner-card" data-unit="0" data-reveal aria-label="Explore Team Name">
+                <div class="unit-banner-visual">
+                  <img loading="lazy" src="assets/areas/pbl/banners/pbl-placeholder.webp" alt="Team Name banner artwork" />
+                </div>
+                <div class="unit-banner-caption"><div><h3>Team Name</h3></div></div>
+              </button>
+            </div>
+            TEMPLATE END -->
           </div>
+          <!-- TEMPLATE START — unit team details for Team Jimenez (part 2 of 2).
+               How to use: fill in the Unit Manager, team name and agents, save the
+               photos in assets/areas/pbl/team-jimenez/team-name/ (agents in its "agents" folder), then delete
+               this note and the "TEMPLATE END" line. Also change "0 Unit Managers"
+               in the Branch Manager card above. "u2-0" means branch 2, first team;
+               a second team would be "u2-1" with data-unit="1".
+          <div data-branch-part="agents" data-branch-key="2" data-step="agents" hidden>
+            <div class="section-title">
+              <div>
+                <div class="eyebrow">Unit Team</div>
+                <h2>Meet the Team</h2>
+              </div>
+              <button class="btn" data-go="units">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All
+                unit teams
+              </button>
+            </div>
+            <div class="switcher">
+              <button data-unit="0" class="unit-pill on" aria-pressed="true">
+                <span><strong>Team Name</strong><small>Unit Manager Name</small></span>
+              </button>
+            </div>
+          </div>
+          <div class="team-shell" data-unit-team="u2-0" hidden>
+            <div class="team-card editorial" data-reveal>
+              <div class="profile">
+                <span class="portrait large" aria-label="Unit Manager Name"
+                  ><span>UM</span
+                  ><img loading="lazy" src="assets/areas/pbl/team-jimenez/team-name/[image file name of unit manager]" alt=""
+                /></span>
+                <div>
+                  <div class="eyebrow">Unit Manager</div>
+                  <h2>Unit Manager Name</h2>
+                  <p>
+                    Team Name · <span data-count-unit="u2-0">0</span> agents
+                  </p>
+                </div>
+              </div>
+              <div class="art">
+                <img loading="lazy" src="assets/areas/pbl/banners/pbl-placeholder.webp" alt="Unit team banner artwork" />
+              </div>
+            </div>
+          </div>
+          <section class="agents-section" data-unit-agents="u2-0" hidden>
+            <div class="section-title" data-reveal>
+              <div>
+                <div class="eyebrow">People of Team Name</div>
+                <h2>Meet the Agents</h2>
+              </div>
+            </div>
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img loading="lazy" src="assets/areas/pbl/team-jimenez/team-name/agents/[image file name of agent]" alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+          </section>
+          TEMPLATE END -->
 
-          <!-- Branch 3: Team Maquinana -->
+          <!-- ======================= BRANCH 3: TEAM MAQUINANA =======================
+               Branch Manager: Salvacion Maquinana
+               Unit teams (3):
+                 - Team Ardena — Unit Manager Jamer Ardena (0 agents)
+                 - Team Padua — Unit Manager Reynante Padua Jr. (0 agents)
+                 - Team Recote — Unit Manager Peter Recote Jr. (0 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -661,8 +996,13 @@
                 src="assets/areas/pbl/banners/pbl-placeholder.webp"
                 alt="Branch banner artwork"
               />
+              <!-- TO ADD banner (Team Maquinana): save the real banner as
+                   assets/areas/pbl/banners/team-maquinana.webp
+                   then delete the placeholder image above and uncomment the line below. -->
+              <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-maquinana.webp" alt="Branch banner artwork" /> -->
             </div>
           </div>
+          <!-- Team Maquinana — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="3"
@@ -676,6 +1016,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Team Ardena -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -688,11 +1029,16 @@
                     src="assets/areas/pbl/banners/pbl-placeholder.webp"
                     alt="Team Ardena placeholder banner artwork"
                   />
+                  <!-- TO ADD banner (Team Ardena): save the real banner as
+                       assets/areas/pbl/banners/team-ardena.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-ardena.webp" alt="Team Ardena banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Ardena</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team Padua -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -705,11 +1051,16 @@
                     src="assets/areas/pbl/banners/pbl-placeholder.webp"
                     alt="Team Padua placeholder banner artwork"
                   />
+                  <!-- TO ADD banner (Team Padua): save the real banner as
+                       assets/areas/pbl/banners/team-padua.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-padua.webp" alt="Team Padua banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Padua</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Team Recote -->
               <button
                 class="unit-banner-card"
                 data-unit="2"
@@ -722,6 +1073,10 @@
                     src="assets/areas/pbl/banners/pbl-placeholder.webp"
                     alt="Team Recote placeholder banner artwork"
                   />
+                  <!-- TO ADD banner (Team Recote): save the real banner as
+                       assets/areas/pbl/banners/team-recote.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-recote.webp" alt="Team Recote banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Team Recote</h3></div>
@@ -729,6 +1084,7 @@
               </button>
             </div>
           </div>
+          <!-- Team Maquinana — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="3"
@@ -763,6 +1119,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: TEAM ARDENA (Branch 3: Team Maquinana) -----------
+               Unit Manager: Jamer Ardena -->
           <div class="team-shell" data-unit-team="u3-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -787,9 +1146,16 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Ardena): save the real banner as
+                     assets/areas/pbl/banners/team-ardena.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-ardena.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Ardena — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u3-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -800,7 +1166,26 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Ardena.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/pbl/team-maquinana/team-ardena/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-maquinana/team-ardena/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM PADUA (Branch 3: Team Maquinana) -----------
+               Unit Manager: Reynante Padua Jr. -->
           <div class="team-shell" data-unit-team="u3-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -825,9 +1210,16 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Padua): save the real banner as
+                     assets/areas/pbl/banners/team-padua.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-padua.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Padua — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u3-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -838,7 +1230,26 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Padua.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/pbl/team-maquinana/team-padua/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-maquinana/team-padua/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
+
+          <!-- ----------- UNIT TEAM: TEAM RECOTE (Branch 3: Team Maquinana) -----------
+               Unit Manager: Peter Recote Jr. -->
           <div class="team-shell" data-unit-team="u3-2" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -863,9 +1274,16 @@
                   src="assets/areas/pbl/banners/pbl-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Team Recote): save the real banner as
+                     assets/areas/pbl/banners/team-recote.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/pbl/banners/team-recote.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Team Recote — agents.
+               Agents (0): none yet
+          -->
           <section class="agents-section" data-unit-agents="u3-2" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -876,19 +1294,39 @@
             <div class="teams-empty">
               No agents are listed for this Unit Team.
             </div>
+            <!-- TEMPLATE START — add agents to Team Recote.
+                 How to use: delete the "No agents are listed" message above, fill in
+                 the card below (copy it once per agent), save each photo in
+                 assets/areas/pbl/team-maquinana/team-recote/agents/, then delete this note and the "TEMPLATE END" line.
+            <div class="agents">
+              <article class="agent" data-reveal>
+                <span class="portrait large" aria-label="Full Name"
+                  ><span>FN</span
+                  ><img
+                    loading="lazy"
+                    src="assets/areas/pbl/team-maquinana/team-recote/agents/[image file name of agent]"
+                    alt="" /></span
+                ><strong>Full Name</strong><small>AGENT</small>
+              </article>
+            </div>
+            TEMPLATE END -->
           </section>
         </div>
       </div>
     </div>
+    <!-- Footer strip with the area name. -->
     <div class="footer-accent">
       <span
         ><strong>PARAGON BE LIMITLESS</strong> &nbsp;&middot;&nbsp; Organization
         Structure</span
       ><span>THE MEGA PARAGON</span>
     </div>
+    <!-- Scripts: smooth scrolling (outside library), back-to-top + scroll memory,
+         and this page's team explorer (JS/paragon-blimitless.js). -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="JS/scroll-state.js"></script>
     <script src="JS/paragon-blimitless.js?v=3.2"></script>
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#" aria-label="Back to top"
       ><span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span
       ><span class="back-to-top-label">Back to top</span></a

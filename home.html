@@ -1,4 +1,21 @@
 <!doctype html>
+<!--
+  HOME PAGE — the first page visitors land on.
+  Sections, top to bottom:
+    -  Header / navigation (shared on every page)
+    1. Hero carousel
+    2. Announcement pop-up
+    3. Entry tiles
+    4. Product finder
+    5. How it works
+    6. Announcements preview
+    7. About our team
+    8. FAQ
+    -  Footer + back-to-top (shared on every page)
+  Search for "=====" to jump between sections.
+  Styles: CSS/styles.css (shared) and CSS/home.css (this page).
+  Behavior: JS/home.js (this page) and the shared scripts at the bottom.
+-->
 <html lang="en">
   <head>
     <!-- Document metadata and responsive browser settings. -->
@@ -14,10 +31,11 @@
          footer, and responsive layout. -->
     <link rel="stylesheet" href="CSS/styles.css?v=3.3" />
 
-    <!-- Home-page styles control the video hero and announcements section. -->
-    <link rel="stylesheet" href="CSS/home.css?v=3.4" />
+    <!-- Home-page styles for every section below the header (hero, tiles,
+         product finder, steps, announcements, team, FAQ). -->
+    <link rel="stylesheet" href="CSS/home.css?v=3.5" />
 
-    <!-- External icon library used by the social links and video controls. -->
+    <!-- External icon library used by the icons on this page (buttons, product finder, social links). -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -32,14 +50,14 @@
     />
   </head>
 
-  <!-- Home page: the home-page class enables home-specific CSS overrides. -->
+  <!-- Page body. Marked as the home page so it can have its own styling. -->
   <body class="home-page">
-    <!-- Fixed site header containing the mobile menu, centered logo,
-         About dropdown, and portal login link. -->
+    <!-- ===================== HEADER / NAVIGATION =====================
+         Top bar with the menu button, logo, page links and portal login.
+         It is copied on every page, so any change must be made on all pages. -->
     <header class="site-header">
       <nav class="main-nav" aria-label="Main navigation">
-        <!-- Mobile navigation toggle. JavaScript updates aria-expanded and
-             opens or closes the navigation menu. -->
+        <!-- Menu button: opens and closes the page links. -->
         <button
           class="menu-toggle"
           aria-label="Toggle navigation"
@@ -48,13 +66,14 @@
           <span></span><span></span><span></span>
         </button>
 
-        <!-- Centered Mega Paragon brand link. -->
+        <!-- Logo in the center; clicking it returns to the home page. -->
         <a class="brand" href="home" aria-label="The Mega Paragon home">
           <img src="assets/mainlogo/logo.png" alt="The Mega Paragon" />
         </a>
 
-        <!-- About navigation dropdown. The links are revealed by hover on
-             desktop and by the mobile menu state on smaller screens. -->
+        <!-- Main page links (About, Products, Join, Contact). Shown 
+         inside the hamburger menu on desktop and mobile. Uses clean
+             URLs (e.g. "about"), not "about.html". -->
         <div class="nav-dropdown">
           <div class="about-dropdown">
             <a href="about">About Us</a>
@@ -64,7 +83,8 @@
           </div>
         </div>
 
-        <!-- External link to the Mega Paragon portal login page. -->
+        <!-- Log-in link to the company portal (a separate website). On phones
+             it moves inside the menu. -->
         <a class="login-link" href="https://portal.themegaparagon.net/">
           <i class="fa-regular fa-user" aria-hidden="true"></i>
           Log In
@@ -74,23 +94,24 @@
 
     <!-- Main home-page content. -->
     <main class="page-main">
-      <!-- Official home hero: brand messaging, decorative graphics, CTAs, and
-           the framed video presentation from the approved hero design. -->
+      <!-- ===================== 1. HERO CAROUSEL =====================
+           The first thing visitors see: a slideshow that starts with the
+           company video, followed by five message slides with buttons. -->
       <section class="hero" id="hero">
-        <!-- Layered background: a soft animated aurora (pure CSS) and a light
-             particle network drawn by tsParticles (configured in JS/home.js).
-             Both are decorative and hidden from assistive technology. -->
+        <!-- Animated background (soft glow and moving dots). Decoration only. -->
         <div class="aurora" aria-hidden="true">
           <span class="au a1"></span><span class="au a2"></span
           ><span class="au a3"></span>
         </div>
         <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
 
-        <!-- Hero carousel: video first, followed by the Take control message. -->
+        <!-- The slides. Only one is shown at a time. To add a slide, copy an
+             existing one and add a matching dot in the controls below. -->
         <div class="stage hero-carousel" id="heroCarousel">
           <div class="hero-viewport">
           <div class="hero-slides" id="heroSlides">
-            <!-- Video slide. -->
+            <!-- Slide: company video (YouTube). Plays muted and pauses itself
+                 when the visitor scrolls away or changes slide. -->
             <div class="hero-slide hero-slide-video is-active" data-slide="0">
               <div class="hero-first">
                 <div class="hero-video-column">
@@ -120,7 +141,8 @@
               </div>
             </div>
 
-                    <!-- Take control slide. -->
+                    <!-- Slide: "Take control" — main message, buttons to book a
+                         consultation or join, and the Pru Life UK partnership. -->
                     <div class="hero-slide hero-slide-take" data-slide="1">
                       <div class="hero-slide-grid">
                         <div class="hero-copy" id="heroCopy">
@@ -170,7 +192,9 @@
                       </div>
                     </div>
 
-                    <!-- Protection slide. -->
+                    <!-- Slide: "Your future, our commitment" — talk to an advisor.
+                         This and the next slides share the same layout: text
+                         and buttons on the left, photo on the right. -->
                     <div class="hero-slide hero-slide-message" data-slide="2">
                       <div class="hero-slide-grid">
                         <div class="hero-copy">
@@ -205,7 +229,7 @@
                       </div>
                     </div>
 
-                    <!-- Savings slide. -->
+                    <!-- Slide: "Protect what matters" — protection plans. -->
                     <div class="hero-slide hero-slide-message" data-slide="3">
                       <div class="hero-slide-grid">
                         <div class="hero-copy">
@@ -240,7 +264,7 @@
                       </div>
                     </div>
 
-                    <!-- Career slide. -->
+                    <!-- Slide: "Plan for possibilities" — planning for life goals. -->
                     <div class="hero-slide hero-slide-message" data-slide="4">
                       <div class="hero-slide-grid">
                         <div class="hero-copy">
@@ -275,7 +299,7 @@
                       </div>
                     </div>
 
-                    <!-- Grow with purpose slide. -->
+                    <!-- Slide: "Grow with purpose" — careers and recruitment. -->
                     <div class="hero-slide hero-slide-message" data-slide="5">
                       <div class="hero-slide-grid">
                         <div class="hero-copy">
@@ -312,6 +336,8 @@
                   </div>
                   </div>
 
+                  <!-- Slideshow controls: previous/next arrows and one dot per
+                       slide to jump straight to it. -->
                   <div class="hero-controls">
                     <button
                       class="hero-nav hero-prev"
@@ -381,21 +407,21 @@
           </div>
         </div>
 
-        <!-- Straight gold line along the bottom edge of the hero. -->
+        <!-- Gold line along the bottom of the hero. Decoration only. -->
         <span class="hero-gold-line" aria-hidden="true"></span>
       </section>
 
-    <!-- Announcement detail modal. Its contents are filled dynamically when a
-         visitor selects an announcement card. It is a native dialog:
-         showModal() moves focus inside, keeps Tab inside, closes on Escape
-         and makes the page behind it inert. -->
+    <!-- ===================== 2. ANNOUNCEMENT POP-UP =====================
+         Hidden until a visitor clicks a news card (section 6). It then opens
+         on top of the page showing that announcement in full. It is filled
+         in automatically, so it looks empty here. -->
     <dialog
       class="announcement-modal"
       id="homeAnnouncementModal"
       aria-labelledby="homeAnnouncementModalTitle"
     >
       <article class="announcement-modal-card" data-lenis-prevent>
-        <!-- Closes the announcement dialog and returns focus to the page. -->
+        <!-- Close (X) button. -->
         <button
           class="announcement-modal-close"
           id="homeAnnouncementModalClose"
@@ -405,7 +431,7 @@
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
 
-        <!-- Dynamic announcement metadata and content targets. -->
+        <!-- Category, date, title and text of the selected announcement. -->
         <span class="news-tag" id="homeAnnouncementModalTag"></span>
         <span class="event-date" id="homeAnnouncementModalDate"></span>
         <h2 id="homeAnnouncementModalTitle"></h2>
@@ -413,7 +439,9 @@
       </article>
     </dialog>
 
-    <!-- Entry points: three paths into the site. -->
+    <!-- ===================== 3. ENTRY TILES =====================
+         Three clickable cards that point visitors to the right place:
+         get a quote, explore products, or join the team. -->
     <section class="hp-section hp-tiles" aria-label="Get started">
       <div class="hp-wrap">
         <div class="hp-tgrid">
@@ -439,7 +467,11 @@
       </div>
     </section>
 
-    <!-- Product finder: tabs switch the product details shown below. -->
+    <!-- ===================== 4. PRODUCT FINDER =====================
+         "What do you want to protect?" Visitors pick a category (tabs on
+         desktop, a dropdown on phones) to see that product's details.
+         The product list itself lives in JS/home.js, so edit product text
+         there, not here. -->
     <section class="hp-section" id="find">
       <div class="hp-wrap">
         <div class="hp-center" data-reveal="up">
@@ -459,7 +491,9 @@
       </div>
     </section>
 
-    <!-- How it works: tap a step to see its details; the panel fades in. -->
+    <!-- ===================== 5. HOW IT WORKS =====================
+         The three steps of working with us. Clicking a step shows its
+         short description and a consultation button below it. -->
 
     <section class="hp-section hp-journey-dark" id="steps-section">
       <div class="hp-wrap">
@@ -505,9 +539,11 @@
       </div>
     </section>
 
-    <!-- Announcements preview section. JS/announcements.js loads the latest
-         announcements into the news grid below. -->
+    <!-- ===================== 6. ANNOUNCEMENTS PREVIEW =====================
+         Latest company news, loaded automatically from the portal. Nothing
+         here is typed in by hand: to post news, publish it in the portal. -->
     <section class="news-section page-content" id="announcements">
+      <!-- Background rings. Decoration only. -->
       <div class="announcements-arcs" aria-hidden="true">
         <span class="announcement-ring announcement-ring-top"></span>
         <span class="announcement-ring announcement-ring-bottom"></span>
@@ -522,18 +558,19 @@
           company news. Be part of our journey.
         </p>
       </div>
+      <!-- Featured news slideshow. Appears once the news has loaded. -->
       <div class="bn" id="newsBanner" aria-roledescription="carousel" aria-label="Latest announcements" data-reveal="up" hidden>
         <div class="ct" id="newsBannerDots"></div>
         <div class="ar">
           <button type="button" id="newsBannerPrev" aria-label="Previous update"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" id="newsBannerNext" aria-label="Next update"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         </div>
       </div>
+      <!-- Category filter buttons, created automatically from the news. -->
       <div class="news-filters" id="newsFilters" role="group" aria-label="Filter announcements" hidden></div>
       <div class="news-container">
-        <!-- Announcement cards are inserted here from the announcements API. -->
+        <!-- News cards appear here. Clicking one opens the pop-up (section 2). -->
         <div class="news-grid" aria-live="polite" aria-busy="true">
-          <!-- Loading placeholders. JS/home.js removes them as soon as the
-               real announcement cards are inserted. -->
+          <!-- Grey placeholder cards shown while the news is loading. -->
           <div class="news-skeleton" aria-hidden="true">
             <i class="sk-img"></i><i class="sk-chip"></i
             ><i class="sk-line w70"></i><i class="sk-line"></i
@@ -552,7 +589,7 @@
         </div>
       </div>
       <div class="news-footer">
-        <!-- Takes visitors to the full announcements page. -->
+        <!-- Button to the full Announcements page. -->
         <a href="announcements" class="view-all-btn" data-reveal="zoom"
           >View All Updates
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -560,7 +597,9 @@
       </div>
     </section>
 
-    <!-- About our team: team photo on the left, story text and CTA on the right. -->
+    <!-- ===================== 7. ABOUT OUR TEAM =====================
+         Photo on the left; the company story, core values and a link to
+         the About page on the right. Edit the text directly here. -->
     <section class="hp-section hp-career" id="career">
       <div class="hp-wrap hp-cgrid">
         <div class="hp-career-photo" data-reveal="left">
@@ -583,7 +622,9 @@
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- ===================== 8. FAQ =====================
+         Frequently asked questions. Each question expands to show its
+         answer when clicked. To add one, copy an existing question block. -->
     <section class="hp-section" id="faq">
       <div class="hp-wrap">
         <div class="hp-center" data-reveal="up">
@@ -619,11 +660,12 @@
     </section>
     </main>
 
-    <!-- Shared site footer containing brand information, social links,
-         navigation categories, partner branding, and legal links. -->
+    <!-- ===================== FOOTER =====================
+         Logo, social media links, page links, partner logo and legal links.
+         It is copied on every page, so any change must be made on all pages. -->
     <footer class="site-footer">
       <div class="footer-content">
-        <!-- Footer brand block and social media links. -->
+        <!-- Logo, tagline and social media links. -->
         <div class="footer-section footer-brand">
           <img
             loading="lazy"
@@ -650,7 +692,7 @@
           </div>
         </div>
 
-        <!-- Footer navigation categories and partner logo. -->
+        <!-- Page links grouped by category, plus the partner logo. -->
         <div class="footer-categories">
           <div class="footer-section">
             <h4>Company</h4>
@@ -678,7 +720,7 @@
         </div>
       </div>
 
-      <!-- Footer legal links, tagline, and copyright notice. -->
+      <!-- Bottom row: privacy policy, copyright and terms of service. -->
       <div class="footer-bottom">
         <a class="footer-privacy" href="#">Privacy Policy</a>
         <div class="footer-center">
@@ -689,16 +731,22 @@
       </div>
     </footer>
 
-    <!-- Floating control that returns visitors to the top of the home page. -->
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#hero" aria-label="Back to top">
       <span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span>
       <span class="back-to-top-label">Back to top</span>
     </a>
 
-    <!-- Announcement data/modal behavior, shared navigation behavior, and
-         home video controls. -->
+    <!-- ===================== SCRIPTS =====================
+         Loaded at the end so the page content is ready first. The version
+         number at the end of each file name makes browsers load the newest
+         copy, so raise it whenever that file is changed. -->
+    <!-- Back-to-top button and remembering scroll position. -->
     <script src="JS/scroll-state.js?v=3.2"></script>
+    <!-- Loads the news and runs the announcement pop-up. -->
     <script src="JS/announcements.js?v=3.3"></script>
+    <!-- Outside libraries: moving-dots background, smooth scrolling and
+         YouTube video controls. -->
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/@tsparticles/slim@3.9.1/tsparticles.slim.bundle.min.js"
@@ -708,7 +756,10 @@
       src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
     ></script>
     <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Menu button behavior (shared on every page). -->
     <script src="JS/navigation.js?v=3.1"></script>
-    <script src="JS/home.js?v=3.2"></script>
+    <!-- Everything else on this page: slideshow, video, product finder,
+         steps, news filters and scroll animations. -->
+    <script src="JS/home.js?v=3.3"></script>
   </body>
 </html>
