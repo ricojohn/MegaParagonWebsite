@@ -1,6 +1,19 @@
 <!doctype html>
+<!--
+  CONTACT PAGE — how to reach the company: phone, email, office and hours.
+  Sections, top to bottom:
+    -  Header / navigation (shared on every page)
+    1. Hero
+    2. Reach out (contact cards)
+    3. Our office (address and map)
+    -  Footer + back-to-top (shared on every page)
+  Search for "=====" to jump between sections.
+  Styles: CSS/styles.css (shared) and CSS/contact.css (this page).
+  Behavior: JS/contact.js (this page) and the shared scripts at the bottom.
+-->
 <html lang="en">
   <head>
+    <!-- Page settings, title, fonts, styles and icons. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Mega Paragon | Contact</title>
@@ -21,6 +34,9 @@
     />
   </head>
   <body class="profile-nav-page">
+    <!-- ===================== HEADER / NAVIGATION =====================
+         Top bar with the menu button, logo, page links and portal login.
+         It is copied on every page, so any change must be made on all pages. -->
     <header class="site-header">
       <nav class="main-nav" aria-label="Main navigation">
         <button
@@ -48,7 +64,9 @@
       </nav>
     </header>
     <main class="contact-page">
-      <!-- HERO -->
+      <!-- ===================== 1. HERO =====================
+           Page title and intro, with quick buttons to join, make an inquiry
+           or get directions. The moving waves behind it are decoration. -->
       <section class="hero" id="top">
         <div class="waves" aria-hidden="true" id="waves"></div>
         <div class="wrap hgrid">
@@ -85,6 +103,7 @@
             alt="A smiling family walking together through a sunlit park"
           />
         </div>
+        <!-- Curved gold-lined edge at the bottom of the hero. Decoration only. -->
         <svg
           class="wedge"
           viewBox="0 0 1440 90"
@@ -99,7 +118,10 @@
         </svg>
       </section>
 
-      <!-- REACH OUT -->
+      <!-- ===================== 2. REACH OUT =====================
+           Four cards: phone, email, office location and business hours.
+           Edit contact details directly here. The "Open now / Closed" label
+           on the hours card updates itself based on Philippine time. -->
       <section class="chap" id="reach">
         <div class="wrap">
           <div class="sec-h" data-reveal="up">
@@ -192,7 +214,9 @@
         </div>
       </section>
 
-      <!-- OUR OFFICE -->
+      <!-- ===================== 3. OUR OFFICE =====================
+           Office address with a Google Maps button on the left and an
+           embedded map on the right. -->
       <section class="chap office" id="office">
         <div class="wrap ogrid">
           <div data-reveal="left">
@@ -232,6 +256,9 @@
         </div>
       </section>
     </main>
+    <!-- ===================== FOOTER =====================
+         Logo, social media links, page links, partner logo and legal links.
+         It is copied on every page, so any change must be made on all pages. -->
     <footer class="site-footer contact-footer">
       <div class="footer-content">
         <div class="footer-section footer-brand">
@@ -291,15 +318,23 @@
         <a class="footer-terms" href="#">Terms of Service</a>
       </div>
     </footer>
-    <!-- Floating control that returns visitors to the top of the page. -->
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#" aria-label="Back to top">
       <span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span>
       <span class="back-to-top-label">Back to top</span>
     </a>
 
+    <!-- ===================== SCRIPTS =====================
+         Loaded at the end so the page content is ready first. The version
+         number at the end of each file name makes browsers load the newest
+         copy, so raise it whenever that file is changed. -->
+    <!-- Back-to-top button and remembering scroll position. -->
     <script src="JS/scroll-state.js?v=3.2"></script>
+    <!-- Menu button behavior (shared on every page). -->
     <script src="JS/navigation.js?v=3.1"></script>
+    <!-- This page: wave background, open/closed label, scroll animations. -->
     <script src="JS/contact.js?v=3.1"></script>
+    <!-- Outside library for smooth scrolling. -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   </body>
 </html>

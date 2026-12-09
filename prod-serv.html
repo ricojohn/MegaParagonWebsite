@@ -1,6 +1,29 @@
 <!doctype html>
+<!--
+  PRODUCTS & SERVICES PAGE — explains the insurance products as a scrolling
+  "story" in chapters, and collects inquiries.
+  Note: this page has no top navigation bar and uses its own small footer.
+  It has two copies of the same inquiry form (one at the top, one at the
+  bottom). Both send inquiries to the company portal.
+  Sections, top to bottom:
+    -  Side progress bar (chapter links)
+    1. Hero + quick inquiry form
+    2. Chapter 1 — Every family has a story
+    3. Chapter 2 — "What if" flip cards
+    4. Chapter 3 — Our insurance solutions (sideways scroll)
+    5. Chapter 4 — Services (stacking cards)
+    6. Chapter 5 — Why choose us (scroll story)
+    7. Chapter 6 — Not sure where to start?
+    8. Reach out (main inquiry form)
+    -  Footer, floating "Get a Free Quote" button and back-to-top
+  Search for "=====" to jump between sections.
+  Styles: CSS/styles.css (shared) and CSS/prod-serv.css (this page).
+  Behavior: JS/prod-serv.js (this page), JS/forms.js (sending the forms)
+            and the shared scripts at the bottom.
+-->
 <html lang="en">
   <head>
+    <!-- Page settings, title, description, fonts, styles and icons. -->
     <meta charset="utf-8" />
     <meta
       name="viewport"
@@ -28,6 +51,10 @@
     />
   </head>
   <body class="prod-serv-page">
+    <!-- ===================== SIDE PROGRESS BAR =====================
+         Thin bar on the side that fills as the visitor scrolls, with links
+         to jump to each chapter. Hidden during the chapters with their own
+         scroll animation. -->
     <nav class="rail" id="rail" aria-label="Story progress">
       <i class="fill" id="railFill"></i>
       <a href="#c1" data-c="c1"><span>Today</span></a
@@ -38,10 +65,17 @@
       ><a href="#inquire" data-c="inquire"><span>Let's talk</span></a>
     </nav>
 
-    <!-- HERO: form on the left, story on the right -->
+    <!-- ===================== 1. HERO + QUICK FORM =====================
+         Inquiry form on the left; headline, "Get a Free Quote" button and
+         animated number counters on the right. The animated background and
+         curved bottom edge are decoration. -->
     <header class="hero" id="top">
       <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
       <div class="wrap hero-grid">
+        <!-- Quick inquiry form (top copy). Sends name, email, phone, subject
+             and message to the portal, with an invisible spam check. Fields
+             marked * are required. Keep it in sync with the main form in
+             section 8. -->
         <form
           class="inq"
           id="inquiryFormTop"
@@ -147,6 +181,7 @@
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
             ></a>
           </div>
+          <!-- Number counters that roll up like an odometer. -->
           <div class="stats gi">
             <div>
               <div class="od" data-od="P|500|M+"></div>
@@ -177,7 +212,8 @@
       </svg>
     </header>
 
-    <!-- CHAPTER 1 -->
+    <!-- ===================== 2. CHAPTER 1 — TODAY =====================
+         "Every family has a story": short intro text with a family photo. -->
     <section class="chap cream" id="c1">
       <div class="wrap split">
         <div data-reveal="left">
@@ -201,7 +237,11 @@
       </div>
     </section>
 
-    <!-- CHAPTER 2: "what if" cards (each worry flips to the product that answers it) -->
+    <!-- ===================== 3. CHAPTER 2 — LIFE HAPPENS =====================
+         A scrolling strip of "what if" questions, then four flip cards: the
+         front shows a worry, the back shows the product that answers it.
+         "Ask about this" scrolls to the main form with that product already
+         chosen as the subject. -->
     <section class="chap" id="c2">
       <div class="wrap">
         <div class="center" data-reveal="up">
@@ -213,6 +253,8 @@
           </p>
         </div>
       </div>
+      <!-- Scrolling "what if" strip. The list is repeated so the loop looks
+           seamless: edit every copy the same way. Decoration only. -->
       <div class="mq" aria-hidden="true">
         <div>
           <span>What if you get sick?</span><span>What if income stops?</span
@@ -378,7 +420,10 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: pinned horizontal scroll of the six solutions -->
+    <!-- ===================== 4. CHAPTER 3 — OUR INSURANCE SOLUTIONS =====================
+         Six product cards plus a "Want to know more?" card. On desktop the
+         section stays in place while the cards slide sideways as the
+         visitor scrolls. "Ask about this" works the same as in Chapter 2. -->
     <section class="cream" id="c3">
       <div class="hs" id="hs">
         <div class="hs-in">
@@ -495,7 +540,9 @@
       </div>
     </section>
 
-    <!-- CHAPTER 4: stacking cards -->
+    <!-- ===================== 5. CHAPTER 4 — PROTECTION, GROWTH & GUIDANCE =====================
+         Four service cards that stack on top of each other while scrolling.
+         "Learn more" scrolls to the main form with that service chosen. -->
     <section class="chap dark" id="c4">
       <div class="wrap">
         <div class="center" data-reveal="up">
@@ -575,7 +622,10 @@
       </div>
     </section>
 
-    <!-- CHAPTER 5: scroll story. The four reasons arrive one by one, then a shield covers them: "We've got you covered." -->
+    <!-- ===================== 6. CHAPTER 5 — WHY CHOOSE US =====================
+         Scroll story: the section stays in place while four reasons appear
+         one by one, then a shield covers them ("We've got you covered").
+         Edit the reasons' text directly here. -->
     <section class="cv" id="c5">
       <div class="cv-pin" id="cvPin">
         <div class="cv-in">
@@ -659,7 +709,10 @@
       </div>
     </section>
 
-    <!-- CHAPTER 6: one-tap situations -->
+    <!-- ===================== 7. CHAPTER 6 — NOT SURE WHERE TO START? =====================
+         Visitors tap the situation closest to theirs and a suggested product
+         appears below, with a button that scrolls to the main form. The
+         suggestion text lives in JS/prod-serv.js. -->
     <section class="chap cream" id="c6">
       <div class="wrap">
         <div class="center" data-reveal="up">
@@ -706,6 +759,7 @@
             Growing my savings
           </button>
         </div>
+        <!-- The suggestion appears here after a situation is tapped. -->
         <div id="rb" class="rb" aria-live="polite">
           <p class="hint6">
             <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Tap the
@@ -715,7 +769,12 @@
       </div>
     </section>
 
-    <!-- REACH OUT: the second (identical) form -->
+    <!-- ===================== 8. REACH OUT (MAIN FORM) =====================
+         The main inquiry form. Every "Get a Free Quote", "Ask about this"
+         and "Learn more" button on the page scrolls here. Same fields as the
+         quick form in the hero; keep the two in sync. The subject choices
+         should match the product names used on the page so they can be
+         pre-selected. The curved bottom edge is decoration. -->
     <section class="reach" id="inquire">
       <div class="wrap reach-grid">
         <div class="copy" data-reveal="left">
@@ -838,23 +897,35 @@
       </svg>
     </section>
 
+    <!-- ===================== FOOTER =====================
+         Simple footer for this page only (tagline and copyright). -->
     <footer>
       <b>TRUST | GROWTH | TOGETHER</b><br />&copy; 2026 The Mega Paragon. All
       Rights Reserved.
     </footer>
+    <!-- Floating "Get a Free Quote" button. Appears only when neither form
+         is on screen. -->
     <div class="sticky" id="sticky">
       <a class="btn" href="#inquire"
         >Get a Free Quote
         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
       ></a>
     </div>
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#top" aria-label="Back to top">
       <span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span>
       <span class="back-to-top-label">Back to top</span>
     </a>
+    <!-- ===================== SCRIPTS =====================
+         The version number at the end of each file name makes browsers load
+         the newest copy, so raise it whenever that file is changed. -->
+    <!-- Back-to-top button and remembering scroll position. -->
     <script src="JS/scroll-state.js"></script>
+    <!-- Meta (Facebook) visitor tracking for ads. -->
     <script src="JS/meta-pixel.js"></script>
+    <!-- Sends both inquiry forms to the portal and shows the result. -->
     <script src="JS/forms.js?v=hostinger-php-2"></script>
+    <!-- Outside libraries: animation tools and smooth scrolling. -->
     <script
       defer
       src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
@@ -863,6 +934,8 @@
       defer
       src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
     ></script>
+    <!-- This page: chapter animations, flip cards, counters, situation
+         picker, side progress bar and floating button. -->
     <script defer src="JS/prod-serv.js"></script>
   </body>
 </html>

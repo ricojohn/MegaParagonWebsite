@@ -1,117 +1,19 @@
-﻿// Home hero video elements used by the framed video card in home.html.
-const heroVideoFile = document.querySelector(".hero-video-file");
-const videoPlayPause = document.getElementById("videoPlayPause");
-const videoSoundToggle = document.getElementById("videoSoundToggle");
-const videoVolume = document.getElementById("videoVolume");
-const videoFullscreen = document.getElementById("videoFullscreen");
+﻿/* ==========================================================
+   HOME PAGE SCRIPT - loaded by home.html only
+   Makes the home page interactive. Parts, in order:
+     1. Hero: moving dots background, video pause/resume, slide carousel
+     2. "Our insurance solutions" product finder (tabs, phone dropdown)
+     3. "How it works" steps
+     4. Latest announcements: filter buttons, loading placeholders, card effects
+     5. Smooth scrolling, scroll animations and the back-to-top button
+   Works with: home.html (the sections), CSS/home.css (the look) and
+   JS/announcements.js (loads the announcement cards and banner).
+   Search "// ====" to jump between the parts.
+   ========================================================== */
 
-// Shows the branded fallback state when the hero video cannot load.
-if (heroVideoFile) {
-  heroVideoFile.addEventListener("error", () => {
-    heroVideoFile.closest(".hero-media").classList.add("video-unavailable");
-  });
-}
-
-// Controls play and pause state for the hero video.
-if (videoPlayPause && heroVideoFile) {
-  videoPlayPause.addEventListener("click", () => {
-    if (heroVideoFile.paused) {
-      heroVideoFile.play();
-      videoPlayPause.querySelector(".video-control-icon").innerHTML =
-        "&#10074;&#10074;";
-      videoPlayPause.setAttribute("aria-label", "Pause video");
-    } else {
-      heroVideoFile.pause();
-      videoPlayPause.querySelector(".video-control-icon").innerHTML = "&#9654;";
-      videoPlayPause.setAttribute("aria-label", "Play video");
-    }
-  });
-}
-
-// Toggles sound and updates the accessible label and speaker icon.
-if (videoSoundToggle && heroVideoFile) {
-  videoSoundToggle.addEventListener("click", () => {
-    heroVideoFile.muted = !heroVideoFile.muted;
-    const icon = videoSoundToggle.querySelector(".video-control-icon");
-    if (icon) {
-      icon.innerHTML = heroVideoFile.muted ? "&#128264;" : "&#128266;";
-    }
-    videoSoundToggle.setAttribute(
-      "aria-label",
-      heroVideoFile.muted ? "Turn sound on" : "Mute video",
-    );
-  });
-}
-
-// Starts the hero video muted after the page has had time to initialize.
-if (heroVideoFile) {
-  heroVideoFile.volume = 1;
-  heroVideoFile.muted = true;
-  window.setTimeout(() => {
-    heroVideoFile.play().catch(() => {
-      // Browsers may block playback until the user interacts with the page.
-    });
-  }, 1500);
-}
-
-// Connects the volume slider to the video volume and mute state.
-if (videoVolume && heroVideoFile) {
-  videoVolume.addEventListener("input", () => {
-    const volume = Number(videoVolume.value);
-    heroVideoFile.volume = volume;
-    heroVideoFile.muted = volume === 0;
-    if (videoSoundToggle) {
-      const icon = videoSoundToggle.querySelector(".video-control-icon");
-      if (icon) {
-        icon.innerHTML = heroVideoFile.muted ? "&#128264;" : "&#128266;";
-      }
-      videoSoundToggle.setAttribute(
-        "aria-label",
-        heroVideoFile.muted ? "Turn sound on" : "Mute video",
-      );
-    }
-  });
-}
-
-// Handles entering and exiting fullscreen for the framed hero video.
-if (videoFullscreen && heroVideoFile) {
-  const heroMedia = heroVideoFile.closest(".hero-media");
-
-  const updateFullscreenButton = () => {
-    const isFullscreen = document.fullscreenElement === heroMedia;
-    videoFullscreen.setAttribute(
-      "aria-label",
-      isFullscreen ? "Exit fullscreen" : "Enter fullscreen",
-    );
-    const icon = videoFullscreen.querySelector(".video-control-icon");
-    if (icon) {
-      icon.innerHTML = isFullscreen ? "&#x2715;" : "&#x26F6;";
-    }
-  };
-
-  // Opens fullscreen and requests landscape orientation when supported.
-  videoFullscreen.addEventListener("click", async () => {
-    if (document.fullscreenElement === heroMedia) {
-      await screen.orientation?.unlock?.();
-      await document.exitFullscreen();
-    } else {
-      await heroMedia.requestFullscreen();
-      if (window.matchMedia("(orientation: portrait)").matches) {
-        const orientationLock = screen.orientation?.lock?.("landscape");
-        await orientationLock?.catch(() => {
-          // Orientation locking is unavailable in some browsers and contexts.
-        });
-      }
-    }
-  });
-
-  // Keeps the button label and icon synchronized with browser fullscreen state.
-  document.addEventListener("fullscreenchange", updateFullscreenButton);
-}
-
-// ---------------------------------------------------------------------------
-// Hero and announcements enhancements (v2)
-// ---------------------------------------------------------------------------
+// ==========================================================
+// 1. HERO (top of home.html): moving dots, video, slide carousel
+// ==========================================================
 
 // Visitors who ask their device for reduced motion get a still page.
 const prefersReducedMotion = window.matchMedia(
@@ -190,6 +92,7 @@ function syncHeroVideoPlayback() {
   }
 }
 
+// Watches how much of the hero is on screen and pauses or resumes the video
 function observeYouTubeHero() {
   if (!heroYoutubePlayer || !("IntersectionObserver" in window)) return;
 
@@ -235,6 +138,7 @@ if (heroCarousel) {
     el.style.setProperty("--rd", `${Number(el.dataset.delay || 0) / 1000}s`);
   });
 
+  // Shows one slide, marks its dot, and only lets the video play on the first slide
   const showSlide = (index) => {
     currentSlide = (index + slides.length) % slides.length;
     if (track) {
@@ -253,6 +157,7 @@ if (heroCarousel) {
     syncHeroVideoPlayback();
   };
 
+  // Previous/next arrows and the dots under the carousel
   const previous = heroCarousel.querySelector(".hero-prev");
   const next = heroCarousel.querySelector(".hero-next");
   if (previous) {
@@ -293,6 +198,7 @@ if (heroCarousel) {
       }
     });
   };
+  // Re-checks the fit after resizing, after the page loads and after fonts arrive
   let fitFrame = 0;
   const scheduleFit = () => {
     cancelAnimationFrame(fitFrame);
@@ -305,6 +211,8 @@ if (heroCarousel) {
 }
 
 
+// Connects to the YouTube video in the hero once YouTube's script is ready
+// (the script is loaded at the bottom of home.html)
 function initializeYouTubeHero() {
   if (!heroYoutubeFrame || !window.YT || !window.YT.Player) return;
 
@@ -325,10 +233,16 @@ function initializeYouTubeHero() {
   });
 }
 
+// YouTube calls this when ready; the next line covers the case where it was already ready
 window.onYouTubeIframeAPIReady = initializeYouTubeHero;
 if (window.YT && window.YT.Player) initializeYouTubeHero();
 
+// ==========================================================
+// 2. "OUR INSURANCE SOLUTIONS" PRODUCT FINDER (home.html)
+// ==========================================================
 // Product finder: tabs switch the product details shown in the panel.
+// The six products. Each line: tab name, title, description, three bullet points.
+// To change the wording of a product, edit it here (it is not in home.html).
 const hpProducts = [
   ["Family", "Family Protection", "Comprehensive life insurance plans that provide financial security for your loved ones in case of unexpected events.", ["Life insurance built around your family", "Guided by a licensed advisor", "A safety net for daily expenses and long-term needs"]],
   ["Health", "Health Insurance", "Protect yourself and your family from unexpected medical expenses with comprehensive health plans.", ["Cover for unexpected medical expenses", "Plans for you and your family", "Clear guidance on your options"]],
@@ -337,6 +251,7 @@ const hpProducts = [
   ["Business", "Business Insurance", "Protect your business with specialized insurance solutions designed for Filipino entrepreneurs.", ["Solutions for entrepreneurs", "Protect what you have built", "Talk through your needs with an advisor"]],
   ["Savings", "Investment Plans", "Grow your wealth with investment-linked insurance plans that offer protection and potential returns.", ["Protection with potential returns", "Grow your wealth step by step", "Guidance on risk and goals"]],
 ];
+// Icon for each product, in the same order as the list above (Font Awesome names)
 const hpIcons = [
   "fa-people-roof",
   "fa-notes-medical",
@@ -345,6 +260,7 @@ const hpIcons = [
   "fa-briefcase",
   "fa-coins",
 ];
+// Picture for each product, in the same order (files in assets/home/solutions-section)
 const hpImages = [
   "assets/home/solutions-section/family.png",
   "assets/home/solutions-section/health.png",
@@ -353,6 +269,7 @@ const hpImages = [
   "assets/home/solutions-section/business.png",
   "assets/home/solutions-section/savings.png",
 ];
+// The product finder pieces in home.html: tab row, gold underline, product panel, phone dropdown
 const hpTabs = document.getElementById("hpTabs");
 const hpInd = document.getElementById("hpInd");
 const hpPanel = document.getElementById("hpPanel");
@@ -360,6 +277,7 @@ const hpSelect = document.getElementById("hpSelect");
 if (hpTabs && hpInd && hpPanel) {
   let activeProduct = 0;
 
+  // Slides the gold underline under the selected tab
   const moveIndicator = () => {
     const buttons = hpTabs.querySelectorAll("button");
     const button = buttons[activeProduct];
@@ -368,6 +286,8 @@ if (hpTabs && hpInd && hpPanel) {
     hpInd.style.width = `${button.offsetWidth}px`;
   };
 
+  // Shows one product: highlights its tab and builds the panel
+  // (icon, title, text, bullet points, two buttons and the picture)
   const renderProduct = (index) => {
     activeProduct = index;
     const [, title, text, points] = hpProducts[index];
@@ -396,6 +316,7 @@ if (hpTabs && hpInd && hpPanel) {
     });
     const actions = document.createElement("div");
     actions.className = "hp-btns";
+    // Both buttons lead to the Products page (prod-serv.html)
     const quote = document.createElement("a");
     quote.className = "hp-btn";
     quote.href = "prod-serv.html";
@@ -420,6 +341,7 @@ if (hpTabs && hpInd && hpPanel) {
     hpPanel.replaceChildren(panel);
   };
 
+  // Creates one tab (and one dropdown option for phones) per product
   hpProducts.forEach(([name], index) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -441,16 +363,22 @@ if (hpTabs && hpInd && hpPanel) {
       renderProduct(Number(event.target.value)),
     );
   }
+  // Start on the first product and keep the underline in place on resize
   renderProduct(0);
   window.addEventListener("resize", moveIndicator);
 }
 
+// ==========================================================
+// 3. "HOW IT WORKS" STEPS (home.html)
+// ==========================================================
 // How it works: tapping a step shows its details in the panel below.
 const hpJr = document.getElementById("hpJr");
 if (hpJr) {
   const hpTabs = [...hpJr.querySelectorAll(".hp-js")];
   const hpPanels = [...document.querySelectorAll(".hp-jp")];
+  // Shows one step's details, hides the others and replays the fade-in
   const showHpStep = (index) => {
+    // Click a step, or use the left/right arrow keys to move between steps
     hpTabs.forEach((tab, i) => {
       const active = i === index;
       tab.classList.toggle("on", active);
@@ -479,12 +407,17 @@ if (hpJr) {
   });
 }
 
+// ==========================================================
+// 4. LATEST ANNOUNCEMENTS (home.html)
+// ==========================================================
+// The cards and the banner themselves are created by JS/announcements.js.
 // Announcement filter chips, built from the categories of the live cards.
 const newsFilters = document.getElementById("newsFilters");
 const filterGrid = document.querySelector(".news-grid");
 if (filterGrid && newsFilters) {
   let activeNewsFilter = "all";
 
+  // Hides the cards that do not match the chosen filter button
   const applyNewsFilter = () => {
     filterGrid.querySelectorAll(".news-card").forEach((card) => {
       card.hidden =
@@ -498,6 +431,7 @@ if (filterGrid && newsFilters) {
     });
   };
 
+  // Builds the buttons: "All" plus one per category. Hidden if there are fewer than two categories.
   const buildNewsFilters = () => {
     const labels = new Map();
     filterGrid.querySelectorAll(".news-card").forEach((card) => {
@@ -538,10 +472,11 @@ if (filterGrid && newsFilters) {
     applyNewsFilter();
   };
 
+  // Rebuilds the buttons whenever announcements.js adds the cards
   new MutationObserver(buildNewsFilters).observe(filterGrid, { childList: true });
 }
 
-// Gentle magnetic pull on the hero buttons for mouse users.
+// Gentle magnetic pull on the hero buttons for mouse users (belongs to the hero, part 1).
 if (
   !prefersReducedMotion &&
   window.matchMedia("(hover: hover) and (pointer: fine)").matches
@@ -567,6 +502,7 @@ if (newsGrid) {
   newsGrid.classList.add("js-reveal");
   const revealed = new WeakSet();
 
+  // Fades each card in the first time it scrolls into view
   const cardObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -579,6 +515,7 @@ if (newsGrid) {
     { threshold: 0.15 },
   );
 
+  // Runs whenever cards are added: removes the grey placeholders and sets up the fade-in
   const syncNewsCards = () => {
     const cards = [...newsGrid.querySelectorAll(".news-card")];
     if (cards.length) {
@@ -619,9 +556,10 @@ if (newsGrid) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Smooth scrolling and scroll reveal
-// ---------------------------------------------------------------------------
+// ==========================================================
+// 5. SMOOTH SCROLLING, SCROLL ANIMATIONS AND BACK-TO-TOP
+// (Lenis smooth scrolling is loaded at the bottom of home.html)
+// ==========================================================
 
 // Smooth, gliding mouse-wheel scrolling (Lenis). Set to false for normal
 // scrolling. It is skipped for touch devices and for visitors who ask for
@@ -629,6 +567,7 @@ if (newsGrid) {
 const SMOOTH_SCROLL = true;
 let smoothScroller = null;
 
+// Turns smooth scrolling on (once, and only for mouse users who allow motion)
 function startSmoothScroll() {
   if (
     smoothScroller ||
@@ -645,13 +584,6 @@ function startSmoothScroll() {
     window.requestAnimationFrame(frame);
   };
   window.requestAnimationFrame(frame);
-}
-
-function stopSmoothScroll() {
-  if (smoothScroller) {
-    smoothScroller.destroy();
-    smoothScroller = null;
-  }
 }
 
 if (SMOOTH_SCROLL) {
@@ -691,14 +623,6 @@ if (SMOOTH_SCROLL) {
   }
 }
 
-// Optional hook so the smooth scroll can be switched on or off from the page
-// (used by the preview toggle). Safe to delete.
-window.megaParagonSmoothScroll = {
-  start: startSmoothScroll,
-  stop: stopSmoothScroll,
-  isActive: () => Boolean(smoothScroller),
-};
-
 // Scroll reveal: elements with data-reveal fade and rise in as they scroll
 // into view. Once shown, the attribute is removed so the element's own hover
 // and transition styles take over again.
@@ -728,7 +652,8 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
 }
 
 // Reveals the shared Font Awesome back-to-top control after the visitor
-// scrolls beyond the opening hero area.
+// scrolls beyond the opening hero area. (JS/scroll-state.js also handles this
+// button on every page; this part only controls when it appears on home.html.)
 const backToTop = document.querySelector(".back-to-top");
 if (backToTop) {
   const updateBackToTopVisibility = () => {

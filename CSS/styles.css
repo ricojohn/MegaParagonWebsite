@@ -1,3 +1,16 @@
+/* ==========================================================
+   SHARED STYLES — loaded by every page
+   Colors (design tokens), page defaults, back-to-top button, form messages,
+   site header and navigation, headings and buttons, footer, mobile layout
+   and smooth scrolling. Page-specific styles live in CSS/<page>.css and
+   CSS/areas/.
+   Careful: a change here affects every page that uses it (for example the
+   header, footer and buttons), so check each page after editing.
+   ========================================================== */
+
+/* ==========================================================
+   DESIGN TOKENS AND PAGE DEFAULTS — colors and base styles for every page
+   ========================================================== */
 /* Shared typography: Roboto weights are loaded by each page's HTML. */
 
 /* Shared design tokens: colors and gradients reused by the header, buttons,
@@ -75,6 +88,9 @@ body {
   line-height: 1.5;
   overflow-x: hidden;
 }
+/* ==========================================================
+   BACK-TO-TOP BUTTON — floating button on every page
+   ========================================================== */
 /* Back-to-top control: the floating button shown on the main content pages.
    JavaScript adds .is-visible after the visitor scrolls. */
 .back-to-top {
@@ -154,6 +170,10 @@ body.modal-open .site-header {
   filter: blur(10px);
 }
 
+/* ==========================================================
+   FORM MESSAGES — result pop-up after sending the forms
+   on join.html and prod-serv.html
+   ========================================================== */
 /* Shared form feedback: confirms successful submissions and explains errors
    without moving the page or replacing the form. */
 .form-toast {
@@ -208,6 +228,9 @@ body.modal-open .site-header {
   color: #fff;
 }
 
+/* ==========================================================
+   SITE HEADER AND NAVIGATION — top bar on home, about and contact pages
+   ========================================================== */
 a {
   /* Removes browser link decoration so component styles define link appearance. */
   color: inherit;
@@ -509,6 +532,9 @@ a {
   color: white;
 }
 
+/* ==========================================================
+   SHARED CONTENT — headings, highlighted text and buttons
+   ========================================================== */
 /* Shared content styles: affects headings, highlighted <em> text, call-to-action
    buttons, page content spacing, intro copy, and numbered information grids. */
 h1,
@@ -571,6 +597,9 @@ em {
   font-size: 1.25rem;
   line-height: 1.4;
 }
+/* ==========================================================
+   FOOTER — shared footer on home, about, contact and announcements pages
+   ========================================================== */
 /* Site footer: controls the footer brand/commitment, category links, partner
    logos, social icons, and the privacy/terms bottom row on every main page. */
 .site-footer {
@@ -630,6 +659,7 @@ em {
   position: relative;
   z-index: 1;
 }
+/* ≤1000px: footer link columns on the home page */
 @media (max-width: 1000px) {
   .home-page .site-footer .footer-categories,
   .profile-nav-page .site-footer .footer-categories,
@@ -824,6 +854,9 @@ em {
   letter-spacing: 0.1em;
   font-weight: 600;
 }
+/* ==========================================================
+   PAGE LINKS DROPDOWN — About / Products / Join / Contact menu in the header
+   ========================================================== */
 /* About dropdown: desktop hover behavior and link styling for the navigation
    menu used on home, about, contact, join, and product/profile pages. */
 .nav-dropdown {
@@ -926,6 +959,9 @@ em {
   color: var(--navy) !important;
   padding-left: 24px !important;
 }
+/* ==========================================================
+   SCREEN-SIZE ADJUSTMENTS — header, menu and footer on phones
+   ========================================================== */
 /* Mobile layout (760px and below): stacks the footer, resizes the header/logo,
    changes navigation links to full-width rows, and makes the About menu fit
    within the viewport. */
@@ -1056,6 +1092,7 @@ em {
   }
 }
 
+/* Phones held sideways: shorter header and menu */
 @media (max-width: 760px) and (orientation: landscape) {
   /* Landscape phones: reduce navigation dimensions so the header does not
      consume the limited vertical space. */
@@ -1120,6 +1157,7 @@ em {
   }
 }
 
+/* Short landscape screens: compact home header */
 @media (orientation: landscape) and (max-height: 600px) {
   /* Short landscape screens: apply the compact home header rules even when
      the device width is larger than the phone breakpoint. */
@@ -1153,6 +1191,9 @@ em {
   }
 }
 
+/* ==========================================================
+   SMOOTH SCROLLING — Lenis library rules used on every page
+   ========================================================== */
 /* Smooth scrolling (Lenis): stops the browser's own smooth scrolling from
    fighting the library, and keeps modals scrollable. */
 html.lenis,

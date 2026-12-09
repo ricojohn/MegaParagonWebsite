@@ -1,4 +1,38 @@
 <!doctype html>
+<!--
+  PARAGON IRON EAGLES THE MAXIMIZER — AREA PAGE (team directory / organization chart)
+  Area Manager: Jobeth Ibo Cortez
+
+  Visitors pick a branch, then a unit team, then see its agents. All people
+  are written directly in this file. Agent counts update automatically.
+
+  DIRECTORY (search "BRANCH 1", a team name or a person's name to jump there):
+    BRANCH 0: Invictus Dei Branch — Branch Manager Mary Jean Marmol Piloneo
+        Unit team: Legacy Builder Team — Unit Manager Roda Arcilla Cortez (7 agents)
+        Unit team: Rising Alliance Team — Unit Manager Joezyl Cortez Badilla (3 agents)
+    BRANCH 1: Quantum Maximizer Branch — Branch Manager Noemi Dimabayao
+        Direct agents: 2
+        Unit team: Blessed Alliance Team — Unit Manager Zaldy Rances Cervas (6 agents)
+        Unit team: Lumina Team — Unit Manager Cain Shecka Illanza Navida (3 agents)
+        Unit team: Paragon Pinnacle Protector Team — Unit Manager Mildred Sollestre Arellano (2 agents)
+
+  MISSING ITEMS — search "TO ADD" or "TEMPLATE START" in this file:
+    People without a photo: 0
+    Banners still using the placeholder picture: 8
+      - Quantum Maximizer Branch
+      - Blessed Alliance Team
+      - Lumina Team
+      - Paragon Pinnacle Protector Team
+    Empty teams / branches: 0
+  Each one has ready-made code in a comment: add the file or details, then
+  remove the comment marks as described next to it.
+
+  Photos: assets/areas/iem/ (one folder per branch, a sub-folder per
+  unit team, and an "agents" folder for agent photos).
+  Banners: assets/areas/iem/banners/
+  Styles: CSS/styles.css and CSS/areas/paragon-iem.css. Behavior: JS/paragon-iem.js
+  This page has 3 sister area pages built the same way.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -22,6 +56,8 @@
 
   <!-- Main content of the Paragon Iron Eagles the Maximizer hierarchy page -->
   <body>
+    <!-- Floating "Back" button: goes back one level in the team explorer
+         (agents → unit teams → branches → top of page). -->
     <button
       class="page-back-btn"
       id="pageBack"
@@ -33,6 +69,10 @@
       ><span>Back</span>
     </button>
 
+    <!-- ===================== AREA MANAGER: JOBETH IBO CORTEZ =====================
+         Top of the page: area title, the Area Manager's photo, short bio and
+         highlights, then the full credentials list.
+         Edit the text directly here. -->
     <section
       class="hero-shell"
       id="leadership"
@@ -82,6 +122,7 @@
           ></a>
         </div>
       </div>
+      <!-- Jobeth Ibo Cortez — credentials (experience, education, awards). -->
       <div class="hero-credentials">
         <div class="credential-title">
           <div>
@@ -122,6 +163,11 @@
       ></a>
     </section>
 
+    <!-- ===================== TEAM EXPLORER =====================
+         Visitors pick a branch, then a unit team, then see its agents.
+         Only one level is shown at a time; the rest stays hidden until clicked.
+         Below: the branch cards, then one "BRANCH" block per branch.
+         Search "BRANCH" or a person's name to jump to them. -->
     <div class="directory-wrap" id="team-explorer">
       <div class="wrap">
         <div class="directory-heading">
@@ -131,11 +177,17 @@
           <h2>Explore Our Branch Teams</h2>
           <p>Discover the leaders and people behind each branch.</p>
         </div>
+        <!-- Breadcrumb trail (Area / Branch / Team), filled in automatically. -->
         <nav
           class="breadcrumbs"
           id="crumbs"
           aria-label="Team explorer breadcrumb"
         ></nav>
+        <!-- Branch cards: one per branch. The order must match the BRANCH blocks below
+             (first card = BRANCH 0, second = BRANCH 1, ...).
+               BRANCH 0: Invictus Dei Branch — Branch Manager Mary Jean Marmol Piloneo
+               BRANCH 1: Quantum Maximizer Branch — Branch Manager Noemi Dimabayao
+        -->
         <div id="branchTiles">
           <div class="section-title" data-reveal>
             <div>
@@ -144,6 +196,7 @@
             </div>
           </div>
           <div class="branch-grid">
+            <!-- Branch card 0: Invictus Dei Branch -->
             <button
               class="branch-banner-card"
               data-branch="0"
@@ -161,6 +214,7 @@
                 <div><h3>Invictus Dei Branch</h3></div>
               </div>
             </button>
+            <!-- Branch card 1: Quantum Maximizer Branch -->
             <button
               class="branch-banner-card"
               data-branch="1"
@@ -173,6 +227,10 @@
                   src="assets/areas/iem/banners/iem-placeholder.webp"
                   alt="Quantum Maximizer Branch placeholder branch artwork"
                 />
+                <!-- TO ADD banner (Quantum Maximizer Branch): save the real banner as
+                     assets/areas/iem/banners/quantum-maximizer-branch.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/iem/banners/quantum-maximizer-branch.webp" alt="Quantum Maximizer Branch branch artwork" /> -->
               </div>
               <div class="branch-banner-caption">
                 <div><h3>Quantum Maximizer Branch</h3></div>
@@ -181,7 +239,15 @@
           </div>
         </div>
         <div>
-          <!-- Branch 0: Invictus Dei Branch -->
+
+          <!-- ======================= BRANCH 0: INVICTUS DEI BRANCH =======================
+               Branch Manager: Mary Jean Marmol Piloneo
+               Unit teams (2):
+                 - Legacy Builder Team — Unit Manager Roda Arcilla Cortez (7 agents)
+                 - Rising Alliance Team — Unit Manager Joezyl Cortez Badilla (3 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -215,6 +281,7 @@
               />
             </div>
           </div>
+          <!-- Invictus Dei Branch — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="0"
@@ -228,6 +295,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Legacy Builder Team -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -245,6 +313,7 @@
                   <div><h3>Legacy Builder Team</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Rising Alliance Team -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -264,6 +333,7 @@
               </button>
             </div>
           </div>
+          <!-- Invictus Dei Branch — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="0"
@@ -295,6 +365,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: LEGACY BUILDER TEAM (Branch 0: Invictus Dei Branch) -----------
+               Unit Manager: Roda Arcilla Cortez -->
           <div class="team-shell" data-unit-team="u0-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -323,6 +396,12 @@
               </div>
             </div>
           </div>
+          <!-- Legacy Builder Team — agents.
+               Agents (7): Anna Jane Marmol Piloneo,
+                           Jean Villareal Reginaldo, Leizyl Jimenez Bolo,
+                           Mary Lyne Sacueza Llamera, Meden Cerillo Cortez,
+                           Samantha Marmol Baesa, Vicelina Orciga Ramos
+          -->
           <section class="agents-section" data-unit-agents="u0-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -331,6 +410,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Anna Jane Marmol Piloneo -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -342,6 +422,7 @@
                     alt="" /></span
                 ><strong>Anna Jane Marmol Piloneo</strong><small>AGENT</small>
               </article>
+              <!-- Jean Villareal Reginaldo -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -353,6 +434,7 @@
                     alt="" /></span
                 ><strong>Jean Villareal Reginaldo</strong><small>AGENT</small>
               </article>
+              <!-- Leizyl Jimenez Bolo -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Leizyl Jimenez Bolo"
                   ><span>LB</span
@@ -362,6 +444,7 @@
                     alt="" /></span
                 ><strong>Leizyl Jimenez Bolo</strong><small>AGENT</small>
               </article>
+              <!-- Mary Lyne Sacueza Llamera -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -373,6 +456,7 @@
                     alt="" /></span
                 ><strong>Mary Lyne Sacueza Llamera</strong><small>AGENT</small>
               </article>
+              <!-- Meden Cerillo Cortez -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Meden Cerillo Cortez"
                   ><span>MC</span
@@ -382,6 +466,7 @@
                     alt="" /></span
                 ><strong>Meden Cerillo Cortez</strong><small>AGENT</small>
               </article>
+              <!-- Samantha Marmol Baesa -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Samantha Marmol Baesa"
                   ><span>SB</span
@@ -391,6 +476,7 @@
                     alt="" /></span
                 ><strong>Samantha Marmol Baesa</strong><small>AGENT</small>
               </article>
+              <!-- Vicelina Orciga Ramos -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Vicelina Orciga Ramos"
                   ><span>VR</span
@@ -402,6 +488,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: RISING ALLIANCE TEAM (Branch 0: Invictus Dei Branch) -----------
+               Unit Manager: Joezyl Cortez Badilla -->
           <div class="team-shell" data-unit-team="u0-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -430,6 +519,10 @@
               </div>
             </div>
           </div>
+          <!-- Rising Alliance Team — agents.
+               Agents (3): Nina Libreja Paballa, Rachel Ibo Hermogeno,
+                           Rusel De Lima Galicia
+          -->
           <section class="agents-section" data-unit-agents="u0-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -438,6 +531,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Agent -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -450,6 +544,7 @@
                 ><strong>Christian Penetrante Badilla</strong
                 ><small>AGENT</small>
               </article>
+              <!-- Agent -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -462,6 +557,7 @@
                 ><strong>Jay Han Louie's Abel Villaflor</strong
                 ><small>AGENT</small>
               </article>
+              <!-- Nina Libreja Paballa -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Nina Libreja Paballa"
                   ><span>NP</span
@@ -471,6 +567,7 @@
                     alt="" /></span
                 ><strong>Nina Libreja Paballa</strong><small>AGENT</small>
               </article>
+              <!-- Rachel Ibo Hermogeno -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Rachel Ibo Hermogeno"
                   ><span>RH</span
@@ -480,6 +577,7 @@
                     alt="" /></span
                 ><strong>Rachel Ibo Hermogeno</strong><small>AGENT</small>
               </article>
+              <!-- Rusel De Lima Galicia -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Rusel De Lima Galicia"
                   ><span>RG</span
@@ -492,7 +590,16 @@
             </div>
           </section>
 
-          <!-- Branch 1: Quantum Maximizer Branch -->
+          <!-- ======================= BRANCH 1: QUANTUM MAXIMIZER BRANCH =======================
+               Branch Manager: Noemi Dimabayao
+               Direct agents (2): Erma Dichoso Escuro, Joan Vargas Bosquillos
+               Unit teams (3):
+                 - Blessed Alliance Team — Unit Manager Zaldy Rances Cervas (6 agents)
+                 - Lumina Team — Unit Manager Cain Shecka Illanza Navida (3 agents)
+                 - Paragon Pinnacle Protector Team — Unit Manager Mildred Sollestre Arellano (2 agents)
+               Note: the "Unit Managers" number in this card is typed by hand;
+               the agent counts update automatically.
+          -->
           <div
             class="identity editorial"
             data-reveal
@@ -524,14 +631,22 @@
                 src="assets/areas/iem/banners/iem-placeholder.webp"
                 alt="Branch banner artwork"
               />
+              <!-- TO ADD banner (Quantum Maximizer Branch): save the real banner as
+                   assets/areas/iem/banners/quantum-maximizer-branch.webp
+                   then delete the placeholder image above and uncomment the line below. -->
+              <!-- <img loading="lazy" src="assets/areas/iem/banners/quantum-maximizer-branch.webp" alt="Branch banner artwork" /> -->
             </div>
           </div>
+          <!-- Quantum Maximizer Branch — unit team cards (click one to open that team). -->
           <div
             data-branch-part="units"
             data-branch-key="1"
             data-step="units"
             hidden
           >
+            <!-- Quantum Maximizer Branch — direct agents (report to Branch Manager Noemi Dimabayao).
+                 Agents (2): Erma Dichoso Escuro, Joan Vargas Bosquillos
+            -->
             <section class="agents-section">
               <div class="section-title" data-reveal>
                 <div>
@@ -540,6 +655,7 @@
                 </div>
               </div>
               <div class="agents" data-direct-agents="1">
+                <!-- Erma Dichoso Escuro -->
                 <article class="agent" data-reveal>
                   <span class="portrait large" aria-label="Erma Dichoso Escuro"
                     ><span>ED</span
@@ -549,6 +665,7 @@
                       alt="" /></span
                   ><strong>Erma Dichoso Escuro</strong><small>AGENT</small>
                 </article>
+                <!-- Joan Vargas Bosquillos -->
                 <article class="agent" data-reveal>
                   <span
                     class="portrait large"
@@ -569,6 +686,7 @@
               </div>
             </div>
             <div class="unit-banner-grid">
+              <!-- Unit team card: Blessed Alliance Team -->
               <button
                 class="unit-banner-card"
                 data-unit="0"
@@ -581,11 +699,16 @@
                     src="assets/areas/iem/banners/iem-placeholder.webp"
                     alt="Blessed Alliance Team placeholder banner artwork"
                   />
+                  <!-- TO ADD banner (Blessed Alliance Team): save the real banner as
+                       assets/areas/iem/banners/blessed-alliance-team.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/iem/banners/blessed-alliance-team.webp" alt="Blessed Alliance Team banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Blessed Alliance Team</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Lumina Team -->
               <button
                 class="unit-banner-card"
                 data-unit="1"
@@ -598,11 +721,16 @@
                     src="assets/areas/iem/banners/iem-placeholder.webp"
                     alt="Lumina Team placeholder banner artwork"
                   />
+                  <!-- TO ADD banner (Lumina Team): save the real banner as
+                       assets/areas/iem/banners/lumina-team.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/iem/banners/lumina-team.webp" alt="Lumina Team banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Lumina Team</h3></div>
                 </div>
               </button>
+              <!-- Unit team card: Paragon Pinnacle Protector Team -->
               <button
                 class="unit-banner-card"
                 data-unit="2"
@@ -615,6 +743,10 @@
                     src="assets/areas/iem/banners/iem-placeholder.webp"
                     alt="Paragon Pinnacle Protector Team placeholder banner artwork"
                   />
+                  <!-- TO ADD banner (Paragon Pinnacle Protector Team): save the real banner as
+                       assets/areas/iem/banners/paragon-pinnacle-protector-team.webp
+                       then delete the placeholder image above and uncomment the line below. -->
+                  <!-- <img loading="lazy" src="assets/areas/iem/banners/paragon-pinnacle-protector-team.webp" alt="Paragon Pinnacle Protector Team banner artwork" /> -->
                 </div>
                 <div class="unit-banner-caption">
                   <div><h3>Paragon Pinnacle Protector Team</h3></div>
@@ -622,6 +754,7 @@
               </button>
             </div>
           </div>
+          <!-- Quantum Maximizer Branch — team switcher buttons (jump between this branch's unit teams). -->
           <div
             data-branch-part="agents"
             data-branch-key="1"
@@ -659,6 +792,9 @@
               </button>
             </div>
           </div>
+
+          <!-- ----------- UNIT TEAM: BLESSED ALLIANCE TEAM (Branch 1: Quantum Maximizer Branch) -----------
+               Unit Manager: Zaldy Rances Cervas -->
           <div class="team-shell" data-unit-team="u1-0" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -684,9 +820,18 @@
                   src="assets/areas/iem/banners/iem-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Blessed Alliance Team): save the real banner as
+                     assets/areas/iem/banners/blessed-alliance-team.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/iem/banners/blessed-alliance-team.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Blessed Alliance Team — agents.
+               Agents (6): Zyra Berina Cervas, Jona Ladiao Deniña,
+                           Errol Rodulfo Bufete, Emily Puso Alteza,
+                           Annalyn Nacario Talaguit, Anita Parpan Borja
+          -->
           <section class="agents-section" data-unit-agents="u1-0" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -695,6 +840,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Zyra Berina Cervas -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Zyra Berina Cervas"
                   ><span>ZC</span
@@ -704,6 +850,7 @@
                     alt="" /></span
                 ><strong>Zyra Berina Cervas</strong><small>AGENT</small>
               </article>
+              <!-- Jona Ladiao Deniña -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jona Ladiao Deniña"
                   ><span>JD</span
@@ -713,6 +860,7 @@
                     alt="" /></span
                 ><strong>Jona Ladiao Deniña</strong><small>AGENT</small>
               </article>
+              <!-- Errol Rodulfo Bufete -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Errol Rodulfo Bufete"
                   ><span>EB</span
@@ -722,6 +870,7 @@
                     alt="" /></span
                 ><strong>Errol Rodulfo Bufete</strong><small>AGENT</small>
               </article>
+              <!-- Emily Puso Alteza -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Emily Puso Alteza"
                   ><span>EA</span
@@ -731,6 +880,7 @@
                     alt="" /></span
                 ><strong>Emily Puso Alteza</strong><small>AGENT</small>
               </article>
+              <!-- Annalyn Nacario Talaguit -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -742,6 +892,7 @@
                     alt="" /></span
                 ><strong>Annalyn Nacario Talaguit</strong><small>AGENT</small>
               </article>
+              <!-- Anita Parpan Borja -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Anita Parpan Borja"
                   ><span>AB</span
@@ -753,6 +904,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: LUMINA TEAM (Branch 1: Quantum Maximizer Branch) -----------
+               Unit Manager: Cain Shecka Illanza Navida -->
           <div class="team-shell" data-unit-team="u1-1" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -780,9 +934,17 @@
                   src="assets/areas/iem/banners/iem-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Lumina Team): save the real banner as
+                     assets/areas/iem/banners/lumina-team.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/iem/banners/lumina-team.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Lumina Team — agents.
+               Agents (3): Jay Mabulak Corong, Mary Ann Hernandez Hosana,
+                           Sheryl Salem Lagdaan
+          -->
           <section class="agents-section" data-unit-agents="u1-1" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -791,6 +953,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Agent -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -803,6 +966,7 @@
                 ><strong>Catherine Joy Bebonia Breis</strong
                 ><small>AGENT</small>
               </article>
+              <!-- Jay Mabulak Corong -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Jay Mabulak Corong"
                   ><span>JC</span
@@ -812,6 +976,7 @@
                     alt="" /></span
                 ><strong>Jay Mabulak Corong</strong><small>AGENT</small>
               </article>
+              <!-- Agent -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -824,6 +989,7 @@
                 ><strong>Jessica Jane Gorgonia Salcedo</strong
                 ><small>AGENT</small>
               </article>
+              <!-- Mary Ann Hernandez Hosana -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -835,6 +1001,7 @@
                     alt="" /></span
                 ><strong>Mary Ann Hernandez Hosana</strong><small>AGENT</small>
               </article>
+              <!-- Sheryl Salem Lagdaan -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Sheryl Salem Lagdaan"
                   ><span>SL</span
@@ -846,6 +1013,9 @@
               </article>
             </div>
           </section>
+
+          <!-- ----------- UNIT TEAM: PARAGON PINNACLE PROTECTOR TEAM (Branch 1: Quantum Maximizer Branch) -----------
+               Unit Manager: Mildred Sollestre Arellano -->
           <div class="team-shell" data-unit-team="u1-2" hidden>
             <div class="team-card editorial" data-reveal>
               <div class="profile">
@@ -873,9 +1043,16 @@
                   src="assets/areas/iem/banners/iem-placeholder.webp"
                   alt="Unit team banner artwork"
                 />
+                <!-- TO ADD banner (Paragon Pinnacle Protector Team): save the real banner as
+                     assets/areas/iem/banners/paragon-pinnacle-protector-team.webp
+                     then delete the placeholder image above and uncomment the line below. -->
+                <!-- <img loading="lazy" src="assets/areas/iem/banners/paragon-pinnacle-protector-team.webp" alt="Unit team banner artwork" /> -->
               </div>
             </div>
           </div>
+          <!-- Paragon Pinnacle Protector Team — agents.
+               Agents (2): Ainee Rose Jarata Domado, Edelito Sernal Paat
+          -->
           <section class="agents-section" data-unit-agents="u1-2" hidden>
             <div class="section-title" data-reveal>
               <div>
@@ -886,6 +1063,7 @@
               </div>
             </div>
             <div class="agents">
+              <!-- Ainee Rose Jarata Domado -->
               <article class="agent" data-reveal>
                 <span
                   class="portrait large"
@@ -897,6 +1075,7 @@
                     alt="" /></span
                 ><strong>Ainee Rose Jarata Domado</strong><small>AGENT</small>
               </article>
+              <!-- Edelito Sernal Paat -->
               <article class="agent" data-reveal>
                 <span class="portrait large" aria-label="Edelito Sernal Paat"
                   ><span>EP</span
@@ -911,15 +1090,19 @@
         </div>
       </div>
     </div>
+    <!-- Footer strip with the area name. -->
     <div class="footer-accent">
       <span
         ><strong>PARAGON IRON EAGLES THE MAXIMIZER</strong> &nbsp;&middot;&nbsp;
         Organization Structure</span
       ><span>THE MEGA PARAGON</span>
     </div>
+    <!-- Scripts: smooth scrolling (outside library), back-to-top + scroll memory,
+         and this page's team explorer (JS/paragon-iem.js). -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="JS/scroll-state.js"></script>
     <script src="JS/paragon-iem.js?v=3.2"></script>
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#" aria-label="Back to top"
       ><span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span
       ><span class="back-to-top-label">Back to top</span></a

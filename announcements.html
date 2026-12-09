@@ -1,6 +1,19 @@
 <!doctype html>
+<!--
+  ANNOUNCEMENTS PAGE — the full list of company news, events and updates.
+  Note: this page has no top navigation bar, only a "Home" link at the top.
+  Sections, top to bottom:
+    1. Hero (page title)
+    2. Announcement list (search, filters and cards)
+    3. Announcement pop-up
+    -  Footer + back-to-top (shared on every page)
+  Search for "=====" to jump between sections.
+  Styles: CSS/styles.css (shared) and CSS/announcements.css (this page).
+  Behavior: JS/announcements.js (this page) and the shared scripts at the bottom.
+-->
 <html lang="en">
   <head>
+    <!-- Page settings, title, description, fonts, styles and icons. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -26,6 +39,9 @@
   </head>
   <body class="announcements-page">
     <main>
+      <!-- ===================== 1. HERO =====================
+           Page title and intro, with a small "Home / Announcements" trail
+           at the top to go back to the home page. -->
       <section class="announcements-hero">
         <div class="announcements-hero-inner">
           <nav class="announcements-crumb" aria-label="Breadcrumb">
@@ -40,8 +56,14 @@
           </p>
         </div>
       </section>
+      <!-- ===================== 2. ANNOUNCEMENT LIST =====================
+           All news, loaded automatically from the portal. Nothing here is
+           typed in by hand: to post news, publish it in the portal.
+           Visitors can search and filter by category, month and year. -->
       <section class="announcements-list-section dotwrap">
         <div class="announcements-section-inner">
+          <!-- Search box and filter dropdowns. The dropdown choices are
+               filled in automatically from the news that is loaded. -->
           <div class="announcements-toolbar">
             <div class="announcements-search">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -153,21 +175,27 @@
               </div>
             </div>
           </div>
+          <!-- Quick category buttons, created automatically from the news. -->
           <div
             class="announcements-cats"
             id="announcementsCats"
             role="group"
             aria-label="Quick categories"
           ></div>
+          <!-- News cards appear here. Clicking one opens the pop-up. -->
           <div class="announcements-grid" id="announcementsGrid"></div>
+          <!-- Message shown when nothing matches the search or filters. -->
           <p class="announcements-empty" id="announcementsEmpty" hidden>
             No announcements match your search or filters.
           </p>
         </div>
       </section>
     </main>
-    <!-- Native dialog: showModal() moves focus inside, keeps Tab inside,
-         closes on Escape and makes the page behind it inert. -->
+    <!-- ===================== 3. ANNOUNCEMENT POP-UP =====================
+         Hidden until a visitor clicks a news card. It then opens on top of
+         the page showing that announcement in full (close button, category,
+         date, title and text). It is filled in automatically, so it looks
+         empty here. -->
     <dialog
       class="announcement-modal"
       id="announcementModal"
@@ -188,6 +216,9 @@
         <p id="announcementModalBody"></p>
       </article>
     </dialog>
+    <!-- ===================== FOOTER =====================
+         Logo, social media links, page links, partner logo and legal links.
+         It is copied on every page, so any change must be made on all pages. -->
     <footer class="site-footer">
       <div class="footer-content">
         <div class="footer-section footer-brand">
@@ -250,9 +281,16 @@
         <a class="footer-terms" href="#">Terms of Service</a>
       </div>
     </footer>
+    <!-- ===================== SCRIPTS =====================
+         The version number at the end of each file name makes browsers load
+         the newest copy, so raise it whenever that file is changed. -->
+    <!-- Back-to-top button and remembering scroll position. -->
     <script src="JS/scroll-state.js?v=3.2"></script>
+    <!-- This page: loads the news, search, filters and the pop-up. -->
     <script src="JS/announcements.js?v=hostinger-php-3.3"></script>
+    <!-- Outside library for smooth scrolling. -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#" aria-label="Back to top"
       ><span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span
       ><span class="back-to-top-label">Back to top</span></a

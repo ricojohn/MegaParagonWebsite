@@ -1,5 +1,30 @@
+/* ==========================================================
+   PARAGON IRON EAGLES THE MAXIMIZER - TEAM EXPLORER SCRIPT - loaded by paragon-iem.html only
+   Runs the org chart on this page in three steps:
+     1. Branches: the branch cards
+     2. Units: the chosen branch's managers and its unit teams
+     3. Agents: the chosen unit team's Unit Manager and agents
+   It also builds the breadcrumb trail (Area > Branch > Unit team), works out the
+   agent counts, shows initials when a photo file is missing, and runs the
+   floating Back button.
+   Adding a person or team only needs HTML changes in paragon-iem.html;
+   the counts update by themselves.
+   This file is almost identical to the other three area scripts (paragon-ascent.js,
+   paragon-central.js, paragon-blimitless.js, paragon-iem.js), so a fix usually
+   belongs in all four. The area name in the breadcrumb is the main difference.
+   Related: paragon-iem.html, CSS/areas/paragon-iem.css
+   Search "// ====" to jump between the parts.
+   ========================================================== */
+
+// ==========================================================
+// 1. CURRENT POSITION AND SMALL HELPERS
+// ==========================================================
+// Where the visitor is: the step (branches, units or agents), the branch and the
+// unit team (both numbered from 0, in page order)
 const state = { step: "branches", bi: 0, ui: 0 };
+// Short helper: find one element by id
 const $ = (id) => document.getElementById(id);
+// Makes names safe to show inside the breadcrumb trail
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -10,19 +35,24 @@ const esc = (s) =>
   );
 // Unit IDs follow u{branch}-{unit}, matching data-unit-team and data-unit-agents in the HTML.
 const unitId = () => `u${state.bi}-${state.ui}`;
+// Reads a branch's name from its branch card
 const branchName = (bi) =>
   document.querySelector(`.branch-banner-card[data-branch="${bi}"] h3`)
     .textContent;
+// Reads a unit team's name from its button
 const unitName = (bi, ui) =>
   document.querySelector(
     `[data-branch-part="agents"][data-branch-key="${bi}"] .unit-pill[data-unit="${ui}"] strong`,
   ).textContent;
+// Counts the agent cards in one unit team, or in all unit teams of a branch
 const agentCount = (prefix) =>
   document.querySelectorAll(`[data-unit-agents^="${prefix}"] .agent`).length;
 // Branch totals include direct agents reporting to the Branch Manager.
 const branchAgentCount = (bi) =>
   agentCount(`u${bi}-`) +
   document.querySelectorAll(`[data-direct-agents="${bi}"] .agent`).length;
+// Fills in the agent counts shown on the unit and branch cards
+// (worked out here, so they are never typed into the HTML)
 function updateCounts() {
   document.querySelectorAll("[data-count-unit]").forEach((el) => {
     el.textContent = agentCount(el.dataset.countUnit);
@@ -31,6 +61,9 @@ function updateCounts() {
     el.textContent = branchAgentCount(el.dataset.countBranch);
   });
 }
+// ==========================================================
+// 2. MISSING PHOTOS
+// ==========================================================
 // Missing portrait files fall back to the initials shown beneath the image.
 document.addEventListener(
   "error",
@@ -39,6 +72,9 @@ document.addEventListener(
   },
   true,
 );
+// ==========================================================
+// 3. SWITCHING BETWEEN STEPS
+// ==========================================================
 // Shows only the branch, unit and agent markup for the current step.
 function showStep() {
   const bk = String(state.bi);
@@ -64,6 +100,8 @@ function showStep() {
       pill.setAttribute("aria-pressed", on);
     });
 }
+// Redraws the page for the current step: breadcrumb trail, visible sections, counts
+// and fade-in. The first breadcrumb button shows this area's name.
 function render() {
   $("crumbs").innerHTML =
     `<button data-go="branches">Paragon Iron Eagles the Maximizer</button>${state.step !== "branches" ? `<span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span><button data-go="units">${esc(branchName(state.bi))}</button>` : ""}${state.step === "agents" ? `<span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span><strong>${esc(unitName(state.bi, state.ui))}</strong>` : ""}`;
@@ -76,6 +114,9 @@ function render() {
   observeReveals();
 }
 
+// ==========================================================
+// 4. SCROLL ANIMATIONS
+// ==========================================================
 // Scroll reveal: items marked data-reveal rise in once they enter the screen.
 // Skipped when motion is reduced.
 let revealObserver = null;
@@ -103,7 +144,12 @@ function observeReveals() {
   });
 }
 
+// ==========================================================
+// 5. MOVING AROUND: CLICKS, BACK BUTTON AND SMOOTH SCROLLING
+// ==========================================================
+// The smooth-scrolling helper once it has started (see below)
 let smoothScroller = null;
+// Scrolls to a section, leaving room for the fixed header
 function scrollToEl(el) {
   if (!smoothScroller) {
     el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -113,11 +159,14 @@ function scrollToEl(el) {
     offset: -(parseFloat(getComputedStyle(el).scrollMarginTop) || 0),
   });
 }
+// Moves to another step, redraws, and scrolls up to the team explorer
 function changeStep(s) {
   state.step = s;
   render();
   scrollToEl($("team-explorer"));
 }
+// Clicks: a branch card opens its unit teams, a unit team button opens its agents,
+// and a breadcrumb button goes back to that step
 document.addEventListener("click", (e) => {
   let t = e.target.closest("[data-branch]");
   if (t) {
@@ -136,6 +185,8 @@ document.addEventListener("click", (e) => {
   if (t) changeStep(t.dataset.go);
 });
 
+// Floating Back button: agents -> unit teams -> branches -> previous page
+// (or the About page if there is no previous page)
 $("pageBack").addEventListener("click", () => {
   if (state.step === "agents") {
     changeStep("units");
@@ -152,6 +203,7 @@ $("pageBack").addEventListener("click", () => {
   }
 });
 
+// Smooth scrolling for mouse users who allow motion (Lenis, loaded at the bottom of the page)
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -183,4 +235,5 @@ document.addEventListener("click", (e) => {
   if (target) scrollToEl(target);
 });
 
+// Show the first step (the branch cards) when the page opens
 render();

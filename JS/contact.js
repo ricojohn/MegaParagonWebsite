@@ -1,9 +1,21 @@
+/* ==========================================================
+   CONTACT PAGE SCRIPT - loaded by contact.html only
+     1. Animated waves behind the top banner
+     2. "Open now / Closed now" label on the office hours card
+     3. Card glow and magnetic buttons
+     4. Scroll animations
+     5. Smooth scrolling
+   Related: contact.html, CSS/contact.css
+   ========================================================== */
+
+// Short helpers: find one element by id / find all matching elements
 const $ = (id) => document.getElementById(id),
   $$ = (s) => [...document.querySelectorAll(s)];
+// Does the visitor prefer less motion? Do they use a mouse?
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
   fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-/* animated waves behind the hero */
+/* 1. Animated waves behind the top banner of contact.html (three layered wave shapes) */
 (function () {
   const wave = (W, H, base, amp, wl, ph) => {
     let d = `M0 ${H}L0 ${base + amp * Math.sin(ph)}`;
@@ -11,6 +23,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
       d += `L${x} ${(base + amp * Math.sin((x / wl) * 2 * Math.PI + ph)).toFixed(1)}`;
     return d + `L${W} ${H}Z`;
   };
+  // One row per wave layer: height, wave size, wave length, offset, colour
   const L = [
     [170, 26, 1440 / 2, 0, "rgba(31,90,138,.45)"],
     [205, 20, 1440 / 3, 1.7, "rgba(20,58,99,.5)"],
@@ -22,7 +35,9 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
   ).join("");
 })();
 
-/* open / closed status (Philippine time) */
+/* 2. "Open now / Closed now" label on the office hours card (Philippine time).
+   Hours used: Mon-Fri 8am-5pm, Sat 9am-1pm. If the office hours change, update
+   the numbers below and the hours text in contact.html. */
 (function () {
   const m = new Date(
       new Date().toLocaleString("en-US", { timeZone: "Asia/Manila" }),
@@ -37,7 +52,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
   s.classList.toggle("closed", !open);
 })();
 
-/* spotlight glow on cards + magnetic buttons */
+/* 3. Soft glow that follows the mouse on the contact cards, and buttons that lean toward the mouse */
 $$(".cc").forEach((c) =>
   c.addEventListener("pointermove", (e) => {
     const r = c.getBoundingClientRect();
@@ -54,7 +69,7 @@ if (!reduce && fine)
     el.addEventListener("pointerleave", () => (el.style.transform = ""));
   });
 
-/* scroll reveal */
+/* 4. Scroll animations: items fade and rise in as they scroll into view (skipped for less motion) */
 if (!reduce && "IntersectionObserver" in window) {
   document.documentElement.classList.add("rv-on");
   const ro = new IntersectionObserver(
@@ -80,6 +95,8 @@ if (!reduce && "IntersectionObserver" in window) {
   });
 }
 
+/* 5. Smooth scrolling for mouse users (Lenis, loaded at the bottom of contact.html).
+   In-page links glide to their target, leaving room for the fixed header. */
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) return;

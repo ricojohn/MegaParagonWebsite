@@ -1,6 +1,25 @@
 <!doctype html>
+<!--
+  ABOUT PAGE — who the company is: story, values and leadership team.
+  Sections, top to bottom:
+    -  Header / navigation (shared on every page)
+    1. Hero (About The Mega Paragon)
+    2. Our company (intro + photo slideshow)
+    3. Our journey (company history)
+    4. Vision and mission
+    5. Core values (IRICCA)
+    6. Meet the team (video)
+    7. District Manager (profile + photo gallery)
+    8. Our areas (links to each area's team page)
+    -  Footer + back-to-top (shared on every page)
+  Search for "=====" to jump between sections.
+  Styles: CSS/styles.css (shared), CSS/about-prof.css (company sections)
+          and CSS/about-team.css (team sections).
+  Behavior: JS/about-prof.js, JS/about-team.js and the shared scripts at the bottom.
+-->
 <html lang="en">
   <head>
+    <!-- Page settings, title, fonts, styles and icons. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Mega Paragon | About Us</title>
@@ -22,7 +41,9 @@
     />
   </head>
   <body class="profile-nav-page">
-    <!-- Navigation Bar -->
+    <!-- ===================== HEADER / NAVIGATION =====================
+         Top bar with the menu button, logo, page links and portal login.
+         It is copied on every page, so any change must be made on all pages. -->
     <header class="site-header">
       <nav class="main-nav" aria-label="Main navigation">
         <button
@@ -56,7 +77,10 @@
     <!-- Main Content -->
 
     <main class="profile-page">
-      <!-- About Section -->
+      <!-- ===================== 1. HERO =====================
+           Page title, short mission statement, three focus areas and a
+           team photo. The glow behind it and the curved edge at the bottom
+           are decoration. -->
       <section class="a6 a6-hero" id="top">
         <div class="a6-aurora" aria-hidden="true"></div>
         <div class="a6-wrap a6-hgrid">
@@ -100,7 +124,10 @@
         </svg>
       </section>
 
-      <!-- Company Description Section -->
+      <!-- ===================== 2. OUR COMPANY =====================
+           Company description, followed by a photo slideshow with arrows
+           and dots. To add a photo, copy one slide block and change the
+           image; the dots are created automatically. -->
 
       <section class="chap welcome a6 a6-welcome">
         <div class="wrap">
@@ -203,6 +230,7 @@
               </div>
             </div>
           </div>
+          <!-- Slideshow controls: previous/next arrows and dots. -->
           <div class="cnav">
             <button class="carbtn p" type="button" aria-label="Previous photo" data-welcome-prev>
               <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
@@ -215,9 +243,12 @@
         </div>
       </section>
 
-      <!-- Company History Section -->
+      <!-- ===================== 3. OUR JOURNEY =====================
+           Company history card in the center, over a background collage of
+           company photos. -->
 
       <section class="profile-section profile-history journey-section">
+        <!-- Background photo collage. Decoration only. -->
         <div class="background-collage" aria-hidden="true">
           <div class="bg-frame bg-frame-1">
             <div class="image-placeholder">
@@ -358,6 +389,7 @@
         <div class="background-wash" aria-hidden="true"></div>
         <!-- Irregular white space in the center -->
         <div class="background-center-panel" aria-hidden="true"></div>
+        <!-- The history card with the company story text. -->
         <div class="journey-content">
           <section class="journey-card" data-rv="up">
             <div class="legacy-panel">
@@ -400,7 +432,8 @@
         </div>
       </section>
 
-      <!-- Vision and Mission Section -->
+      <!-- ===================== 4. VISION AND MISSION =====================
+           Two cards side by side: the company vision and mission. -->
 
       <section class="a6 a6-vm-section">
         <div class="a6-vm-inner">
@@ -434,6 +467,9 @@
           </div>
         </div>
       </section>
+      <!-- ===================== 5. CORE VALUES (IRICCA) =====================
+           The IRICCA letters strip, then one card per value with a short
+           description. -->
       <section class="a6 a6-values">
         <div class="a6-values-inner">
           <div class="a6-head a6-head-dark a6-center" data-rv="up">
@@ -518,6 +554,8 @@
         </div>
       </section>
 
+      <!-- ===================== 6. MEET THE TEAM =====================
+           Leadership intro with the "Meet the Team" YouTube video. -->
       <section class="a6 a6-team" id="team">
         <div class="a6-team-inner">
           <div class="a6-kick a6-center" data-rv="up">Our leadership</div>
@@ -539,6 +577,10 @@
         </div>
       </section>
 
+      <!-- ===================== 7. DISTRICT MANAGER =====================
+           Profile card for the District Manager (photo, bio, credentials and
+           quote), then a scrolling photo gallery of leadership moments.
+           Edit the text and photos directly here. -->
       <div class="team-main-container">
         <section class="team-section district-section">
           <article class="district-card" data-rv="up">
@@ -645,6 +687,8 @@
               </div>
             </div>
           </article>
+          <!-- "Leadership in Action" photo gallery. To add a photo, copy one
+               photo block, then change the image and caption. -->
           <section
             class="district-gallery"
             data-rv="up"
@@ -781,9 +825,13 @@
               </div>
             </div>
           </section>
+          <!-- Line linking the District Manager to the areas below. Decoration only. -->
           <div class="hierarchy-connector" aria-hidden="true"></div>
         </section>
 
+        <!-- ===================== 8. OUR AREAS =====================
+             One card per area. Each card links to that area's own page,
+             which shows its leaders, branches, units and agents. -->
         <section class="team-section areas-section">
           <div class="areas-section-heading" data-rv="up">
             <p class="areas-small-title">The Mega Paragon</p>
@@ -906,6 +954,9 @@
       </div>
 
     </main>
+    <!-- ===================== FOOTER =====================
+         Logo, social media links, page links, partner logo and legal links.
+         It is copied on every page, so any change must be made on all pages. -->
     <footer class="site-footer">
       <div class="footer-content">
         <div class="footer-section footer-brand">
@@ -968,12 +1019,23 @@
         <a class="footer-terms" href="#">Terms of Service</a>
       </div>
     </footer>
+    <!-- ===================== SCRIPTS =====================
+         The version number at the end of each file name makes browsers load
+         the newest copy, so raise it whenever that file is changed. -->
+    <!-- Back-to-top button and remembering scroll position. -->
     <script src="JS/scroll-state.js?v=3.2"></script>
+    <!-- Menu button behavior (shared on every page). -->
     <script src="JS/navigation.js?v=3.1"></script>
+    <!-- Outside library for controlling the YouTube video. -->
     <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- This page: photo slideshow, scroll animations and pausing the
+         team video when it scrolls away. -->
     <script src="JS/about-prof.js?v=3.1"></script>
+    <!-- This page: the moving "Leadership in Action" photo gallery. -->
     <script src="JS/about-team.js?v=3.1"></script>
+    <!-- Outside library for smooth scrolling. -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <!-- Floating "Back to top" button; appears after scrolling down. -->
     <a class="back-to-top" href="#" aria-label="Back to top"
       ><span aria-hidden="true"><i class="fa-solid fa-angles-up"></i></span
       ><span class="back-to-top-label">Back to top</span></a
