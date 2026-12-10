@@ -180,12 +180,13 @@ function setupForm(form) {
 
   // LEAD SOURCE: the label sent with every lead so the portal knows it came from
   // this TMP website and routes it to the TMP leaders. Values were given by the
-  // portal devs; change them only if the devs say so.
-  //   Careers forms (join.html)      -> "careers-site"
-  //   Products forms (prod-serv.html) -> "brand-site-a"
+  // portal devs; change them only if the devs say so. Each value must be unique to
+  //  this website so the portal can route its leads separately. (Paragon Central sends "pc-join" / "pc-inquiry").
+  //   Careers forms (join.html)       -> "tmp-join"
+  //   Products forms (prod-serv.html) -> "tmp-inquiry"
   const leadSources = {
-    join: "careers-site",
-    inquiry: "brand-site-a",
+    join: "tmp-join",
+    inquiry: "tmp-inquiry",
   };
 
   const endpoint = endpoints[formType];
