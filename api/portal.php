@@ -165,6 +165,7 @@ function portal_request(string $type): void
     if ($type === 'join') {
         verify_recaptcha($_POST['g-recaptcha-response'] ?? null, $values);
         // PHP has already read the form fields; copy them across for the portal
+        // (this includes the "source" label added by JS/forms.js for lead routing)
         $body = [];
         foreach ($_POST as $name => $value) {
             if ($name === 'g-recaptcha-response') continue;
@@ -191,7 +192,8 @@ function portal_request(string $type): void
             $body['cv'] = new CURLFile($upload['tmp_name'], $mime ?: 'application/octet-stream', basename($upload['name']));
         }
     // Step 5b: Products inquiry. Must be valid JSON; check reCAPTCHA, then drop
-    // the reCAPTCHA pass before forwarding
+    // the reCAPTCHA pass before forwarding. All other fields, including the
+    // "source" label from JS/forms.js, are passed on unchanged.
     } elseif ($type === 'inquiry') {
         $body = file_get_contents('php://input');
         $decoded = json_decode($body);
