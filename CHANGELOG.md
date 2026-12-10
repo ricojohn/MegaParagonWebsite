@@ -1,3 +1,11 @@
+## 2026-12-09 — Lead source tag for portal routing
+
+**Careers and Products forms — `JS/forms.js`, `join.html`, `prod-serv.html`, `api/portal.php`**
+
+- Every lead now includes a `source` field so the portal can tell TMP website leads apart from Paragon Central leads and route them to the right leaders: `tmp-join` for the Careers (join) forms and `tmp-inquiry` for the Products (inquiry) forms.
+- Bumped `JS/forms.js` to `?v=hostinger-php-3` on both pages so browsers load the new version.
+- Comments only in `api/portal.php`: noted that `source` is passed through to the portal unchanged. No endpoint, key or `.env` changes.
+
 ## 2026-11-10 — Announcements page redesign and shared back-to-top behavior
 
 **Announcements page — `announcements.html`, `CSS/announcements.css`, `JS/announcements.js`**

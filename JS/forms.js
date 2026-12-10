@@ -6,6 +6,9 @@
      3. Sends the form to the website's own server files:
           Careers forms  -> api/join.php
           Products forms -> api/inquiry.php
+        Each form also gets a "source" label (see LEAD SOURCE in part 4), which tells
+        the portal that the lead came from this TMP website. The portal uses it to send
+        TMP leads to the TMP leaders (Paragon Central's website sends its own label).
         Those PHP files add the secret key and pass the form on to the company portal.
      4. Shows a success or error message, records a "Lead" in the Meta Pixel
         (JS/meta-pixel.js) and clears the form
@@ -143,7 +146,7 @@ function getRecaptchaToken(form) {
       try {
         grecaptcha.reset(state.widgetId);
         grecaptcha.execute(state.widgetId);
-      // Any failure: show a friendly error (a special message after too many attempts)
+        // Any failure: show a friendly error (a special message after too many attempts)
       } catch (error) {
         state.pending = null;
         reject(error);
@@ -173,6 +176,17 @@ function setupForm(form) {
   const endpoints = {
     join: "/api/join.php",
     inquiry: "/api/inquiry.php",
+  };
+
+  // LEAD SOURCE: the label sent with every lead so the portal knows it came from
+  // this TMP website and routes it to the TMP leaders. Values were given by the
+  // portal devs; change them only if the devs say so. Each value must be unique to
+  //  this website so the portal can route its leads separately. (Paragon Central sends "pc-join" / "pc-inquiry").
+  //   Careers forms (join.html)       -> "tmp-join"
+  //   Products forms (prod-serv.html) -> "tmp-inquiry"
+  const leadSources = {
+    join: "tmp-join",
+    inquiry: "tmp-inquiry",
   };
 
   const endpoint = endpoints[formType];
@@ -209,6 +223,8 @@ function setupForm(form) {
             );
           }
         }
+        // Tag the lead as coming from the TMP Careers forms (see LEAD SOURCE above)
+        payload.append("source", leadSources.join);
         payload.append("g-recaptcha-response", recaptchaToken);
       } else {
         // Handle JSON payload for inquiries (map name -> full_name)
@@ -221,6 +237,8 @@ function setupForm(form) {
             payload[key] = sanitizeInput(String(value));
           }
         }
+        // Tag the lead as coming from the TMP Products forms (see LEAD SOURCE above)
+        payload["source"] = leadSources.inquiry;
         payload["g-recaptcha-response"] = recaptchaToken;
       }
 
@@ -293,7 +311,7 @@ function setupForm(form) {
           ? "Too many attempts. Please wait a few minutes and try again."
           : "We could not submit your form. Please try again.",
       );
-    // Either way, the button can be clicked again
+      // Either way, the button can be clicked again
     } finally {
       submitButton.disabled = false;
     }
